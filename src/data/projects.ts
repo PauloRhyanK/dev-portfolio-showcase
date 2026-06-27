@@ -1,45 +1,85 @@
+export type ProjectType = "ai" | "system" | "category" | "web";
+export type ProjectBadge = "businessFlow" | "featureDemo" | "reference";
+
 export type Project = {
   id: number;
   title: string;
-  description: string;
+  icon: string;
+  type: ProjectType;
+  badge: ProjectBadge;
+  slides: number;
   tags: string[];
-  image: string;
-  liveUrl: string;
-  repoUrl: string;
+  repoUrl?: string;
+  liveUrl?: string;
 };
 
-export const mockProjects: Project[] = [
+export const projects: Project[] = [
   {
     id: 1,
-    title: "BLOCKCHAIN EM GO",
-    description:
-      "Ledger distribuído para rastreabilidade de cadeia de suprimentos suportando 10k TPS.",
-    tags: ["Go", "gRPC", "Docker", "PostgreSQL"],
-    image:
-      "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=800&auto=format&fit=crop",
-    liveUrl: "#",
-    repoUrl: "#",
+    title: "CAIS Indicações",
+    icon: "📊",
+    type: "system",
+    badge: "featureDemo",
+    slides: 4,
+    tags: ["Fastify", "React", "TanStack Router", "PostgreSQL", "Google OAuth"],
   },
   {
     id: 2,
-    title: "CMS MULTIPLATAFORMA",
-    description:
-      "Sistema headless construído do zero para servir conteúdo via GraphQL para web e mobile.",
-    tags: ["Next.js", "Node.js", "GraphQL", "Redis"],
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
-    liveUrl: "#",
-    repoUrl: "#",
+    title: "AgroFlow",
+    icon: "🌾",
+    type: "ai",
+    badge: "businessFlow",
+    slides: 3,
+    tags: ["TypeScript", "Node.js", "React", "PostgreSQL", "LLM Agents"],
   },
   {
     id: 3,
-    title: "MOTOR DE PAGAMENTOS",
-    description:
-      "Microserviço de reconciliação financeira integrado com Stripe e PayPal.",
-    tags: ["Python", "FastAPI", "AWS", "Kafka"],
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
-    liveUrl: "#",
-    repoUrl: "#",
+    title: "ChurchManager",
+    icon: "⛪",
+    type: "system",
+    badge: "featureDemo",
+    slides: 3,
+    tags: ["NestJS", "React", "PostgreSQL", "Docker", "Asaas API"],
+    repoUrl: "https://github.com/PauloRhyanK/ChurchManager",
+  },
+  {
+    id: 4,
+    title: "ClickBeard",
+    icon: "💈",
+    type: "web",
+    badge: "featureDemo",
+    slides: 3,
+    tags: ["Next.js 15", "Prisma", "PostgreSQL", "JWT", "Docker"],
+    repoUrl: "https://github.com/PauloRhyanK/ClickBeard_PauloKuster",
+  },
+  {
+    id: 5,
+    title: "CRM Microservices",
+    icon: "🔀",
+    type: "system",
+    badge: "businessFlow",
+    slides: 2,
+    tags: ["Python", "Flask", "PostgreSQL", "Docker", "API Gateway"],
+    repoUrl: "https://github.com/PauloRhyanK/CRM_Finance_in_Microservices",
+  },
+  {
+    id: 6,
+    title: "Blockchain PoW",
+    icon: "⛓️",
+    type: "ai",
+    badge: "reference",
+    slides: 2,
+    tags: ["Python", "SHA-256", "Threading", "Matplotlib"],
+    repoUrl: "https://github.com/PauloRhyanK/Blockchain",
+  },
+  {
+    id: 7,
+    title: "Web-Date",
+    icon: "💑",
+    type: "web",
+    badge: "reference",
+    slides: 2,
+    tags: ["React", "Firebase", "WebRTC", "PeerJS", "Tailwind"],
+    repoUrl: "https://github.com/PauloRhyanK/Web-Date",
   },
 ];

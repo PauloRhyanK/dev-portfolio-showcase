@@ -1,81 +1,88 @@
-import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import type { Project } from "@/data/projects";
+import type { Project, ProjectType } from "@/data/projects";
+import { useLang } from "@/i18n/LanguageContext";
 
-type Props = { project: Project };
+type Props = {
+  project: Project;
+  active: boolean;
+  onClick: () => void;
+};
 
-const ProjectCard = ({ project }: Props) => {
+const typeStyles: Record<ProjectType, string> = {
+  ai: "bg-[rgba(127,119,221,0.18)] text-[#C4BBFF] border-[rgba(127,119,221,0.3)]",
+  system:
+    "bg-[rgba(91,143,249,0.18)] text-[#93C5FD] border-[rgba(91,143,249,0.3)]",
+  category:
+    "bg-[rgba(186,117,23,0.18)] text-[#FCD9A0] border-[rgba(186,117,23,0.35)]",
+  web: "bg-[rgba(29,158,117,0.18)] text-[#86EFAC] border-[rgba(29,158,117,0.3)]",
+};
+
+const ProjectCard = ({ project, active, onClick }: Props) => {
+  const { t } = useLang();
+  const item = t.projects.items[project.id];
+
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      whileHover={{ y: -4 }}
-      className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/40"
+    <article
+      onClick={onClick}
+      className={`group flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-white/[0.03] transition-all hover:-translate-y-0.5 ${
+        active
+          ? "border-[var(--signal)] ring-1 ring-[rgba(45,107,228,0.4)]"
+          : "border-white/[0.08] hover:border-[rgba(45,107,228,0.4)]"
+      }`}
     >
-      {/* Cover */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
-        <img
-          src={project.image}
-          alt={`Capa do projeto ${project.title}`}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+      {/* Media */}
+      <div className="relative flex h-[150px] flex-shrink-0 items-center justify-center overflow-hidden bg-[#0B1120]">
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 70% at 50% 40%, rgba(45,107,228,0.16) 0%, transparent 70%)",
+          }}
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent"
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
         />
-      </div>
-
-      {/* Body */}
-      <div className="flex flex-1 flex-col gap-4 p-6">
-        <h3 className="text-xl font-bold uppercase tracking-tight text-foreground md:text-2xl">
-          {project.title}
-        </h3>
-
-        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-          {project.description}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {project.tags.map((tag) => (
-            <Badge
-              key={tag}
-              variant="outline"
-              className="rounded-md border-border bg-secondary/60 px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground"
-            >
-              {tag}
-            </Badge>
+        <span className="absolute left-2.5 top-2.5 rounded border border-[rgba(45,107,228,0.4)] bg-[rgba(45,107,228,0.3)] px-2 py-[3px] text-[9px] font-semibold uppercase tracking-[0.05em] text-[#93C5FD]">
+          {t.projects.badges[project.badge]}
+        </span>
+        <span className="relative text-5xl transition-transform duration-500 group-hover:scale-110">
+          {project.icon}
+        </span>
+        <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1">
+          {Array.from({ length: project.slides }).map((_, i) => (
+            <span
+              key={i}
+              className={`h-[5px] rounded-full transition-all ${
+                i === 0 ? "w-3.5 bg-[#2D6BE4]" : "w-[5px] bg-white/25"
+              }`}
+            />
           ))}
         </div>
-
-        {/* Footer actions */}
-        <div className="mt-auto flex items-center gap-2 pt-4">
-          <Button asChild variant="neon" size="sm" className="flex-1">
-            <a href={project.liveUrl} target="_blank" rel="noreferrer">
-              <ExternalLink className="mr-1 h-4 w-4" />
-              Testar Projeto
-            </a>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Repositório no GitHub"
-            >
-              <Github className="h-4 w-4" />
-              <span className="sr-only md:not-sr-only">Repositório</span>
-            </a>
-          </Button>
-        </div>
       </div>
-    </motion.article>
+
+      {/* Footer */}
+      <div className="flex flex-1 flex-col gap-[7px] p-4">
+        <span
+          className={`w-fit rounded border px-[7px] py-[2px] text-[9px] font-semibold uppercase tracking-[0.05em] ${typeStyles[project.type]}`}
+        >
+          {t.projects.typeLabels[project.type]}
+        </span>
+        <h3 className="text-[15px] font-semibold text-white">
+          {project.title}
+        </h3>
+        <p className="text-[12px] leading-[1.5] text-white/45">
+          {item.subtitle}
+        </p>
+      </div>
+    </article>
   );
 };
 
+export { typeStyles };
 export default ProjectCard;
