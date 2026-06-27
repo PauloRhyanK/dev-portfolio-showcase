@@ -1,157 +1,110 @@
 import { motion } from "framer-motion";
-import { Mail } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useLang } from "@/i18n/LanguageContext";
 
 const Hero = () => {
   const { t } = useLang();
+
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden px-6 pb-20 pt-[120px] md:px-12">
+    <section className="relative overflow-hidden border-b border-border">
+      {/* Ambient glow */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 60% at 70% 50%, rgba(45,107,228,0.10) 0%, transparent 70%)",
-        }}
+        style={{ background: "var(--gradient-radial)" }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-100"
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
+            "linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
           maskImage:
-            "radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%)",
+            "radial-gradient(ellipse at center, black 40%, transparent 75%)",
         }}
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1100px] items-center gap-20 lg:grid-cols-2">
+      <div className="container relative mx-auto px-6 py-24 md:py-36">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
+          className="mx-auto max-w-4xl"
         >
-          <div className="mb-6 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.10em] text-[var(--sky)]">
-            <span className="block h-px w-5 bg-[var(--signal)]" />
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             {t.hero.badge}
           </div>
 
-          <h1 className="text-[38px] font-bold leading-[1.05] tracking-[-0.04em] text-white md:text-[56px]">
+          <h1 className="text-balance text-4xl font-bold leading-[1.05] tracking-tight text-foreground md:text-6xl lg:text-7xl">
             Paulo{" "}
-            <span className="text-[var(--signal)]">Kuster</span>
+            <span className="relative inline-block">
+              <span className="relative z-10">Kuster.</span>
+              <span
+                aria-hidden
+                className="absolute -bottom-1 left-0 h-[6px] w-full rounded bg-primary/30 blur-[2px]"
+              />
+            </span>
           </h1>
 
-          <p className="mb-6 mt-2 text-[20px] font-light tracking-[-0.01em] text-white/45">
+          <p className="mt-5 text-lg font-medium text-foreground/90 md:text-xl">
             {t.hero.role}
           </p>
 
-          <p className="mb-9 max-w-[460px] text-[15px] leading-[1.7] text-white/60">
+          <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
             {t.hero.bio}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--signal)] px-6 py-3 text-[14px] font-semibold text-white transition-all hover:-translate-y-px hover:bg-[#2560d0]"
-            >
-              <Mail className="h-[14px] w-[14px]" />
-              {t.hero.talk}
-            </a>
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-6 py-3 text-[14px] font-medium text-white/70 transition-all hover:-translate-y-px hover:border-white/40 hover:text-white"
-            >
-              {t.hero.work}
-            </a>
-            <a
-              href="https://linkedin.com/in/paulorkuster"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-6 py-3 text-[14px] font-medium text-white/70 transition-all hover:-translate-y-px hover:border-white/40 hover:text-white"
-            >
-              LinkedIn ↗
-            </a>
-          </div>
-        </motion.div>
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Button asChild variant="neon" size="lg">
+              <a href="#projetos">
+                {t.hero.projectsCta}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <a href="#contato">
+                <Mail className="mr-2 h-4 w-4" />
+                {t.nav.cta}
+              </a>
+            </Button>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          className="hidden lg:block"
-        >
-          <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.04]">
-            <div className="flex items-center gap-2 border-b border-white/[0.06] bg-white/[0.02] px-[18px] py-[14px]">
-              <div className="h-[10px] w-[10px] rounded-full bg-[#FF5F57]" />
-              <div className="h-[10px] w-[10px] rounded-full bg-[#FFBD2E]" />
-              <div className="h-[10px] w-[10px] rounded-full bg-[#28CA41]" />
-              <span className="ml-1 font-mono text-xs text-white/30">
-                paulo.kuster.ts
-              </span>
+            <div className="ml-1 flex items-center gap-1 md:ml-4">
+              <a
+                href="https://github.com/PauloRhyanK"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              >
+                <Github className="h-5 w-5" />
+              </a>
+              <a
+                href="https://linkedin.com/in/paulorkuster"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              >
+                <Linkedin className="h-5 w-5" />
+              </a>
             </div>
-            <div className="p-5 font-mono text-[13px] leading-[1.8]">
-              <span className="text-white/25">const </span>
-              <span className="text-[var(--sky)]">engineer</span>
-              <span className="text-white/25">{" = {"}</span>
-              <br />
-              {"  "}
-              <span className="text-[var(--sky)]">name</span>
-              <span className="text-white/25">: </span>
-              <span className="text-[#86EFAC]">"Paulo Kuster"</span>
-              <span className="text-white/25">,</span>
-              <br />
-              {"  "}
-              <span className="text-[var(--sky)]">role</span>
-              <span className="text-white/25">: </span>
-              <span className="text-[#86EFAC]">"Tech Lead & Full Stack"</span>
-              <span className="text-white/25">,</span>
-              <br />
-              {"  "}
-              <span className="text-[var(--sky)]">location</span>
-              <span className="text-white/25">: </span>
-              <span className="text-[#86EFAC]">"ES, Brazil 🇧🇷"</span>
-              <span className="text-white/25">,</span>
-              <br />
-              {"  "}
-              <span className="text-[var(--sky)]">languages</span>
-              <span className="text-white/25">: </span>
-              <span className="text-[#FDE68A]">["PT", "EN", "ES"]</span>
-              <span className="text-white/25">,</span>
-              <br />
-              {"  "}
-              <span className="text-[var(--sky)]">stack</span>
-              <span className="text-white/25">: </span>
-              <span className="text-[#FDE68A]">[</span>
-              <br />
-              {"    "}
-              <span className="text-[#86EFAC]">"TypeScript"</span>
-              <span className="text-white/25">,</span>
-              <span className="text-[#86EFAC]">"Node.js"</span>
-              <span className="text-white/25">,</span>
-              <br />
-              {"    "}
-              <span className="text-[#86EFAC]">"React"</span>
-              <span className="text-white/25">,</span>
-              <span className="text-[#86EFAC]">"PostgreSQL"</span>
-              <span className="text-white/25">,</span>
-              <br />
-              {"    "}
-              <span className="text-[#86EFAC]">"AWS"</span>
-              <span className="text-white/25">,</span>
-              <span className="text-[#86EFAC]">"Docker"</span>
-              <br />
-              {"  "}
-              <span className="text-[#FDE68A]">]</span>
-              <span className="text-white/25">,</span>
-              <br />
-              {"  "}
-              <span className="text-[var(--sky)]">available</span>
-              <span className="text-white/25">: </span>
-              <span className="text-[#FCA5A5]">true</span>
-              <br />
-              <span className="text-white/25">{"}"}</span>
-            </div>
+          </div>
+
+          {/* Stats / signal row */}
+          <div className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-border pt-8">
+            {t.hero.stats.map((s) => (
+              <div key={s.v}>
+                <div className="font-mono text-2xl font-semibold text-foreground md:text-3xl">
+                  {s.k}
+                </div>
+                <div className="mt-1 text-xs text-muted-foreground md:text-sm">
+                  {s.v}
+                </div>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>

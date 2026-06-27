@@ -14,6 +14,8 @@ type Dict = {
     bio: string;
     talk: string;
     work: string;
+    projectsCta: string;
+    stats: { k: string; v: string }[];
   };
   stack: {
     label: string;
@@ -69,6 +71,12 @@ export const translations: Record<Lang, Dict> = {
       badge: "Disponível para novos projetos",
       role: "Engenheiro de Software & Tech Lead",
       bio: "Construo sistemas de software escaláveis e atuo como parceiro técnico embarcado para empresas que precisam de tecnologia bem feita — da arquitetura à entrega, sem o custo de um time interno completo.",
+      projectsCta: "Ver Projetos",
+      stats: [
+        { k: "7+", v: "Projetos entregues" },
+        { k: "3", v: "Idiomas" },
+        { k: "Full-stack", v: "Da arquitetura à entrega" },
+      ],
       talk: "Vamos conversar",
       work: "Veja meu trabalho",
     },
@@ -231,6 +239,12 @@ export const translations: Record<Lang, Dict> = {
       badge: "Available for new projects",
       role: "Software Engineer & Tech Lead",
       bio: "I build scalable software systems and act as an embedded tech partner for companies that need technology done right — from architecture to deployment, without the overhead of a full in-house team.",
+      projectsCta: "View Projects",
+      stats: [
+        { k: "7+", v: "Projects shipped" },
+        { k: "3", v: "Languages" },
+        { k: "Full-stack", v: "Architecture to delivery" },
+      ],
       talk: "Let's talk",
       work: "See my work",
     },
@@ -393,6 +407,12 @@ export const translations: Record<Lang, Dict> = {
       badge: "Disponible para nuevos proyectos",
       role: "Ingeniero de Software & Tech Lead",
       bio: "Construyo sistemas de software escalables y actúo como socio técnico integrado para empresas que necesitan tecnología bien hecha — de la arquitectura a la implementación, sin el coste de un equipo interno completo.",
+      projectsCta: "Ver Proyectos",
+      stats: [
+        { k: "7+", v: "Proyectos entregados" },
+        { k: "3", v: "Idiomas" },
+        { k: "Full-stack", v: "De la arquitectura a la entrega" },
+      ],
       talk: "Hablemos",
       work: "Ver mi trabajo",
     },
