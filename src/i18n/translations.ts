@@ -73,8 +73,8 @@ export const translations: Record<Lang, Dict> = {
       bio: "Construo sistemas de software escaláveis e atuo como parceiro técnico embarcado para empresas que precisam de tecnologia bem feita — da arquitetura à entrega, sem o custo de um time interno completo.",
       projectsCta: "Ver Projetos",
       stats: [
-        { k: "7+", v: "Projetos entregues" },
-        { k: "3", v: "Idiomas" },
+        { k: "5+", v: "Anos Entregando Soluções" },
+        { k: "25+", v: "Clientes Atendidos" },
         { k: "Full-stack", v: "Da arquitetura à entrega" },
       ],
       talk: "Vamos conversar",
