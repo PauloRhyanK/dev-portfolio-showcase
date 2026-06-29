@@ -81,29 +81,29 @@ export const translations: Record<Lang, Dict> = {
       work: "Veja meu trabalho",
     },
     stack: {
-      label: "Como eu ajudo",
-      title: "Tecnologia que move o seu negócio",
-      sub: "Um parceiro de tecnologia que entende de negócio — da estratégia à entrega, com a tranquilidade de quem tem a solução nas mãos.",
+      label: "Serviços",
+      title: "Como posso te ajudar",
+      sub: "Trabalho lado a lado com você, com conversa clara e sem jargão, para transformar a sua ideia em algo que funciona de verdade no dia a dia.",
       services: [
         {
-          title: "Parceiro técnico embarcado",
+          title: "Desenvolvimento sob medida",
           description:
-            "Atuo como o braço de tecnologia da sua empresa — sem o custo e a complexidade de montar um time interno completo.",
+            "Crio sistemas web e plataformas do zero, pensados para o seu jeito de trabalhar — e não um molde genérico que você precisa se encaixar.",
         },
         {
-          title: "Da ideia à produção",
+          title: "Parceria próxima",
           description:
-            "Cuido de todo o ciclo: arquitetura, desenvolvimento, infraestrutura e entrega. Você foca no negócio, eu cuido da tecnologia.",
+            "Acompanho seu projeto de perto, do primeiro rascunho à entrega, com conversas francas e atualizações que você entende sem ser da área.",
         },
         {
-          title: "Feito para escalar",
+          title: "Modernização de sistemas",
           description:
-            "Sistemas construídos para crescer com a sua operação, com performance e confiabilidade desde o primeiro dia.",
+            "Reformulo, conecto e dou manutenção em sistemas que você já usa, para que voltem a acompanhar o ritmo do seu negócio.",
         },
         {
-          title: "Foco em resultado",
+          title: "Suporte que continua",
           description:
-            "Tecnologia a serviço de objetivos reais de negócio — não soluções complicadas, mas o que de fato gera valor.",
+            "Depois do lançamento eu não sumo. Continuo por perto para ajustar, melhorar e evoluir conforme a sua operação cresce.",
         },
       ],
     },
@@ -271,29 +271,29 @@ export const translations: Record<Lang, Dict> = {
       work: "See my work",
     },
     stack: {
-      label: "How I help",
-      title: "Technology that moves your business",
-      sub: "A tech partner who understands business — from strategy to delivery, with the peace of mind of having the solution in good hands.",
+      label: "Services",
+      title: "How I can help you",
+      sub: "I work right alongside you, with clear talk and no jargon, to turn your idea into something that actually works day to day.",
       services: [
         {
-          title: "Embedded tech partner",
+          title: "Custom development",
           description:
-            "I act as your company's technology arm — without the cost and complexity of building a full in-house team.",
+            "I build web systems and platforms from scratch, shaped around the way you work — not a generic template you have to fit into.",
         },
         {
-          title: "From idea to production",
+          title: "A close partnership",
           description:
-            "I handle the entire cycle: architecture, development, infrastructure and delivery. You focus on the business, I handle the tech.",
+            "I stay close to your project, from the first sketch to delivery, with honest conversations and updates you can follow without being technical.",
         },
         {
-          title: "Built to scale",
+          title: "System modernization",
           description:
-            "Systems built to grow with your operation, with performance and reliability from day one.",
+            "I rebuild, connect and maintain the systems you already use, so they keep up with the pace of your business again.",
         },
         {
-          title: "Results-focused",
+          title: "Support that sticks around",
           description:
-            "Technology serving real business goals — not complicated solutions, but what actually creates value.",
+            "I don't disappear after launch. I stay around to adjust, improve and evolve things as your operation grows.",
         },
       ],
     },
@@ -461,29 +461,29 @@ export const translations: Record<Lang, Dict> = {
       work: "Ver mi trabajo",
     },
     stack: {
-      label: "Cómo ayudo",
-      title: "Tecnología que impulsa tu negocio",
-      sub: "Un socio tecnológico que entiende de negocio — de la estrategia a la entrega, con la tranquilidad de tener la solución en buenas manos.",
+      label: "Servicios",
+      title: "Cómo puedo ayudarte",
+      sub: "Trabajo codo a codo contigo, con conversación clara y sin jerga, para convertir tu idea en algo que de verdad funciona en el día a día.",
       services: [
         {
-          title: "Socio técnico integrado",
+          title: "Desarrollo a medida",
           description:
-            "Actúo como el brazo tecnológico de tu empresa — sin el coste y la complejidad de montar un equipo interno completo.",
+            "Creo sistemas web y plataformas desde cero, pensados para tu forma de trabajar — y no una plantilla genérica a la que tienes que adaptarte.",
         },
         {
-          title: "De la idea a producción",
+          title: "Una colaboración cercana",
           description:
-            "Me encargo de todo el ciclo: arquitectura, desarrollo, infraestructura y entrega. Tú te enfocas en el negocio, yo en la tecnología.",
+            "Acompaño tu proyecto de cerca, del primer boceto a la entrega, con conversaciones francas y actualizaciones que entiendes sin ser del área.",
         },
         {
-          title: "Hecho para escalar",
+          title: "Modernización de sistemas",
           description:
-            "Sistemas construidos para crecer con tu operación, con rendimiento y fiabilidad desde el primer día.",
+            "Renuevo, conecto y mantengo los sistemas que ya usas, para que vuelvan a seguir el ritmo de tu negocio.",
         },
         {
-          title: "Enfocado en resultados",
+          title: "Soporte que se queda",
           description:
-            "Tecnología al servicio de objetivos reales de negocio — no soluciones complicadas, sino lo que de verdad genera valor.",
+            "No desaparezco tras el lanzamiento. Sigo cerca para ajustar, mejorar y evolucionar a medida que tu operación crece.",
         },
       ],
     },

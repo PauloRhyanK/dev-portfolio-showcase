@@ -1,10 +1,11 @@
+import { Code2, Handshake, RefreshCw, Headset } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 
-const icons = ["🤝", "🚀", "📈", "🎯"];
+const icons = [Code2, Handshake, RefreshCw, Headset];
 
 const Services = () => {
   const { t } = useLang();
-  const services = t.stack.services.map((s, i) => ({ ...s, icon: icons[i] }));
+  const services = t.stack.services.map((s, i) => ({ ...s, Icon: icons[i] }));
 
   return (
     <section
@@ -25,19 +26,19 @@ const Services = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {services.map((s) => (
+          {services.map(({ title, description, Icon }) => (
             <div
-              key={s.title}
+              key={title}
               className="group flex flex-col gap-3 rounded-xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-2xl">
-                {s.icon}
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary">
+                <Icon className="h-5 w-5" strokeWidth={1.75} />
               </div>
               <h3 className="text-lg font-bold tracking-tight text-foreground">
-                {s.title}
+                {title}
               </h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                {s.description}
+                {description}
               </p>
             </div>
           ))}
