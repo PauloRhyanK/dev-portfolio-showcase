@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +14,11 @@ type Props = {
 const ProjectDetail = ({ project, onClose }: Props) => {
   const { t } = useLang();
   const item = t.projects.items[project.id];
+  const media = project.media ?? [];
+  const [slide, setSlide] = useState(0);
+  const count = media.length || project.slides;
+  const go = (dir: number) =>
+    setSlide((s) => (s + dir + count) % count);
 
   return (
     <motion.div
@@ -23,45 +29,84 @@ const ProjectDetail = ({ project, onClose }: Props) => {
       className="flex flex-col overflow-hidden rounded-xl border border-primary/40 bg-card shadow-[0_0_40px_-12px_hsl(var(--primary)/0.5)] md:flex-row"
     >
       {/* Media (left ~52%) */}
-      <div className="group/media relative flex min-h-[240px] flex-shrink-0 items-center justify-center overflow-hidden bg-secondary md:min-h-[360px] md:w-[52%]">
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{ background: "var(--gradient-radial)" }}
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage:
-              "linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
-          }}
-        />
-        <span className="absolute left-4 top-4 rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-primary">
+      <div className="group/media relative flex min-h-[280px] flex-shrink-0 items-center justify-center overflow-hidden bg-secondary md:min-h-[420px] md:w-[55%]">
+        {media.length > 0 ? (
+          media[slide].type === "video" ? (
+            <video
+              key={media[slide].src}
+              src={media[slide].src}
+              muted
+              loop
+              playsInline
+              autoPlay
+              controls
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <img
+              key={media[slide].src}
+              src={media[slide].src}
+              alt={`${project.title} — ${slide + 1}`}
+              className="h-full w-full object-cover"
+            />
+          )
+        ) : (
+          <>
+            <div
+              aria-hidden
+              className="absolute inset-0"
+              style={{ background: "var(--gradient-radial)" }}
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 opacity-[0.05]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)",
+                backgroundSize: "32px 32px",
+              }}
+            />
+            <span className="relative text-7xl">{project.icon}</span>
+          </>
+        )}
+
+        <span className="absolute left-4 top-4 z-10 rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-primary backdrop-blur">
           {t.projects.badges[project.badge]}
         </span>
-        <span className="relative text-7xl">{project.icon}</span>
 
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between px-3 opacity-0 transition-opacity group-hover/media:opacity-100">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/80 text-foreground backdrop-blur">
-            <ChevronLeft className="h-4 w-4" />
-          </span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/80 text-foreground backdrop-blur">
-            <ChevronRight className="h-4 w-4" />
-          </span>
-        </div>
+        {media.length > 1 && (
+          <>
+            <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between px-3">
+              <button
+                onClick={() => go(-1)}
+                aria-label="Previous"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/80 text-foreground backdrop-blur transition-colors hover:border-primary/50"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => go(1)}
+                aria-label="Next"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/80 text-foreground backdrop-blur transition-colors hover:border-primary/50"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
 
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1">
-          {Array.from({ length: project.slides }).map((_, i) => (
-            <span
-              key={i}
-              className={`h-[5px] rounded-full transition-all ${
-                i === 0 ? "w-3.5 bg-primary" : "w-[5px] bg-foreground/25"
-              }`}
-            />
-          ))}
-        </div>
+            <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-1">
+              {media.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setSlide(i)}
+                  aria-label={`Slide ${i + 1}`}
+                  className={`h-[5px] rounded-full transition-all ${
+                    i === slide ? "w-3.5 bg-primary" : "w-[5px] bg-foreground/40 hover:bg-foreground/60"
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
       {/* Detail (right) */}

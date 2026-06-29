@@ -164,43 +164,65 @@ export const translations: Record<Lang, Dict> = {
           ],
         },
         4: {
-          subtitle: "App de agendamento para barbearias",
-          meta: "Full Stack · Transferência com cliente · Docker",
+          subtitle: "CRM com copiloto de IA em tempo real",
+          meta: "IA · Vendas · Qualificação automatizada",
           description:
-            "Sistema completo de agendamento para barbearias com gestão de clientes, barbeiros e administradores. Filtragem dinâmica por especialidade, histórico de agendamentos e cancelamento em tempo real. Projeto construído para demonstração de transferência técnica com cliente.",
+            "CRM inteligente com assistente de IA embarcado que atua em tempo real durante reuniões de vendas. Transcreve conversas, preenche formulário BANT automaticamente, detecta objeções e sugere argumentos. Pipeline Kanban com movimentação automática de leads baseada em IA.",
           highlights: [
-            "Autenticação JWT com acesso por perfil (cliente, barbeiro, admin)",
-            "Disponibilidade em tempo real por barbeiro e especialidade",
-            "Deploy automatizado: Vercel + Render + Neon",
+            "Copiloto de IA que transcreve e qualifica leads em tempo real",
+            "Detecção automática de objeções com argumentos sugeridos",
+            "Pipeline Kanban com dossiê gerado por IA ao final de cada reunião",
           ],
         },
         5: {
-          subtitle: "CRM financeiro em microserviços",
-          meta: "Trabalho de conclusão · Arquitetura distribuída",
+          subtitle: "Processamento PIX em lote para empresas",
+          meta: "Fintech · Pagamentos em massa · Automação",
           description:
-            "Migração de um CRM monolítico para arquitetura de microserviços. Quatro serviços independentes (Auth, Customer, Product, Interaction) com banco de dados isolados, API Gateway e orquestração via Docker Compose.",
+            "Plataforma de processamento de pagamentos PIX em lote para operações empresariais. Upload de planilhas com centenas de pagamentos, validação em massa, processamento assíncrono via fila e relatório consolidado. Reduz horas de trabalho manual para minutos.",
           highlights: [
-            "Padrão database-per-service com PostgreSQL isolado por serviço",
-            "API Gateway com roteamento e autenticação JWT centralizada",
-            "Demonstração acadêmica de bifurcação por componentes",
+            "Processamento de centenas de pagamentos PIX em uma única operação",
+            "Validação em massa com relatório de erros antes do envio",
+            "Fila assíncrona com status em tempo real e comprovantes consolidados",
           ],
         },
         6: {
+          subtitle: "Mais de 10 portais — CMS multiplataforma",
+          meta: "Mais de 10 projetos · Sites em produção",
+          description:
+            "Mais de 10 portais de notícias construídos e mantidos em um CMS multiplataforma de larga escala. Pipelines de publicação automatizados, responsividade mobile, acessibilidade e otimização de performance via Cloudflare e AWS.",
+          highlights: [
+            "Sistemas de conteúdo escalados com mais de 10 anos em produção",
+            "Performance ajustada para entrega de notícias de alto tráfego",
+            "Fluxos de publicação automatizados com CI/CD",
+          ],
+        },
+        7: {
+          subtitle: "Plataforma de agendamento de serviços",
+          meta: "Full Stack · SaaS B2B · Docker",
+          description:
+            "Sistema completo de agendamento e gerenciamento de serviços com controle de acesso para clientes, prestadores e administradores. Oferece controle de disponibilidade em tempo real, filtragem dinâmica e painel administrativo.",
+          highlights: [
+            "Autenticação JWT com controle de acesso baseado em regras (RBAC)",
+            "Gestão de horários e disponibilidade em tempo real por prestador",
+            "Integração contínua e deploy simplificado via Docker",
+          ],
+        },
+        8: {
           subtitle: "Simulação de blockchain com Proof-of-Work",
           meta: "Backend · Threading · Análise de performance",
           description:
-            "Simulação simplificada de blockchain em Python com mineração por Proof-of-Work e análise de performance com múltiplas threads. Explora como o paralelismo afeta a mineração considerando limitações reais como o GIL do Python.",
+            "Simulação simplificada de blockchain em Python com mineração por Proof-of-Work e análise de performance com múltiplas threads.",
           highlights: [
             "Mineração PoW com dificuldade ajustável e validação de integridade",
             "Mineração concorrente multi-thread com competição por nonce",
             "Gráficos de performance e análise de overhead do sistema operacional",
           ],
         },
-        7: {
+        9: {
           subtitle: "Presente virtual para casais à distância",
           meta: "Projeto pessoal · WebRTC · Real-time",
           description:
-            "Ambiente virtual isométrico para casais à distância com avatares em tempo real, vídeo e áudio via WebRTC e música de fundo. Conexão peer-to-peer por salas com link compartilhável.",
+            "Ambiente virtual isométrico para casais à distância com avatares em tempo real, vídeo e áudio via WebRTC e música de fundo.",
           highlights: [
             "Vídeo e áudio peer-to-peer via PeerJS/WebRTC",
             "Avatares com movimentação em tempo real via Firebase",
@@ -241,8 +263,8 @@ export const translations: Record<Lang, Dict> = {
       bio: "I build scalable software systems and act as an embedded tech partner for companies that need technology done right — from architecture to deployment, without the overhead of a full in-house team.",
       projectsCta: "View Projects",
       stats: [
-        { k: "7+", v: "Projects shipped" },
-        { k: "3", v: "Languages" },
+        { k: "5+", v: "Years Delivering Solutions" },
+        { k: "25+", v: "Clients Served" },
         { k: "Full-stack", v: "Architecture to delivery" },
       ],
       talk: "Let's talk",
@@ -332,43 +354,65 @@ export const translations: Record<Lang, Dict> = {
           ],
         },
         4: {
-          subtitle: "Barbershop scheduling app",
-          meta: "Full Stack · Client handoff · Docker",
+          subtitle: "CRM with real-time AI copilot",
+          meta: "AI · Sales · Automated qualification",
           description:
-            "Full scheduling system for barbershops with client, barber and admin management. Dynamic specialty filtering, appointment history and real-time cancellation. Built as a client handoff demonstration project.",
+            "Intelligent CRM with an embedded AI assistant that operates in real time during sales meetings. Transcribes conversations, auto-fills BANT forms, detects objections and suggests counter-arguments. Kanban pipeline with AI-driven automatic lead movement.",
           highlights: [
-            "JWT auth with role-based access (client, barber, admin)",
-            "Real-time availability per barber and specialty",
-            "Automated deploy: Vercel + Render + Neon",
+            "AI copilot that transcribes and qualifies leads in real time",
+            "Automatic objection detection with suggested arguments",
+            "Kanban pipeline with AI-generated dossier after each meeting",
           ],
         },
         5: {
-          subtitle: "Financial CRM in microservices",
-          meta: "Graduation thesis · Distributed architecture",
+          subtitle: "Batch PIX processing for enterprises",
+          meta: "Fintech · Mass payments · Automation",
           description:
-            "Migration of a monolithic CRM to microservices architecture. Four independent services (Auth, Customer, Product, Interaction) with isolated databases, API Gateway and Docker Compose orchestration.",
+            "Batch PIX payment processing platform for enterprise operations. Spreadsheet upload with hundreds of payments, mass validation, async queue processing and consolidated reporting. Reduces hours of manual work to minutes.",
           highlights: [
-            "Database-per-service pattern with isolated PostgreSQL instances",
-            "API Gateway with centralized JWT routing and authentication",
-            "Academic demonstration of component-based bifurcation",
+            "Process hundreds of PIX payments in a single operation",
+            "Mass validation with error report before submission",
+            "Async queue with real-time status and consolidated receipts",
           ],
         },
         6: {
+          subtitle: "10+ portals — multiplatform CMS",
+          meta: "10+ projects · Live production sites",
+          description:
+            "Over 10 news portals built and maintained on a large-scale multiplatform CMS. Automated publishing pipelines, mobile responsiveness, accessibility and performance optimization via Cloudflare and AWS.",
+          highlights: [
+            "Scaled content systems with 10+ years in production",
+            "Performance tuned for high-traffic news delivery",
+            "CI/CD automated publishing workflows",
+          ],
+        },
+        7: {
+          subtitle: "Service scheduling platform",
+          meta: "Full Stack · B2B SaaS · Docker",
+          description:
+            "Comprehensive scheduling and service management system with role-based access for clients, providers, and administrators. Offers real-time availability tracking, dynamic filtering, and a powerful admin panel.",
+          highlights: [
+            "JWT authentication with role-based access control (RBAC)",
+            "Real-time availability and schedule management per provider",
+            "Continuous integration and simplified deployment using Docker",
+          ],
+        },
+        8: {
           subtitle: "Proof-of-Work blockchain simulation",
           meta: "Backend · Threading · Performance analysis",
           description:
-            "Simplified blockchain simulation in Python with Proof-of-Work mining and multi-thread performance analysis. Explores how parallelism affects mining considering real-world limitations like Python's GIL.",
+            "Simplified blockchain simulation in Python with Proof-of-Work mining and multi-thread performance analysis.",
           highlights: [
             "PoW mining with adjustable difficulty and integrity validation",
             "Concurrent multi-thread mining with nonce competition",
             "Performance graphs and OS scheduling overhead analysis",
           ],
         },
-        7: {
+        9: {
           subtitle: "Virtual gift for long-distance couples",
           meta: "Personal project · WebRTC · Real-time",
           description:
-            "Virtual isometric environment for long-distance couples with real-time avatars, video and audio via WebRTC and background music. Peer-to-peer room connection with shareable link.",
+            "Virtual isometric environment for long-distance couples with real-time avatars, video and audio via WebRTC and background music.",
           highlights: [
             "Peer-to-peer video and audio via PeerJS/WebRTC",
             "Real-time avatar movement via Firebase",
@@ -409,8 +453,8 @@ export const translations: Record<Lang, Dict> = {
       bio: "Construyo sistemas de software escalables y actúo como socio técnico integrado para empresas que necesitan tecnología bien hecha — de la arquitectura a la implementación, sin el coste de un equipo interno completo.",
       projectsCta: "Ver Proyectos",
       stats: [
-        { k: "7+", v: "Proyectos entregados" },
-        { k: "3", v: "Idiomas" },
+        { k: "5+", v: "Años Entregando Soluciones" },
+        { k: "25+", v: "Clientes Atendidos" },
         { k: "Full-stack", v: "De la arquitectura a la entrega" },
       ],
       talk: "Hablemos",
@@ -500,43 +544,65 @@ export const translations: Record<Lang, Dict> = {
           ],
         },
         4: {
-          subtitle: "App de reservas para barberías",
-          meta: "Full Stack · Entrega al cliente · Docker",
+          subtitle: "CRM con copiloto de IA en tiempo real",
+          meta: "IA · Ventas · Calificación automatizada",
           description:
-            "Sistema completo de reservas para barberías con gestión de clientes, barberos y administradores. Filtrado dinámico por especialidad, historial de citas y cancelación en tiempo real. Construido como demostración de transferencia técnica al cliente.",
+            "CRM inteligente con asistente de IA integrado que opera en tiempo real durante reuniones de ventas. Transcribe conversaciones, completa formularios BANT automáticamente, detecta objeciones y sugiere contraargumentos. Pipeline Kanban con movimiento automático de leads basado en IA.",
           highlights: [
-            "Autenticación JWT con acceso por rol (cliente, barbero, admin)",
-            "Disponibilidad en tiempo real por barbero y especialidad",
-            "Deploy automatizado: Vercel + Render + Neon",
+            "Copiloto de IA que transcribe y califica leads en tiempo real",
+            "Detección automática de objeciones con argumentos sugeridos",
+            "Pipeline Kanban con dosier generado por IA al final de cada reunión",
           ],
         },
         5: {
-          subtitle: "CRM financiero en microservicios",
-          meta: "Trabajo de grado · Arquitectura distribuida",
+          subtitle: "Procesamiento PIX por lotes para empresas",
+          meta: "Fintech · Pagos masivos · Automatización",
           description:
-            "Migración de un CRM monolítico a arquitectura de microservicios. Cuatro servicios independientes (Auth, Customer, Product, Interaction) con bases de datos aisladas, API Gateway y orquestación con Docker Compose.",
+            "Plataforma de procesamiento de pagos PIX por lotes para operaciones empresariales. Carga de planillas con cientos de pagos, validación masiva, procesamiento asíncrono vía cola y reportes consolidados. Reduce horas de trabajo manual a minutos.",
           highlights: [
-            "Patrón database-per-service con PostgreSQL aislado por servicio",
-            "API Gateway con enrutamiento y autenticación JWT centralizada",
-            "Demostración académica de bifurcación por componentes",
+            "Procesamiento de cientos de pagos PIX en una sola operación",
+            "Validación masiva con reporte de errores antes del envío",
+            "Cola asíncrona con estado en tiempo real y comprobantes consolidados",
           ],
         },
         6: {
+          subtitle: "Más de 10 portales — CMS multiplataforma",
+          meta: "Más de 10 proyectos · Sitios en producción",
+          description:
+            "Más de 10 portales de noticias construidos y mantenidos en un CMS multiplataforma de gran escala. Pipelines de publicación automatizados, responsividad móvil, accesibilidad y optimización de rendimiento vía Cloudflare y AWS.",
+          highlights: [
+            "Sistemas de contenido escalados con más de 10 años en producción",
+            "Rendimiento ajustado para entrega de noticias de alto tráfico",
+            "Flujos de publicación automatizados con CI/CD",
+          ],
+        },
+        7: {
+          subtitle: "Plataforma de reserva de servicios",
+          meta: "Full Stack · SaaS B2B · Docker",
+          description:
+            "Sistema completo de reservas y gestión de servicios con control de acceso para clientes, proveedores y administradores. Ofrece control de disponibilidad en tiempo real, filtrado dinámico y panel administrativo.",
+          highlights: [
+            "Autenticación JWT con control de acceso basado en reglas (RBAC)",
+            "Gestión de horarios y disponibilidad en tempo real por proveedor",
+            "Integración continua y despliegue simplificado mediante Docker",
+          ],
+        },
+        8: {
           subtitle: "Simulación de blockchain con Proof-of-Work",
           meta: "Backend · Threading · Análisis de rendimiento",
           description:
-            "Simulación simplificada de blockchain en Python con minería por Proof-of-Work y análisis de rendimiento con múltiples hilos. Explora cómo el paralelismo afecta la minería considerando limitaciones reales como el GIL de Python.",
+            "Simulación simplificada de blockchain en Python con minería por Proof-of-Work y análisis de rendimiento con múltiples hilos.",
           highlights: [
             "Minería PoW con dificultad ajustable y validación de integridad",
             "Minería concurrente multi-hilo con competición por nonce",
             "Gráficos de rendimiento y análisis de overhead del sistema operativo",
           ],
         },
-        7: {
+        9: {
           subtitle: "Regalo virtual para parejas a distancia",
           meta: "Proyecto personal · WebRTC · Tiempo real",
           description:
-            "Entorno virtual isométrico para parejas a distancia con avatares en tiempo real, vídeo y audio vía WebRTC y música de fondo. Conexión peer-to-peer por salas con enlace compartible.",
+            "Entorno virtual isométrico para parejas a distancia con avatares en tiempo real, vídeo y audio vía WebRTC y música de fondo.",
           highlights: [
             "Vídeo y audio peer-to-peer vía PeerJS/WebRTC",
             "Movimiento de avatares en tiempo real vía Firebase",

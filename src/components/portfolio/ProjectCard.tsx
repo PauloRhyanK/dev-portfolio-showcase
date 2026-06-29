@@ -10,34 +10,58 @@ type Props = {
 
 const ProjectMedia = ({ project }: { project: Project }) => {
   const { t } = useLang();
+  const cover = project.media?.[0];
+  const dots = project.media?.length ?? project.slides;
   return (
     <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-secondary">
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{ background: "var(--gradient-radial)" }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-      <span className="absolute left-3 top-3 rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-primary">
+      {cover ? (
+        cover.type === "video" ? (
+          <video
+            src={cover.src}
+            muted
+            loop
+            playsInline
+            autoPlay
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <img
+            src={cover.src}
+            alt={project.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )
+      ) : (
+        <>
+          <div
+            aria-hidden
+            className="absolute inset-0"
+            style={{ background: "var(--gradient-radial)" }}
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 opacity-[0.05]"
+            style={{
+              backgroundImage:
+                "linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)",
+              backgroundSize: "28px 28px",
+            }}
+          />
+          <span className="relative text-5xl transition-transform duration-500 group-hover:scale-110">
+            {project.icon}
+          </span>
+        </>
+      )}
+      <span className="absolute left-3 top-3 z-10 rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-primary backdrop-blur">
         {t.projects.badges[project.badge]}
       </span>
-      <span className="relative text-5xl transition-transform duration-500 group-hover:scale-110">
-        {project.icon}
-      </span>
-      <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1">
-        {Array.from({ length: project.slides }).map((_, i) => (
+      <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1">
+        {Array.from({ length: dots }).map((_, i) => (
           <span
             key={i}
             className={`h-[5px] rounded-full transition-all ${
-              i === 0 ? "w-3.5 bg-primary" : "w-[5px] bg-foreground/25"
+              i === 0 ? "w-3.5 bg-primary" : "w-[5px] bg-foreground/40"
             }`}
           />
         ))}
