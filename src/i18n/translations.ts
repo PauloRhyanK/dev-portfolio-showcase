@@ -196,39 +196,6 @@ export const translations: Record<Lang, Dict> = {
             "Fluxos de publicação automatizados com CI/CD",
           ],
         },
-        7: {
-          subtitle: "Plataforma de agendamento de serviços",
-          meta: "Full Stack · SaaS B2B · Docker",
-          description:
-            "Sistema completo de agendamento e gerenciamento de serviços com controle de acesso para clientes, prestadores e administradores. Oferece controle de disponibilidade em tempo real, filtragem dinâmica e painel administrativo.",
-          highlights: [
-            "Autenticação JWT com controle de acesso baseado em regras (RBAC)",
-            "Gestão de horários e disponibilidade em tempo real por prestador",
-            "Integração contínua e deploy simplificado via Docker",
-          ],
-        },
-        8: {
-          subtitle: "Simulação de blockchain com Proof-of-Work",
-          meta: "Backend · Threading · Análise de performance",
-          description:
-            "Simulação simplificada de blockchain em Python com mineração por Proof-of-Work e análise de performance com múltiplas threads.",
-          highlights: [
-            "Mineração PoW com dificuldade ajustável e validação de integridade",
-            "Mineração concorrente multi-thread com competição por nonce",
-            "Gráficos de performance e análise de overhead do sistema operacional",
-          ],
-        },
-        9: {
-          subtitle: "Presente virtual para casais à distância",
-          meta: "Projeto pessoal · WebRTC · Real-time",
-          description:
-            "Ambiente virtual isométrico para casais à distância com avatares em tempo real, vídeo e áudio via WebRTC e música de fundo.",
-          highlights: [
-            "Vídeo e áudio peer-to-peer via PeerJS/WebRTC",
-            "Avatares com movimentação em tempo real via Firebase",
-            "Projeto criativo feito como presente pessoal",
-          ],
-        },
       },
     },
     contact: {
@@ -386,39 +353,6 @@ export const translations: Record<Lang, Dict> = {
             "CI/CD automated publishing workflows",
           ],
         },
-        7: {
-          subtitle: "Service scheduling platform",
-          meta: "Full Stack · B2B SaaS · Docker",
-          description:
-            "Comprehensive scheduling and service management system with role-based access for clients, providers, and administrators. Offers real-time availability tracking, dynamic filtering, and a powerful admin panel.",
-          highlights: [
-            "JWT authentication with role-based access control (RBAC)",
-            "Real-time availability and schedule management per provider",
-            "Continuous integration and simplified deployment using Docker",
-          ],
-        },
-        8: {
-          subtitle: "Proof-of-Work blockchain simulation",
-          meta: "Backend · Threading · Performance analysis",
-          description:
-            "Simplified blockchain simulation in Python with Proof-of-Work mining and multi-thread performance analysis.",
-          highlights: [
-            "PoW mining with adjustable difficulty and integrity validation",
-            "Concurrent multi-thread mining with nonce competition",
-            "Performance graphs and OS scheduling overhead analysis",
-          ],
-        },
-        9: {
-          subtitle: "Virtual gift for long-distance couples",
-          meta: "Personal project · WebRTC · Real-time",
-          description:
-            "Virtual isometric environment for long-distance couples with real-time avatars, video and audio via WebRTC and background music.",
-          highlights: [
-            "Peer-to-peer video and audio via PeerJS/WebRTC",
-            "Real-time avatar movement via Firebase",
-            "Creative project made as a personal gift",
-          ],
-        },
       },
     },
     contact: {
@@ -574,39 +508,6 @@ export const translations: Record<Lang, Dict> = {
             "Sistemas de contenido escalados con más de 10 años en producción",
             "Rendimiento ajustado para entrega de noticias de alto tráfico",
             "Flujos de publicación automatizados con CI/CD",
-          ],
-        },
-        7: {
-          subtitle: "Plataforma de reserva de servicios",
-          meta: "Full Stack · SaaS B2B · Docker",
-          description:
-            "Sistema completo de reservas y gestión de servicios con control de acceso para clientes, proveedores y administradores. Ofrece control de disponibilidad en tiempo real, filtrado dinámico y panel administrativo.",
-          highlights: [
-            "Autenticación JWT con control de acceso basado en reglas (RBAC)",
-            "Gestión de horarios y disponibilidad en tempo real por proveedor",
-            "Integración continua y despliegue simplificado mediante Docker",
-          ],
-        },
-        8: {
-          subtitle: "Simulación de blockchain con Proof-of-Work",
-          meta: "Backend · Threading · Análisis de rendimiento",
-          description:
-            "Simulación simplificada de blockchain en Python con minería por Proof-of-Work y análisis de rendimiento con múltiples hilos.",
-          highlights: [
-            "Minería PoW con dificultad ajustable y validación de integridad",
-            "Minería concurrente multi-hilo con competición por nonce",
-            "Gráficos de rendimiento y análisis de overhead del sistema operativo",
-          ],
-        },
-        9: {
-          subtitle: "Regalo virtual para parejas a distancia",
-          meta: "Proyecto personal · WebRTC · Tiempo real",
-          description:
-            "Entorno virtual isométrico para parejas a distancia con avatares en tiempo real, vídeo y audio vía WebRTC y música de fondo.",
-          highlights: [
-            "Vídeo y audio peer-to-peer vía PeerJS/WebRTC",
-            "Movimiento de avatares en tiempo real vía Firebase",
-            "Proyecto creativo hecho como regalo personal",
           ],
         },
       },
