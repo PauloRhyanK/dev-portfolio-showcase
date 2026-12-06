@@ -26,7 +26,7 @@ Arraste para mover; roda do mouse ou pinça para aproximar. O índice no topo le
 | Fluxo de conversão | Os três caminhos até o contato |
 | Sistema visual | Cores, escala tipográfica, família dos produtos e a troca de fontes |
 | Páginas | Cada página em 1440 e em 390 de largura, com as seções e a intenção comercial de cada uma |
-| Storyboard do fio | A home com o fio congelado em cada marco da trilha |
+| Storyboard do fio | O trecho "o primeiro fio" da home, do emaranhado à linha |
 | Estados do mapa | Os seis estados do mapa da operação, em computador e celular |
 
 Para acrescentar uma prancha, inclua uma entrada em `src/quadro/pranchas.ts`. O teste `pranchas.test.ts` reprova pranchas sobrepostas.
@@ -35,7 +35,8 @@ Para acrescentar uma prancha, inclua uma entrada em `src/quadro/pranchas.ts`. O 
 
 | Parâmetro | Onde | Efeito |
 |---|---|---|
-| `?progresso=0..1` | `/p/home` e páginas de produto | Congela o fio nesse ponto |
+| `?progresso=0..1` | `/p/home` | Congela o fio do trecho "o primeiro fio" nesse ponto |
+| `?sem-abertura` | `/p/home` | Pula a abertura |
 | `?estado=passo1\|passo2\|passo3\|resultado-produto\|resultado-porta\|envio-falhou` | `/p/mapa` | Fixa um estado com respostas de exemplo |
 | `?tipo=agro\|crm\|church` | `/p/mapa` | Abre o mapa com o tipo de empresa preenchido |
 | `?envio=falha` | `/p/mapa` | Simula falha no registro do envio |
@@ -55,6 +56,7 @@ Para acrescentar uma prancha, inclua uma entrada em `src/quadro/pranchas.ts`. O 
 | `src/lib/fio` | Geometria, trilha e componente do fio | Movido como está |
 | `src/lib/mapa` | Nós, regras e armazenamento local do mapa | Movido como está |
 | `src/demos` | Demonstração do AgroFlow e roteiros | Ilhas React |
+| `src/site` | Direção de arte: três vozes, o nó (`Sinal`), peças reconstituídas (`Objetos`), topo, rodapé e movimento | Vira o sistema visual do site |
 | `src/paginas` | Protótipos das páginas | Reescritas em Astro |
 | `src/quadro` | O quadro e as pranchas | Continua aqui, como ferramenta |
 
@@ -66,3 +68,10 @@ Só entra em `src/lib/conteudo/produtos.ts` o que está na seção 4 da spec.
 - Orçamento de desempenho (LCP, INP, CLS) medido a cada alteração.
 - Registro do envio do mapa no servidor e medição dos eventos.
 - Valores finais de cor: o verde e o âmbar dos produtos não têm contraste suficiente como texto sobre o fundo claro, então cada produto tem um segundo tom (`corTexto`) para texto e botões.
+
+## Direção de arte
+
+- Três vozes com papel fixo: grotesca leve nos títulos, serifada em itálico só para fala de gente, monoespaçada só para fala do sistema.
+- O nó é o sinal da marca; cada produto tem o seu desenho (rota, degraus, roda).
+- As peças de papel são reconstituições com nomes fictícios, marcadas na legenda. A folha real do AgroFlow tem nomes de clientes e não pode ser publicada.
+- Provas e aberturas de produto ficam em fundo escuro; o resto alterna fundo mineral e papel.

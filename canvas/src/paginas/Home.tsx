@@ -1,136 +1,202 @@
-import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
+import { useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { Cabecalho } from '../componentes/Cabecalho';
-import { Prova } from '../componentes/Prova';
-import { PRODUTOS } from '../lib/conteudo/produtos';
+import { Demo } from '../demos/agroflow/Demo';
+import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
+import { PRODUTOS, type Produto } from '../lib/conteudo/produtos';
 import { Fio } from '../lib/fio/Fio';
-import { TRILHA_HOME, corEm } from '../lib/fio/trilha';
-import { usarProgresso, usarVertical } from '../lib/fio/usarProgresso';
-import './home.css';
+import type { Marco } from '../lib/fio/trilha';
+import { usarProgressoDe } from '../lib/fio/usarProgressoDe';
+import { FIO_COLAGEM } from '../site/fio-colagem';
+import { Pecas } from '../site/Objetos';
+import { Pagina } from '../site/Pagina';
+import { Sinal } from '../site/Sinal';
 
 const NOS = [
-  'O pedido chegou por áudio e ninguém anotou.',
-  'A planilha tem três versões, e cada pessoa usa uma.',
-  'O sistema novo não conversa com o antigo.',
-  'Só uma pessoa sabe como tudo funciona.',
+  { fala: 'O pedido chegou por áudio e ninguém anotou.', origem: 'WhatsApp', hora: '05:12' },
+  { fala: 'A planilha tem três versões, e cada pessoa usa uma.', origem: 'planilha', hora: '08:40' },
+  { fala: 'O sistema novo não conversa com o antigo.', origem: 'dois sistemas', hora: '11:05' },
+  { fala: 'Só uma pessoa sabe como tudo funciona.', origem: 'memória', hora: '17:30' },
 ];
 
+const FALAS: Record<Produto['id'], string> = {
+  agroflow: 'Às cinco da manhã o pedido chega por áudio. Alguém ouve, anota, digita e torce para não ter errado.',
+  'crm-os': 'Cada vendedor guarda os contatos do seu jeito. A meta só aparece no fim do mês.',
+  'church-manager': 'A inscrição está numa planilha, o roteiro num grupo de mensagens e os slides ficam para sábado à noite.',
+};
+
 const DECISOES = [
-  { etapa: 'Entender', decide: 'Uma pessoa conversa com quem vive a operação.', executa: 'O motor organiza o que foi ouvido.' },
-  { etapa: 'Definir', decide: 'Uma pessoa escolhe o que o produto faz e o que não faz.', executa: 'O motor detalha telas e regras.' },
-  { etapa: 'Construir', decide: 'Uma pessoa aprova cada entrega.', executa: 'O motor escreve, testa e revisa.' },
-  { etapa: 'Validar', decide: 'Uma pessoa confere com você, na operação real.', executa: 'O motor repete os testes a cada mudança.' },
-  { etapa: 'Evoluir', decide: 'Uma pessoa decide a próxima melhoria.', executa: 'O motor prepara as melhorias, e o suporte passa por ele.' },
+  { etapa: 'Entender', decide: 'Uma pessoa conversa com quem vive a operação.', executa: 'o motor organiza o que foi ouvido' },
+  { etapa: 'Definir', decide: 'Uma pessoa escolhe o que o produto faz e o que não faz.', executa: 'o motor detalha telas e regras' },
+  { etapa: 'Construir', decide: 'Uma pessoa aprova cada entrega.', executa: 'o motor escreve, testa e revisa' },
+  { etapa: 'Validar', decide: 'Uma pessoa confere com você, na operação real.', executa: 'o motor repete os testes a cada mudança' },
+  { etapa: 'Evoluir', decide: 'Uma pessoa decide a próxima melhoria.', executa: 'o motor prepara as melhorias, e o suporte passa por ele' },
 ];
 
 const RESPOSTAS = [
-  { pergunta: 'Quem me atende?', resposta: 'O suporte responde pelo mesmo motor que constrói o produto. Toda decisão tem uma pessoa responsável.' },
+  { pergunta: 'Quem me atende depois?', resposta: 'O suporte responde pelo mesmo motor que constrói o produto. Toda decisão tem uma pessoa responsável.' },
   { pergunta: 'O produto para no tempo?', resposta: 'Não. Cada produto roda uma operação real todos os dias, e o que ela pede vira melhoria.' },
   { pergunta: 'Como é começar?', resposta: 'Com implantação acompanhada: entramos na sua operação com você, um passo por vez.' },
 ];
 
-export function Home() {
-  const progresso = usarProgresso();
-  const vertical = usarVertical();
+const TRILHA_PONTA: Marco[] = [{ em: 0, forma: 'emaranhado' }, { em: 1, forma: 'linha' }];
+
+function Prova({ p, indice }: { p: Produto; indice: number }) {
   return (
-    <>
-      <Fio trilha={TRILHA_HOME} progresso={progresso} cor={corEm(progresso)} vertical={vertical} />
-      <Cabecalho />
-      <main className="home">
-        <section id="emaranhado" className="trecho abertura">
-          <div className="miolo">
-            <span className="rotulo">KusterTech · casa de produtos digitais</span>
-            <h1>O complexo, naturalmente simples.</h1>
-            <p className="apoio">Construímos produtos que organizam operações inteiras. Três deles já rodam empresas reais todos os dias.</p>
-            <ul className="atalhos" aria-label="Produtos">
-              {Object.values(PRODUTOS).map(p => (
-                <li key={p.id}><Link to={`/p/${p.id}`} style={{ ['--cor' as string]: p.cor }}>{p.nome}</Link></li>
-              ))}
+    <article className="dir-prova" style={{ '--cor': p.corClara, '--cor-texto': p.corTexto } as CSSProperties}>
+      <div className="prova-texto">
+        <p className="sis" data-reveal>prova 0{indice + 1} / 03 <i /> {p.cliente}</p>
+        <p className="prova-nome" data-reveal><Sinal de={p.id} tamanho={44} />{p.nome}</p>
+        <h3 className="prova-promessa" data-palavras>{p.promessa}</h3>
+        <p className="gente" data-reveal>“{FALAS[p.id]}”</p>
+        <p className="prova-apoio" data-reveal>{p.apoio}</p>
+        <Link to={`/p/${p.id}`} className="dir-linha" data-reveal><span>Conhecer o {p.nome}</span><span aria-hidden="true">→</span></Link>
+      </div>
+      {p.id === 'agroflow' ? (
+        <div className="prova-palco" data-reveal>
+          <p className="sis">experimente <i /> responda a dúvida do pedido</p>
+          <Demo compacta />
+        </div>
+      ) : (
+        <div className="prova-palco colagem dupla"><Pecas de={p.id} /></div>
+      )}
+      {p.id === 'agroflow' ? (
+        <dl className="prova-fatos">
+          <div data-reveal><dt className="sis">pedidos</dt><dd data-contar="680">680</dd></div>
+          <div data-reveal><dt className="sis">mensagens lidas</dt><dd data-contar="9287">9.287</dd></div>
+          <div data-reveal><dt className="sis">acerto em PDF</dt><dd data-contar="100" data-sufixo="%">100%</dd></div>
+          <div data-reveal><dt className="sis">acerto em conversa</dt><dd data-contar="70" data-sufixo="%">70%</dd></div>
+        </dl>
+      ) : (
+        <ul className="prova-hoje">{p.hoje.slice(0, 4).map((h, i) => <li key={h} data-reveal><span className="sis">hoje 0{i + 1}</span>{h}</li>)}</ul>
+      )}
+    </article>
+  );
+}
+
+export function Home() {
+  const trechoPonta = useRef<HTMLElement>(null);
+  const progresso = usarProgressoDe(trechoPonta);
+  const produtos = Object.values(PRODUTOS);
+  return (
+    <Pagina abertura>
+      <main>
+        <section className="dir-hero" id="emaranhado">
+          <div className="dir-hero-texto">
+            <p className="sis" data-reveal>nó 00 <i /> casa de produtos digitais</p>
+            <h1 data-palavras data-primeiro>O complexo, naturalmente simples.</h1>
+            <p className="dir-apoio" data-reveal>Construímos produtos que organizam operações inteiras. Três deles já rodam empresas reais, todos os dias.</p>
+            <ul className="atalhos-hero" aria-label="Atalhos para os produtos">
+              {produtos.map(p => <li key={p.id} style={{ '--cor-texto': p.corTexto } as CSSProperties}><Link to={`/p/${p.id}`}><Sinal de={p.id} tamanho={20} />{p.nome}</Link></li>)}
             </ul>
+            <p className="gente" data-reveal>“O pedido chegou por áudio e ninguém anotou.”</p>
           </div>
+          <div className="colagem">
+            <svg className="colagem-fio" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={FIO_COLAGEM} pathLength={1} data-fio="0.72" /></svg>
+            <Pecas de="agroflow" />
+          </div>
+          <ul className="em-operacao" aria-label="Produtos em operação">
+            {produtos.map((p, i) => (
+              <li key={p.id} data-reveal style={{ '--cor-texto': p.corTexto } as CSSProperties}>
+                <Link to={`/p/${p.id}`} aria-label={`${p.nome}: ${p.promessa}`}>
+                  <span className="sis">0{i + 1}</span>
+                  <Sinal de={p.id} tamanho={34} />
+                  <strong>{p.nome}</strong>
+                  <em>{p.promessa}</em>
+                  <span className="sis estado"><b />em operação</span>
+                  <span className="seta" aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section id="nos" className="trecho">
-          <div className="miolo">
-            <span className="rotulo">Os nós</span>
-            <h2>Toda operação começa assim.</h2>
-            <ul className="nos">{NOS.map(n => <li key={n}>{n}</li>)}</ul>
+        <section className="dir-nos" id="nos">
+          <div className="dir-nos-cabeca">
+            <p className="sis" data-reveal>nós 01 a 04 <i /> o que ouvimos de quem cuida da operação</p>
+            <h2 data-palavras>Toda operação começa com um nó.</h2>
           </div>
+          <ol>
+            {NOS.map((n, i) => (
+              <li key={n.fala} data-reveal>
+                <span className="sis">nó 0{i + 1}</span>
+                <p className="gente">“{n.fala}”</p>
+                <span className="sis meta">{n.hora} · {n.origem}</span>
+                <Sinal tamanho={40} />
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section id="primeiro-fio" className="trecho">
-          <div className="miolo">
-            <span className="rotulo">O primeiro fio</span>
-            <h2>Em todo emaranhado existe uma ponta. Nosso trabalho é encontrar essa ponta e puxar.</h2>
-          </div>
+        <section className="dir-ponta" id="primeiro-fio" ref={trechoPonta}>
+          <Fio className="ponta-fio" trilha={TRILHA_PONTA} progresso={progresso} cor="currentColor" vertical={false} />
+          <p className="sis" data-reveal>o primeiro fio <i /> a nossa tese</p>
+          <h2 data-palavras>Em todo emaranhado existe uma ponta. Nosso trabalho é encontrar essa ponta e puxar.</h2>
         </section>
 
-        <section id="tres-provas" className="trecho provas">
-          <div className="miolo">
-            <span className="rotulo">Três provas</span>
-            <h2>Três operações diferentes. O mesmo fio.</h2>
-          </div>
-          <Prova id="agroflow" />
-          <Prova id="crm-os" />
-          <Prova id="church-manager" />
+        <section className="dir-provas" id="tres-provas">
+          <header className="provas-cabeca">
+            <p className="sis" data-reveal>três provas <i /> três operações diferentes</p>
+            <h2 data-palavras>O mesmo fio, em três operações.</h2>
+          </header>
+          {produtos.map((p, i) => <Prova key={p.id} p={p} indice={i} />)}
         </section>
 
-        <section id="em-operacao" className="trecho">
-          <div className="miolo">
-            <span className="rotulo">Em operação</span>
-            <h2>O que já está rodando.</h2>
-            <div className="fatos">
-              {Object.values(PRODUTOS).map(p => (
-                <div key={p.id} style={{ ['--cor' as string]: p.cor }}>
-                  <h3>{p.nome}</h3>
-                  <ul>{p.fatos.map(f => <li key={f}>{f}</li>)}</ul>
-                </div>
-              ))}
-            </div>
+        <section className="dir-bloco papel" id="em-operacao">
+          <div className="bloco-cabeca">
+            <p className="sis" data-reveal>em operação <i /> fatos, sem adjetivos</p>
+            <h2 data-palavras>O que já está rodando.</h2>
           </div>
+          <ul className="linhas-fatos">
+            {produtos.map(p => (
+              <li key={p.id} data-reveal style={{ '--cor-texto': p.corTexto } as CSSProperties}>
+                <Sinal de={p.id} tamanho={40} />
+                <h3>{p.nome}</h3>
+                <ul>{p.fatos.map(f => <li key={f}>{f}</li>)}</ul>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section id="como-nasce" className="trecho">
-          <div className="miolo">
-            <span className="rotulo">Como nasce</span>
-            <h2>Uma pessoa decide. Um motor executa e confere.</h2>
-            <ol className="decisoes">
-              {DECISOES.map(d => (
-                <li key={d.etapa}>
-                  <h3>{d.etapa}</h3>
-                  <p><strong>Quem decide.</strong> {d.decide}</p>
-                  <p><strong>Quem executa.</strong> {d.executa}</p>
-                </li>
-              ))}
-            </ol>
-            <Link to="/p/metodo" className="botao vazado">Ver o método completo</Link>
+        <section className="dir-bloco" id="como-nasce">
+          <div className="bloco-cabeca">
+            <p className="sis" data-reveal>como nasce <i /> cinco pontos de decisão</p>
+            <h2 data-palavras>Uma pessoa decide. Um motor executa e confere.</h2>
+            <Link to="/p/metodo" className="dir-linha" data-reveal><span>Ver o método completo</span><span aria-hidden="true">→</span></Link>
           </div>
+          <ol className="decisoes">
+            {DECISOES.map((d, i) => (
+              <li key={d.etapa} data-reveal>
+                <span className="sis">0{i + 1}</span>
+                <h3>{d.etapa}</h3>
+                <p className="gente">{d.decide}</p>
+                <p className="sis">{d.executa}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section id="depois-da-entrega" className="trecho">
-          <div className="miolo">
-            <span className="rotulo">Depois da entrega</span>
-            <h2>O fio continua.</h2>
-            <dl className="respostas">
-              {RESPOSTAS.map(r => (<div key={r.pergunta}><dt>{r.pergunta}</dt><dd>{r.resposta}</dd></div>))}
-            </dl>
+        <section className="dir-bloco papel" id="depois-da-entrega">
+          <div className="bloco-cabeca">
+            <p className="sis" data-reveal>depois da entrega <i /> o que todo dono pergunta</p>
+            <h2 data-palavras>O fio continua.</h2>
           </div>
+          <dl className="perguntas">
+            {RESPOSTAS.map(r => (<div key={r.pergunta} data-reveal><dt className="gente">“{r.pergunta}”</dt><dd>{r.resposta}</dd></div>))}
+          </dl>
         </section>
 
-        <section id="seu-fio" className="trecho fecho">
-          <div className="miolo">
-            <span className="rotulo">O seu fio</span>
-            <h2>Realize mais, naturalmente.</h2>
-            <p className="apoio">Em menos de um minuto, monte o retrato da sua operação e veja por onde começar.</p>
-            <div className="acoes">
-              <Link to="/p/mapa" className="botao">Montar o mapa da minha operação</Link>
-              <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer" className="botao vazado">Falar pelo WhatsApp</a>
-              <a href={LINK_AGENDA} target="_blank" rel="noreferrer" className="botao vazado">Marcar uma conversa</a>
-            </div>
-            <p className="assinatura">Paulo Kuster, fundador</p>
+        <section className="dir-fecho" id="seu-fio">
+          <p className="sis" data-reveal>o seu fio <i /> menos de um minuto</p>
+          <h2 data-palavras>Realize mais, naturalmente.</h2>
+          <p className="dir-apoio" data-reveal>Monte o retrato da sua operação e veja por onde começar.</p>
+          <div className="acoes" data-reveal>
+            <Link to="/p/mapa" className="botao claro">Montar o mapa da minha operação</Link>
+            <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer" className="botao vazado claro">Falar pelo WhatsApp</a>
+            <a href={LINK_AGENDA} target="_blank" rel="noreferrer" className="botao vazado claro">Marcar uma conversa</a>
           </div>
+          <p className="gente assinatura" data-reveal>Paulo Kuster, fundador</p>
         </section>
       </main>
-    </>
+    </Pagina>
   );
 }

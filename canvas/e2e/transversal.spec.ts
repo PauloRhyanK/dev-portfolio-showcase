@@ -10,6 +10,7 @@ for (const rota of PAGINAS_P) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
   test(`${rota} passa na verificação de acessibilidade AA`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // mede o estado final, não o meio de uma entrada
     await page.goto(rota);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();

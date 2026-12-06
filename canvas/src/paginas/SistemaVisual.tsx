@@ -1,7 +1,8 @@
 import { useSearchParams } from 'react-router-dom';
 import { PRODUTOS } from '../lib/conteudo/produtos';
 import { Fio } from '../lib/fio/Fio';
-import './home.css';
+import { Sinal } from '../site/Sinal';
+import '../site/site.css';
 import './sistema-visual.css';
 
 const PARES = [
@@ -20,8 +21,8 @@ export function SistemaVisual() {
   const [parametros, definir] = useSearchParams();
   const atual = parametros.get('tipo') ?? 'a';
   return (
-    <main className="miolo sistema">
-      <span className="rotulo">Sistema visual · para escolher vendo</span>
+    <main className="dir miolo sistema">
+      <p className="sis">sistema visual <i /> para escolher vendo</p>
       <h1>O complexo, naturalmente simples.</h1>
       <div className="acoes" role="group" aria-label="Par de fontes">
         {PARES.map(p => (
@@ -33,7 +34,8 @@ export function SistemaVisual() {
         <h2>Escala tipográfica</h2>
         <h3>Título de bloco, em peso leve e corpo grande</h3>
         <p>Texto corrido. Frases curtas, na segunda pessoa, com o vocabulário de quem cuida da operação. 680 pedidos, 9.287 mensagens, 100% e 70%.</p>
-        <span className="rotulo">Rótulo em caixa alta</span>
+        <p className="gente" style={{ fontSize: '1.6rem' }}>“A fala de gente vem em itálico serifado.”</p>
+        <p className="sis">a fala do sistema <i /> 05:12 · 680 pedidos · em operação</p>
       </section>
 
       <section>
@@ -49,7 +51,7 @@ export function SistemaVisual() {
           {Object.values(PRODUTOS).map(p => (
             <div key={p.id}>
               <Fio className="fio-amostra" trilha={[{ em: 0, forma: p.forma }, { em: 1, forma: p.forma }]} progresso={1} cor={p.cor} vertical={false} />
-              <h3 style={{ color: p.corTexto }}>{p.nome}</h3>
+              <h3 style={{ color: p.corTexto, display: 'flex', gap: 10, alignItems: 'center' }}><Sinal de={p.id} tamanho={34} />{p.nome}</h3>
               <p>{p.promessa}</p>
             </div>
           ))}

@@ -10,6 +10,8 @@ export interface Produto {
   cor: string;
   /** Tom mais escuro da mesma cor, com contraste AA para texto e botões sobre o fundo claro. */
   corTexto: string;
+  /** Tom claro da mesma cor, para texto sobre o fundo escuro das provas. */
+  corClara: string;
   forma: 'rota' | 'etapas' | 'roda';
   cliente: string;
   hoje: string[];
@@ -26,6 +28,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     no: 'O pedido chega por áudio às cinco da manhã. Alguém ouve, anota, digita no sistema e torce para não ter errado a quantidade.',
     cor: '#157A54',
     corTexto: '#0E6243',
+    corClara: '#6FD3A4',
     forma: 'rota',
     cliente: 'uma distribuidora de hortifrúti',
     hoje: [
@@ -52,6 +55,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     no: 'Cada vendedor guarda os contatos do seu jeito. Ninguém sabe ao certo qual é o próximo passo de cada cliente, e a meta só aparece no fim do mês.',
     cor: '#1D5FA6',
     corTexto: '#1A5594',
+    corClara: '#8DBBF0',
     forma: 'etapas',
     cliente: 'um time comercial',
     hoje: [
@@ -74,6 +78,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     no: 'A inscrição do evento está numa planilha, o roteiro do culto num grupo de mensagens e os slides da pregação ficam para sábado à noite.',
     cor: '#B8791A',
     corTexto: '#805309',
+    corClara: '#E8B45A',
     forma: 'roda',
     cliente: 'uma igreja com várias unidades',
     hoje: [

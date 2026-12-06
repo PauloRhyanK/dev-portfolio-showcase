@@ -1,13 +1,11 @@
-import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Cabecalho } from '../componentes/Cabecalho';
+import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
 import { PRODUTOS, type IdProduto } from '../lib/conteudo/produtos';
-import { Fio } from '../lib/fio/Fio';
-import type { Marco } from '../lib/fio/trilha';
-import { usarProgresso, usarVertical } from '../lib/fio/usarProgresso';
-import './home.css';
-import './produto.css';
+import { caminhoSvg, forma } from '../lib/fio/formas';
+import { Pecas } from '../site/Objetos';
+import { Pagina } from '../site/Pagina';
+import { Sinal } from '../site/Sinal';
 
 const TIPO_DO_MAPA: Record<IdProduto, string> = { agroflow: 'agro', 'crm-os': 'crm', 'church-manager': 'church' };
 
@@ -19,84 +17,77 @@ const IMPLANTACAO = [
 
 export function Produto({ id, demo }: { id: IdProduto; demo: ReactNode }) {
   const p = PRODUTOS[id];
-  const progresso = usarProgresso();
-  const vertical = usarVertical();
-  const trilha: Marco[] = [{ em: 0, forma: 'emaranhado' }, { em: 0.5, forma: p.forma }, { em: 1, forma: 'linha' }];
   return (
-    <div className="produto" style={{ ['--cor' as string]: p.cor, ['--cor-texto' as string]: p.corTexto }}>
-      <Fio trilha={trilha} progresso={progresso} cor={p.cor} vertical={vertical} />
-      <Cabecalho />
-      <main>
-        <section id="promessa" className="trecho abertura">
-          <div className="miolo">
-            <span className="selo">Em operação, abrindo para novos clientes</span>
-            <span className="rotulo">{p.nome}</span>
-            <h1>{p.promessa}</h1>
-            <p className="apoio">{p.apoio}</p>
-            <a className="botao" href="#demonstracao">Experimentar</a>
+    <Pagina produto={p}>
+      <main className="produto">
+        <section id="promessa" className="prod-hero">
+          <svg className="prod-forma" viewBox="0 0 600 330" preserveAspectRatio="none" aria-hidden="true"><path d={caminhoSvg(forma(p.forma))} pathLength={1} data-fio="1" /></svg>
+          <div className="prod-hero-texto">
+            <p className="sis" data-reveal>produto <i /> {p.cliente}</p>
+            <p className="prova-nome" data-reveal><Sinal de={p.id} tamanho={44} />{p.nome}</p>
+            <h1 data-palavras data-primeiro>{p.promessa}</h1>
+            <p className="prova-apoio" data-reveal>{p.apoio}</p>
+            <p className="selo" data-reveal><b />Em operação, abrindo para novos clientes</p>
+            <a className="botao claro" href="#demonstracao" data-reveal>Experimentar</a>
           </div>
+          <div className={`colagem ${id === 'agroflow' ? '' : 'dupla'}`}><Pecas de={id} /></div>
         </section>
 
-        <section id="no" className="trecho">
-          <div className="miolo">
-            <span className="rotulo">O nó</span>
-            <h2 className="no-texto">{p.no}</h2>
-          </div>
+        <section id="no" className="dir-bloco prod-no">
+          <p className="sis" data-reveal>o nó <i /> como é hoje, sem o {p.nome}</p>
+          <p className="gente no-fala" data-reveal>“{p.no}”</p>
         </section>
 
-        <section id="demonstracao" className="trecho">
-          <div className="miolo">
-            <span className="rotulo">A demonstração</span>
-            <h2>Faça você.</h2>
-            {demo}
+        <section id="demonstracao" className="dir-bloco papel">
+          <div className="bloco-cabeca">
+            <p className="sis" data-reveal>a demonstração <i /> com dados de exemplo</p>
+            <h2 data-palavras>Faça você.</h2>
           </div>
+          <div className="prod-demo" data-reveal>{demo}</div>
         </section>
 
-        <section id="hoje-e-a-caminho" className="trecho">
-          <div className="miolo">
-            <span className="rotulo">O que existe</span>
-            <div className="duas-listas">
-              <div>
-                <h3>Hoje</h3>
-                <ul>{p.hoje.map(h => <li key={h}>{h}</li>)}</ul>
-              </div>
-              <div>
-                <h3>A caminho</h3>
-                {p.aCaminho.length > 0 ? <ul>{p.aCaminho.map(h => <li key={h}>{h}</li>)}</ul> : <p>Nada anunciado por enquanto.</p>}
-              </div>
+        <section id="hoje-e-a-caminho" className="dir-bloco">
+          <div className="bloco-cabeca">
+            <p className="sis" data-reveal>o que existe <i /> sem misturar com o que vem</p>
+            <h2 data-palavras>Pronto e por vir.</h2>
+          </div>
+          <div className="duas-listas">
+            <div data-reveal>
+              <h3>Hoje</h3>
+              <ol>{p.hoje.map((h, i) => <li key={h}><span className="sis">{String(i + 1).padStart(2, '0')}</span>{h}</li>)}</ol>
+            </div>
+            <div data-reveal className="a-caminho">
+              <h3>A caminho</h3>
+              {p.aCaminho.length > 0 ? <ol>{p.aCaminho.map(h => <li key={h}><span className="sis">em breve</span>{h}</li>)}</ol> : <p>Nada anunciado por enquanto.</p>}
             </div>
           </div>
         </section>
 
-        <section id="implantacao" className="trecho">
-          <div className="miolo">
-            <span className="rotulo">Implantação acompanhada</span>
-            <h2>Como é começar.</h2>
-            <dl className="respostas">
-              {IMPLANTACAO.map(i => (<div key={i.titulo}><dt>{i.titulo}</dt><dd>{i.texto}</dd></div>))}
-            </dl>
+        <section id="implantacao" className="dir-bloco papel">
+          <div className="bloco-cabeca">
+            <p className="sis" data-reveal>implantação acompanhada <i /> três compromissos</p>
+            <h2 data-palavras>Como é começar.</h2>
           </div>
+          <dl className="perguntas">
+            {IMPLANTACAO.map(i => (<div key={i.titulo} data-reveal><dt>{i.titulo}</dt><dd>{i.texto}</dd></div>))}
+          </dl>
         </section>
 
-        <section id="fatos" className="trecho">
-          <div className="miolo">
-            <span className="rotulo">Fatos</span>
-            <ul className="fatos-produto">{p.fatos.map(f => <li key={f}>{f}</li>)}</ul>
-          </div>
+        <section id="fatos" className="prod-fatos">
+          <p className="sis" data-reveal>fatos <i /> {p.cliente}</p>
+          <ul>{p.fatos.map(f => <li key={f} data-reveal>{f}</li>)}</ul>
         </section>
 
-        <section id="conversa" className="trecho fecho">
-          <div className="miolo">
-            <span className="rotulo">Próximo passo</span>
-            <h2>Veja se o {p.nome} serve para a sua operação.</h2>
-            <div className="acoes">
-              <Link className="botao" to={`/p/mapa?tipo=${TIPO_DO_MAPA[id]}`}>Montar o mapa da minha operação</Link>
-              <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer" className="botao vazado">Falar pelo WhatsApp</a>
-              <a href={LINK_AGENDA} target="_blank" rel="noreferrer" className="botao vazado">Marcar uma conversa</a>
-            </div>
+        <section id="conversa" className="dir-bloco prod-conversa">
+          <p className="sis" data-reveal>próximo passo <i /> menos de um minuto</p>
+          <h2 data-palavras>Veja se o {p.nome} serve para a sua operação.</h2>
+          <div className="acoes" data-reveal>
+            <Link className="botao" to={`/p/mapa?tipo=${TIPO_DO_MAPA[id]}`}>Montar o mapa da minha operação</Link>
+            <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer" className="botao vazado">Falar pelo WhatsApp</a>
+            <a href={LINK_AGENDA} target="_blank" rel="noreferrer" className="botao vazado">Marcar uma conversa</a>
           </div>
         </section>
       </main>
-    </div>
+    </Pagina>
   );
 }

@@ -28,3 +28,31 @@ test('?progresso congela o fio', async ({ page }) => {
   await page.goto('/p/home?progresso=0.46');
   await expect(page.locator('[data-progresso]')).toHaveAttribute('data-progresso', '0.46');
 });
+
+test('o topo traz três peças que conversam: papel, conversa e tela', async ({ page }) => {
+  await page.goto('/p/home?sem-abertura');
+  for (const legenda of ['folha de separação', 'conversa', 'pedido conferido']) await expect(page.locator('#emaranhado .colagem').getByText(legenda).first()).toBeAttached();
+  await expect(page.locator('#emaranhado .sinal').first()).toBeAttached();
+});
+test('as três provas ficam em fundo escuro, cada uma com o seu par de peças ou a demonstração', async ({ page }) => {
+  await page.goto('/p/home?sem-abertura');
+  await expect(page.locator('#tres-provas')).toHaveCSS('background-color', 'rgb(11, 29, 26)');
+  await expect(page.locator('#tres-provas article')).toHaveCount(3);
+  await expect(page.locator('#tres-provas').getByText('planilha de contatos')).toBeAttached();
+  await expect(page.locator('#tres-provas').getByText('roteiro do culto')).toBeAttached();
+});
+test('a abertura sai sozinha e libera a página', async ({ page }) => {
+  await page.goto('/p/home');
+  await expect(page.locator('.abertura-cortina')).toHaveCount(0, { timeout: 5000 });
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+});
+test('movimento reduzido: sem abertura e nada escondido', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/p/home');
+  await expect(page.locator('.abertura-cortina')).toHaveCount(0);
+  for (const el of await page.locator('[data-reveal]').all()) await expect(el).not.toHaveCSS('opacity', '0');
+});
+test('a âncora leva ao trecho pedido', async ({ page }) => {
+  await page.goto('/p/home?progresso=0.5#primeiro-fio');
+  await expect(page.locator('#primeiro-fio')).toBeInViewport();
+});

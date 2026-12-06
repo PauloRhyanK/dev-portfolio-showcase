@@ -1,13 +1,13 @@
 import { LINK_AGENDA, LINK_WHATSAPP, linkWhatsAppCom } from '../lib/conteudo/contato';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Cabecalho } from '../componentes/Cabecalho';
 import { PRODUTOS } from '../lib/conteudo/produtos';
 import { Fio } from '../lib/fio/Fio';
 import type { Marco } from '../lib/fio/trilha';
 import { gravar, ler } from '../lib/mapa/guardar';
 import { NOS, ROTULO_TAMANHO, ROTULO_TIPO, type Tamanho, type Tipo } from '../lib/mapa/nos';
 import { avaliar, mensagemWhatsApp, type Respostas, type Resultado } from '../lib/mapa/regras';
+import { Pagina } from '../site/Pagina';
 import './mapa.css';
 
 interface Estado { respostas: Partial<Respostas>; continuou: boolean; enviado: boolean; falhou: boolean; fixo: boolean }
@@ -70,13 +70,12 @@ export function Mapa() {
   };
 
   return (
-    <>
-      <Cabecalho />
-      <main className="mapa miolo">
+    <Pagina>
+      <main className="mapa dir-bloco">
         <div className="mapa-topo">
-          <span className="rotulo">Menos de um minuto · três lacunas</span>
+          <p className="sis">menos de um minuto <i /> três lacunas</p>
           <h1>Mapa da operação</h1>
-          <p className="apoio">Complete a frase. No fim, você recebe o retrato da sua operação e por onde começar.</p>
+          <p className="dir-apoio">Complete a frase. No fim, você recebe o retrato da sua operação e por onde começar.</p>
           <p className="atalhos-contato">
             Prefere ir direto? <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer">Falar pelo WhatsApp</a> ou <a href={LINK_AGENDA} target="_blank" rel="noreferrer">Marcar uma conversa</a>.
           </p>
@@ -145,9 +144,9 @@ export function Mapa() {
         <div aria-live="polite">
           {resultado && (
             <section className="resultado" style={{ ['--cor' as string]: produto ? produto.cor : 'var(--tinta)', ['--cor-texto' as string]: produto ? produto.corTexto : 'var(--tinta)' }}>
-              <span className="rotulo">{produto ? 'Por onde começar' : 'Porta seletiva'}</span>
+              <p className="sis">{produto ? 'por onde começar' : 'porta seletiva'}</p>
               <h2>{produto ? produto.nome : 'Algo novo'}</h2>
-              <p className="frase-pronta">{resultado.frase}</p>
+              <p className="frase-pronta gente">“{resultado.frase}”</p>
               <ul className="linhas">
                 {resultado.linhas.map(l => (
                   <li key={l.id} data-situacao={l.situacao}>
@@ -176,7 +175,7 @@ export function Mapa() {
               {enviado && (
                 <div className="enviado">
                   {falhou && <p role="alert">Não conseguimos registrar o seu mapa. O envio agora depende da mensagem abaixo.</p>}
-                  <span className="rotulo">Mensagem pronta</span>
+                  <p className="sis">mensagem pronta</p>
                   <p data-testid="mensagem" className="mensagem">{mensagem}</p>
                   <div className="acoes">
                     <a className="botao" href={linkWhatsAppCom(mensagem)} target="_blank" rel="noreferrer">Abrir no WhatsApp</a>
@@ -188,6 +187,6 @@ export function Mapa() {
           )}
         </div>
       </main>
-    </>
+    </Pagina>
   );
 }

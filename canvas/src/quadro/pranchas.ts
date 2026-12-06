@@ -1,5 +1,4 @@
 import { PAGINAS } from '../lib/conteudo/site';
-import { TRILHA_HOME } from '../lib/fio/trilha';
 
 export type Grupo = 'Mapa do site' | 'Páginas' | 'Storyboard do fio' | 'Estados do mapa' | 'Fluxo de conversão' | 'Sistema visual';
 
@@ -29,6 +28,9 @@ export const LINHAS: Record<Grupo, { x: number; y: number }> = {
   'Estados do mapa': { x: 0, y: 2060 },
 };
 
+/** Pontos do trecho "o primeiro fio" mostrados no storyboard: do emaranhado à linha. */
+export const MARCOS_DO_FIO = [0, 0.25, 0.5, 0.75, 1];
+
 const ESTADOS: [string, string][] = [
   ['passo1', 'Passo 1: tipo de empresa'],
   ['passo2', 'Passo 2: os nós'],
@@ -51,8 +53,8 @@ export const PRANCHAS: DefPrancha[] = [
   { id: 'fluxo-de-conversao', grupo: 'Fluxo de conversão', titulo: 'Fluxo de conversão', largura: 1440, altura: 900, ...LINHAS['Fluxo de conversão'] },
   ...par('Sistema visual', 'sistema-visual', 'Sistema visual', '/p/sistema-visual', 0),
   ...PAGINAS.flatMap((p, i) => par('Páginas', `pagina-${p.id}`, p.titulo, `/p/${p.id}`, i)),
-  ...TRILHA_HOME.map((m, i): DefPrancha => ({
-    id: `fio-${i}`, grupo: 'Storyboard do fio', titulo: `Fio em ${Math.round(m.em * 100)}%: ${m.forma}`, src: `/p/home?progresso=${m.em}`,
+  ...MARCOS_DO_FIO.map((k, i): DefPrancha => ({
+    id: `fio-${i}`, grupo: 'Storyboard do fio', titulo: `O primeiro fio em ${Math.round(k * 100)}%`, src: `/p/home?progresso=${k}#primeiro-fio`,
     largura: 1440, altura: 900, x: LINHAS['Storyboard do fio'].x + i * 600, y: LINHAS['Storyboard do fio'].y,
   })),
   ...ESTADOS.flatMap(([estado, titulo], i) => par('Estados do mapa', `mapa-${estado}`, titulo, `/p/mapa?estado=${estado}`, i)),

@@ -1,13 +1,14 @@
 import { PAGINAS } from '../lib/conteudo/site';
-import { ESCALA, PRANCHAS } from './pranchas';
+import { ESCALA, MARCOS_DO_FIO, PRANCHAS } from './pranchas';
 
 test('toda página tem prancha de computador e de celular', () => {
   for (const p of PAGINAS) for (const largura of [1440, 390])
     expect(PRANCHAS.some(x => x.grupo === 'Páginas' && x.src === `/p/${p.id}` && x.largura === largura)).toBe(true);
 });
-test('o storyboard do fio tem um quadro por marco da trilha', () => {
+test('o storyboard do fio mostra o trecho "o primeiro fio" do emaranhado à linha', () => {
+  expect(MARCOS_DO_FIO[0]).toBe(0); expect(MARCOS_DO_FIO.at(-1)).toBe(1);
   expect(PRANCHAS.filter(p => p.grupo === 'Storyboard do fio').map(p => p.src))
-    .toEqual([0, 0.2, 0.34, 0.46, 0.56, 0.66, 0.78, 1].map(k => `/p/home?progresso=${k}`));
+    .toEqual(MARCOS_DO_FIO.map(k => `/p/home?progresso=${k}#primeiro-fio`));
 });
 test('os seis estados do mapa têm prancha de computador e de celular', () => {
   for (const e of ['passo1', 'passo2', 'passo3', 'resultado-produto', 'resultado-porta', 'envio-falhou'])

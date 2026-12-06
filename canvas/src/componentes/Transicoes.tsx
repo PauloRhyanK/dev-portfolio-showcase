@@ -7,9 +7,14 @@ type ComTransicao = Document & { startViewTransition?: (atualizar: () => void) =
 /** Volta ao topo a cada página e usa a transição nativa do navegador quando ela existe. */
 export function Transicoes() {
   const navegar = useNavigate();
-  const { pathname, search } = useLocation();
+  const { pathname, search, hash } = useLocation();
 
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  // A cada página: topo, ou o trecho pedido na âncora (usado pelas pranchas do quadro).
+  useEffect(() => {
+    const alvo = hash ? document.getElementById(hash.slice(1)) : null;
+    if (alvo) alvo.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   // ?tipo=a|b|c troca o par de fontes da página inteira.
   useEffect(() => {
