@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Demo as DemoAgroflow } from './demos/agroflow/Demo';
+import { Direcao } from './direcao/Direcao';
 import { Roteiro } from './demos/Roteiro';
 import { ROTEIROS } from './demos/roteiros';
 import { Home } from './paginas/Home';
@@ -22,6 +23,7 @@ export const ROTAS: { caminho: string; titulo: string }[] = [
   { caminho: '/p/mapa', titulo: 'Mapa da operação' },
   { caminho: '/p/privacidade', titulo: 'Privacidade' },
   { caminho: '/p/sistema-visual', titulo: 'Sistema visual' },
+  { caminho: '/p/direcao', titulo: 'Direção de arte' },
 ];
 
 const TELAS: Record<string, ReactNode> = {
@@ -34,6 +36,7 @@ const TELAS: Record<string, ReactNode> = {
   '/p/mapa': <Mapa />,
   '/p/privacidade': <Privacidade />,
   '/p/sistema-visual': <SistemaVisual />,
+  '/p/direcao': <Direcao />,
 };
 
 export function Aplicacao() {
