@@ -24,7 +24,7 @@ const INTERACOES: Record<IdProduto, ReactNode> = {
 export function Prova({ id }: { id: IdProduto }) {
   const p = PRODUTOS[id];
   return (
-    <article className="prova" style={{ ['--cor' as string]: p.cor }}>
+    <article className="prova" style={{ ['--cor' as string]: p.cor, ['--cor-texto' as string]: p.corTexto }}>
       <div className="prova-texto">
         <span className="rotulo">{p.nome} · em operação em {p.cliente}</span>
         <h3 className="prova-promessa">{p.promessa}</h3>

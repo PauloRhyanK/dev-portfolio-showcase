@@ -8,7 +8,7 @@
 .pedido li[data-situacao='duvida'] { background: #FFF3D6; padding-inline: 10px; border-radius: 6px; }
 .duvida { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .duvida .botao { padding: 7px 14px; font-size: 0.9rem; }
-.aviso { color: var(--agro); font-weight: 600; }
+.aviso { color: #0E6243; font-weight: 600; }
 .depois { border-top: 1px solid var(--linha); padding-top: 20px; }
 .demo-agro table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 .demo-agro th, .demo-agro td { text-align: left; padding: 8px 12px 8px 0; border-top: 1px solid var(--linha); }

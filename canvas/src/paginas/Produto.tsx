@@ -22,7 +22,7 @@ export function Produto({ id, demo }: { id: IdProduto; demo: ReactNode }) {
   const vertical = usarVertical();
   const trilha: Marco[] = [{ em: 0, forma: 'emaranhado' }, { em: 0.5, forma: p.forma }, { em: 1, forma: 'linha' }];
   return (
-    <div className="produto" style={{ ['--cor' as string]: p.cor }}>
+    <div className="produto" style={{ ['--cor' as string]: p.cor, ['--cor-texto' as string]: p.corTexto }}>
       <Fio trilha={trilha} progresso={progresso} cor={p.cor} vertical={vertical} />
       <Cabecalho />
       <main>

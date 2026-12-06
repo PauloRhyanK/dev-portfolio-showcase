@@ -135,7 +135,7 @@ export function Mapa() {
 
         <div aria-live="polite">
           {resultado && (
-            <section className="resultado" style={{ ['--cor' as string]: produto ? produto.cor : 'var(--tinta)' }}>
+            <section className="resultado" style={{ ['--cor' as string]: produto ? produto.cor : 'var(--tinta)', ['--cor-texto' as string]: produto ? produto.corTexto : 'var(--tinta)' }}>
               <span className="rotulo">{produto ? 'Por onde começar' : 'Porta seletiva'}</span>
               <h2>{produto ? produto.nome : 'Algo novo'}</h2>
               <p className="frase-pronta">{resultado.frase}</p>

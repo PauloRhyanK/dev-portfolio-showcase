@@ -26,8 +26,8 @@ main { position: relative; z-index: 1; }
 .provas { gap: 72px; }
 .prova { width: 100%; max-width: var(--largura); margin: 0 auto; padding-inline: clamp(20px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: center; min-height: 70vh; }
 .prova-texto { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-.prova .rotulo { color: var(--cor); }
-.prova-promessa { font-size: clamp(2rem, 4.4vw, 3.2rem); color: var(--cor); }
+.prova .rotulo { color: var(--cor-texto); }
+.prova-promessa { font-size: clamp(2rem, 4.4vw, 3.2rem); color: var(--cor-texto); }
 .prova-palco { min-width: 0; }
 @media (max-width: 900px) { .prova { grid-template-columns: minmax(0, 1fr); } }
 

@@ -1,6 +1,6 @@
-.produto h1 { color: var(--cor); }
-.produto .botao:not(.vazado) { background: var(--cor); border-color: var(--cor); }
-.selo { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; padding: 6px 14px; border: 1px solid var(--cor); color: var(--cor); border-radius: 999px; background: var(--papel); }
+.produto h1 { color: var(--cor-texto); }
+.produto .botao:not(.vazado) { background: var(--cor-texto); border-color: var(--cor-texto); }
+.selo { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; padding: 6px 14px; border: 1px solid var(--cor-texto); color: var(--cor-texto); border-radius: 999px; background: var(--papel); }
 .selo::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--cor); }
 .trecho h2.no-texto { max-width: 26ch; font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.15; }
 .duas-listas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; width: 100%; }

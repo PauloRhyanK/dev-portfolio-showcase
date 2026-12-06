@@ -6,7 +6,10 @@ export interface Produto {
   promessa: string;
   apoio: string;
   no: string;
+  /** Cor do fio e de marcas gráficas. */
   cor: string;
+  /** Tom mais escuro da mesma cor, com contraste AA para texto e botões sobre o fundo claro. */
+  corTexto: string;
   forma: 'rota' | 'etapas' | 'roda';
   cliente: string;
   hoje: string[];
@@ -22,6 +25,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     apoio: 'O pedido que chega pelo WhatsApp sai conferido, somado e separado por rota.',
     no: 'O pedido chega por áudio às cinco da manhã. Alguém ouve, anota, digita no sistema e torce para não ter errado a quantidade.',
     cor: '#157A54',
+    corTexto: '#0E6243',
     forma: 'rota',
     cliente: 'uma distribuidora de hortifrúti',
     hoje: [
@@ -47,6 +51,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     apoio: 'Estratégia, execução e dados do time comercial no mesmo lugar.',
     no: 'Cada vendedor guarda os contatos do seu jeito. Ninguém sabe ao certo qual é o próximo passo de cada cliente, e a meta só aparece no fim do mês.',
     cor: '#1D5FA6',
+    corTexto: '#1A5594',
     forma: 'etapas',
     cliente: 'um time comercial',
     hoje: [
@@ -68,6 +73,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     apoio: 'Eventos, cultos, pregações e finanças da igreja em um só painel.',
     no: 'A inscrição do evento está numa planilha, o roteiro do culto num grupo de mensagens e os slides da pregação ficam para sábado à noite.',
     cor: '#B8791A',
+    corTexto: '#805309',
     forma: 'roda',
     cliente: 'uma igreja com várias unidades',
     hoje: [
