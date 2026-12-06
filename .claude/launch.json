@@ -1,6 +1,25 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "canvas", "runtimeExecutable": "pnpm", "runtimeArgs": ["--dir", "canvas", "dev"], "port": 5180 }
+    {
+      "name": "canvas",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "canvas",
+        "dev"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "site",
+        "servir"
+      ],
+      "port": 4331
+    }
   ]
 }
