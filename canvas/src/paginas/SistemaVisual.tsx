@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
-import { PRODUTOS } from '../lib/conteudo/produtos';
-import { Fio } from '../lib/fio/Fio';
-import '../site/site.css';
+import { PRODUTOS } from '@site/lib/conteudo/produtos';
+import { Fio } from '@site/lib/fio/Fio';
+import '@site/componentes/site.css';
 import './sistema-visual.css';
 
 const PARES = [

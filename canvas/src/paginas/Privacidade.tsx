@@ -1,4 +1,4 @@
-import { Pagina } from '../site/Pagina';
+import { Pagina } from '@site/componentes/Pagina';
 
 export function Privacidade() {
   return (

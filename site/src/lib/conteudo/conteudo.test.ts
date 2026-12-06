@@ -44,7 +44,7 @@ test('toda tela do modo demonstração tem a captura no lugar', () => {
     expect(p.telas.length).toBeGreaterThanOrEqual(4);
     expect(new Set(p.telas.map(t => t.id)).size).toBe(p.telas.length);
     for (const t of p.telas.filter(t => t.src)) {
-      expect(existsSync(join(process.cwd(), 'public', t.src!)), t.src).toBe(true);
+      expect(existsSync(join(process.cwd(), 'src/assets', t.src!)), t.src).toBe(true);
       expect(t.largura! > 0 && t.altura! > 0).toBe(true);
     }
   }

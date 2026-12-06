@@ -1,3 +1,10 @@
+@import '@fontsource-variable/archivo';
+@import '@fontsource-variable/schibsted-grotesk';
+
+/* Pares de fontes alternativos, trocados com ?tipo=b ou ?tipo=c em qualquer rota /p/*. */
+[data-tipo='b'] { --fonte-titulo: 'Archivo Variable', Arial, sans-serif; --fonte-texto: 'Archivo Variable', system-ui, sans-serif; }
+[data-tipo='c'] { --fonte-titulo: 'Schibsted Grotesk Variable', Arial, sans-serif; --fonte-texto: 'Instrument Sans Variable', system-ui, sans-serif; }
+
 .sistema { padding-block: 64px 120px; display: flex; flex-direction: column; gap: 40px; align-items: flex-start; }
 .sistema section { display: flex; flex-direction: column; gap: 16px; width: 100%; border-top: 1px solid var(--tinta); padding-top: 24px; }
 .sistema h2 { font-size: 1.6rem; }

@@ -1,4 +1,4 @@
-import { PAGINAS } from '../lib/conteudo/site';
+import { PAGINAS } from '@site/lib/conteudo/site';
 import { ESCALA, MARCOS_DO_FIO, PRANCHAS } from './pranchas';
 
 test('toda página tem prancha de computador e de celular', () => {

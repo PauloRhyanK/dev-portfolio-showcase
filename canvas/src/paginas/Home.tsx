@@ -1,16 +1,16 @@
 import { useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
-import { PRODUTOS, type IdProduto, type Produto } from '../lib/conteudo/produtos';
-import { Fio } from '../lib/fio/Fio';
-import type { Marco } from '../lib/fio/trilha';
-import { usarProgressoDe } from '../lib/fio/usarProgressoDe';
-import { Acompanhamento } from '../site/Acompanhamento';
-import { FIO_COLAGEM } from '../site/fio-colagem';
-import { Ciclo } from '../site/fluxo/Ciclo';
-import { FioEscalado } from '../site/FioEscalado';
-import { Pagina } from '../site/Pagina';
-import { Print } from '../site/Print';
+import { LINK_AGENDA, LINK_WHATSAPP } from '@site/lib/conteudo/contato';
+import { PRODUTOS, type IdProduto, type Produto } from '@site/lib/conteudo/produtos';
+import { Fio } from '@site/lib/fio/Fio';
+import type { Marco } from '@site/lib/fio/trilha';
+import { usarProgressoDe } from '@site/lib/fio/usarProgressoDe';
+import { Acompanhamento } from '@site/componentes/Acompanhamento';
+import { FIO_COLAGEM } from '@site/componentes/fio-colagem';
+import { Ciclo } from '@site/componentes/fluxo/Ciclo';
+import { FioEscalado } from '@site/componentes/FioEscalado';
+import { Pagina } from '@site/componentes/Pagina';
+import { Print } from '@site/componentes/Print';
 
 const NOS = [
   'O pedido chega por áudio e alguém precisa ouvir, anotar e digitar.',

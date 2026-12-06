@@ -1,4 +1,4 @@
-import { PAGINAS } from '../lib/conteudo/site';
+import { PAGINAS } from '@site/lib/conteudo/site';
 
 export type Grupo = 'Mapa do site' | 'Páginas' | 'Storyboard do fio' | 'Estados do mapa' | 'Fluxo de conversão' | 'Sistema visual';
 

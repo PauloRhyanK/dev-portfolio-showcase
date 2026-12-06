@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
-import { PRODUTOS, type IdProduto } from '../lib/conteudo/produtos';
-import { Acompanhamento } from '../site/Acompanhamento';
-import { Fluxo } from '../site/fluxo/Fluxo';
-import { ANTES_E_DEPOIS } from '../site/fluxo/fluxos';
-import { ModoDemo } from '../site/ModoDemo';
-import { Pagina } from '../site/Pagina';
-import { Print } from '../site/Print';
+import { LINK_AGENDA, LINK_WHATSAPP } from '@site/lib/conteudo/contato';
+import { PRODUTOS, type IdProduto } from '@site/lib/conteudo/produtos';
+import { Acompanhamento } from '@site/componentes/Acompanhamento';
+import { Fluxo } from '@site/componentes/fluxo/Fluxo';
+import { ANTES_E_DEPOIS } from '@site/componentes/fluxo/fluxos';
+import { ModoDemo } from '@site/componentes/ModoDemo';
+import { Pagina } from '@site/componentes/Pagina';
+import { Print } from '@site/componentes/Print';
 
 const TIPO_DO_MAPA: Record<IdProduto, string> = { agroflow: 'agro', 'crm-os': 'crm', 'church-manager': 'church' };
 const TELA_DE_CAPA: Record<IdProduto, string> = { agroflow: 'pedidos', 'crm-os': 'funil', 'church-manager': 'ponte-ao-vivo' };

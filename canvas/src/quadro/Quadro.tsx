@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { TransformComponent, TransformWrapper, type ReactZoomPanPinchRef } from 'react-zoom-pan-pinch';
-import { PAGINAS } from '../lib/conteudo/site';
+import { PAGINAS } from '@site/lib/conteudo/site';
 import { Prancha } from './Prancha';
 import { LINHAS, PRANCHAS, type Grupo } from './pranchas';
 import './quadro.css';

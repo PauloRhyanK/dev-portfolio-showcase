@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { LINK_WHATSAPP } from '../lib/conteudo/contato';
-import { Acompanhamento } from '../site/Acompanhamento';
-import { Ciclo } from '../site/fluxo/Ciclo';
-import { Pagina } from '../site/Pagina';
+import { LINK_WHATSAPP } from '@site/lib/conteudo/contato';
+import { Acompanhamento } from '@site/componentes/Acompanhamento';
+import { Ciclo } from '@site/componentes/fluxo/Ciclo';
+import { Pagina } from '@site/componentes/Pagina';
 
 export function Metodo() {
   return (

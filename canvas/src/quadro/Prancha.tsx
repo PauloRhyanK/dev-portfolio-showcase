@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { PAGINAS } from '../lib/conteudo/site';
+import { PAGINAS } from '@site/lib/conteudo/site';
 import { ESCALA, type DefPrancha } from './pranchas';
 
 const APARELHO = { 1440: 'computador', 390: 'celular' } as const;

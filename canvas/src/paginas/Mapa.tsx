@@ -1,13 +1,13 @@
-import { LINK_AGENDA, LINK_WHATSAPP, linkWhatsAppCom } from '../lib/conteudo/contato';
+import { LINK_AGENDA, LINK_WHATSAPP, linkWhatsAppCom } from '@site/lib/conteudo/contato';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { PRODUTOS } from '../lib/conteudo/produtos';
-import { gravar, ler } from '../lib/mapa/guardar';
-import { NoVisual } from '../lib/mapa/NoVisual';
-import { NOS, ROTULO_TAMANHO, ROTULO_TIPO, type Tamanho, type Tipo } from '../lib/mapa/nos';
-import { avaliar, mensagemWhatsApp, type Respostas, type Resultado } from '../lib/mapa/regras';
-import { Pagina } from '../site/Pagina';
-import './mapa.css';
+import { PRODUTOS } from '@site/lib/conteudo/produtos';
+import { gravar, ler } from '@site/lib/mapa/guardar';
+import { NoVisual } from '@site/lib/mapa/NoVisual';
+import { NOS, ROTULO_TAMANHO, ROTULO_TIPO, type Tamanho, type Tipo } from '@site/lib/mapa/nos';
+import { avaliar, mensagemWhatsApp, type Respostas, type Resultado } from '@site/lib/mapa/regras';
+import { Pagina } from '@site/componentes/Pagina';
+import '@site/componentes/mapa.css';
 
 interface Estado { respostas: Partial<Respostas>; continuou: boolean; enviado: boolean; falhou: boolean; fixo: boolean }
 

@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "react", "baseUrl": ".", "paths": { "@site/*": ["src/*"] }, "types": ["vitest/globals", "@testing-library/jest-dom"] },
+  "include": ["src", "e2e", "*.ts", "*.mjs", ".astro/types.d.ts"],
+  "exclude": ["dist"]
+}
