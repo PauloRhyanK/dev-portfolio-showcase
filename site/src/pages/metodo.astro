@@ -1,6 +1,28 @@
 ---
+import Acompanhamento from '../componentes/Acompanhamento.astro';
+import { Ciclo } from '../componentes/fluxo/Ciclo';
 import Base from '../layouts/Base.astro';
+import { LINK_WHATSAPP } from '../lib/conteudo/contato';
 ---
-<Base titulo="KusterTech — metodo" descricao="Página em construção nesta fase.">
-  <main><section class="dir-bloco"><h1>metodo</h1><p class="dir-apoio" data-reveal>Em construção.</p></section></main>
+<Base titulo="Método — KusterTech" descricao="Um ciclo de seis passos: ouvir, desenhar, construir, testar, entregar e melhorar. Você decide cada passo; nossa IA faz o trabalho pesado.">
+  <main class="metodo">
+    <section id="tese" class="dir-bloco metodo-topo">
+      <h1 data-palavras data-primeiro>Um ciclo que não para.</h1>
+      <p class="dir-apoio" data-reveal>Você decide cada passo com a gente. Nossa IA faz o trabalho pesado.</p>
+    </section>
+    <section id="etapas" class="dir-bloco papel">
+      <div class="bloco-inteiro" data-reveal><Ciclo client:visible id="metodo" /></div>
+    </section>
+    <section id="depois" class="dir-bloco">
+      <h2 data-palavras>Como é começar.</h2>
+      <div class="bloco-inteiro"><Acompanhamento /></div>
+    </section>
+    <section id="chamada" class="dir-fecho">
+      <h2 data-palavras>Vamos olhar a sua operação?</h2>
+      <div class="acoes" data-reveal>
+        <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer" class="botao claro">Falar pelo WhatsApp</a>
+        <a href="/mapa" class="botao vazado claro">Montar o mapa da minha operação</a>
+      </div>
+    </section>
+  </main>
 </Base>
