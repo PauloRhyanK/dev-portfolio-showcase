@@ -1,6 +1,18 @@
 ---
+import { MapaDaOperacao } from '../componentes/MapaDaOperacao';
 import Base from '../layouts/Base.astro';
+import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
 ---
-<Base titulo="KusterTech — mapa" descricao="Página em construção nesta fase.">
-  <main><section class="dir-bloco"><h1>mapa</h1><p class="dir-apoio" data-reveal>Em construção.</p></section></main>
+<Base titulo="Mapa da operação — KusterTech" descricao="Em menos de um minuto, monte o retrato da sua operação e veja por onde começar.">
+  <main class="mapa dir-bloco">
+    <div class="mapa-topo">
+      <p class="sis">menos de um minuto</p>
+      <h1>Mapa da operação</h1>
+      <p class="dir-apoio">Complete a frase. No fim, você recebe o retrato da sua operação e por onde começar.</p>
+      <p class="atalhos-contato">
+        Prefere ir direto? <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer">Falar pelo WhatsApp</a> ou <a href={LINK_AGENDA} target="_blank" rel="noreferrer">Marcar uma conversa</a>.
+      </p>
+    </div>
+    <MapaDaOperacao client:load />
+  </main>
 </Base>

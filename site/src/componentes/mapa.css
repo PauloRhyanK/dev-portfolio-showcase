@@ -44,3 +44,6 @@
 .enviado { display: flex; flex-direction: column; gap: 12px; background: var(--papel); border: 1px solid var(--linha); border-radius: 6px; padding: 20px; max-width: 760px; }
 .enviado [role='alert'] { border-left: 3px solid #A3341C; padding-left: 12px; }
 .mensagem { font-size: 1.05rem; }
+/* A ilha não cria caixa: o corpo e o resultado continuam itens diretos da grade da página. */
+.mapa-ilha { display: contents; }
+.mapa-ilha > * { grid-column: 1 / -1; }
