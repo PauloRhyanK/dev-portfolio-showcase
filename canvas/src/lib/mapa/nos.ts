@@ -43,7 +43,7 @@ export const NOS: Record<Tipo, No[]> = {
     { id: 'conversas', rotulo: 'As conversas de WhatsApp ficam fora do sistema', situacao: 'sem-produto' },
   ],
   church: [
-    { id: 'inscricoes', rotulo: 'Inscrições e pagamentos de eventos são em planilha', situacao: 'existe', funcao: 'Eventos com ingressos, cupons e cobrança', hoje: 'Eventos com ingressos, cupons e campos personalizados' },
+    { id: 'inscricoes', rotulo: 'Inscrições e pagamentos de eventos são em planilha', situacao: 'existe', funcao: 'Eventos com ingressos e cupons', hoje: 'Eventos com ingressos, cupons e campos personalizados' },
     { id: 'checkin', rotulo: 'A entrada dos eventos vira fila', situacao: 'existe', funcao: 'Check-in dos inscritos', hoje: 'Check-in dos inscritos na entrada' },
     { id: 'culto', rotulo: 'O roteiro do culto e as músicas ficam em mensagens', situacao: 'existe', funcao: 'Cultos com roteiro, modelos e músicas', hoje: 'Cultos com roteiro, modelos e músicas' },
     { id: 'slides', rotulo: 'Montar os slides da pregação toma a semana', situacao: 'existe', funcao: 'Pregações com geração de slides', hoje: 'Pregações com geração de slides' },

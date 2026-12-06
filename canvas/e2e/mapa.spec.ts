@@ -27,7 +27,21 @@ test('trocar o tipo descarta os nós escolhidos', async ({ page }) => {
   await page.goto('/p/mapa?tipo=agro');
   await page.getByRole('checkbox', { name: /Somar o que comprar/ }).check();
   await page.getByRole('radio', { name: 'um time comercial' }).check();
+  await page.getByRole('radio', { name: 'uma distribuidora' }).check(); // de volta: o nó antigo não pode reaparecer marcado
+  await expect(page.getByRole('checkbox', { name: /Somar o que comprar/ })).not.toBeChecked();
   await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
+});
+test('?tipo preenche o passo 1 mas não apaga o que a pessoa mudou ao recarregar', async ({ page }) => {
+  await page.goto('/p/mapa?tipo=agro');
+  await expect(page.getByRole('radio', { name: 'uma distribuidora' })).toBeChecked();
+  await page.getByRole('radio', { name: 'uma igreja' }).check();
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'uma igreja' })).toBeChecked();
+});
+test('os links de contato levam ao WhatsApp', async ({ page }) => {
+  await page.goto('/p/mapa');
+  await expect(page.getByRole('link', { name: 'Falar pelo WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+/);
+  await expect(page.getByRole('link', { name: 'Marcar uma conversa' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
 });
 test('"outra" leva à porta seletiva, com o aviso de seleção', async ({ page }) => {
   await page.goto('/p/mapa?estado=resultado-porta');

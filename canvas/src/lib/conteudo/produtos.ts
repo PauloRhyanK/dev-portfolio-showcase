@@ -40,7 +40,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     aCaminho: ['Recolhimento na roça', 'Estoque: o que sobrou e o que faltou', 'Entrega com assinatura'],
     fatos: [
       'Em operação desde novembro de 2026 em uma distribuidora de hortifrúti.',
-      '680 pedidos e 9.287 mensagens processadas até 6 de dezembro de 2026.',
+      '680 pedidos e 9.287 mensagens processadas até o início de dezembro de 2026.',
       'Numa carga medida, a montagem acertou 100% dos itens vindos de PDF e 70% dos vindos de conversa. Por isso a pessoa sempre confere.',
     ],
   },
@@ -59,12 +59,12 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
       'Oportunidades em funil de 8 etapas',
       'Tarefas com cadência, criadas a cada contato',
       'Reuniões com passagem de quem prospecta para quem vende',
-      'Vendas e confirmação de pagamento',
+      'Vendas',
       'Acompanhamento de pós-venda',
       'Metas, painel de gestão e TV comercial',
     ],
     aCaminho: [],
-    fatos: ['Em operação, com uso diário, em um time comercial.'],
+    fatos: ['Em operação, com uso real, em um time comercial.'],
   },
   'church-manager': {
     id: 'church-manager',

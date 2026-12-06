@@ -1,4 +1,6 @@
 import { PAGINAS } from './site';
+import { ROTEIROS } from '../../demos/roteiros';
+import { NOS } from '../mapa/nos';
 import { PRODUTOS } from './produtos';
 
 test('são as sete páginas da spec', () => {
@@ -27,4 +29,16 @@ test('CRM OS não menciona IA', () => {
 test('AgroFlow publica os dois percentuais', () => {
   expect(PRODUTOS.agroflow.fatos.join(' ')).toMatch(/70%/);
   expect(PRODUTOS.agroflow.fatos.join(' ')).toMatch(/100%/);
+});
+
+test('nós e roteiros também não usam palavra proibida nem citam cliente', () => {
+  const tudo = JSON.stringify([NOS, ROTEIROS]).toLowerCase();
+  for (const p of ['extraordin', 'soluções', 'inovador', 'cais', 'l&t', 'paraíso']) expect(tudo).not.toContain(p);
+});
+test('nenhum texto afirma além da seção 4 da spec', () => {
+  expect(JSON.stringify(PRODUTOS['crm-os'])).not.toMatch(/pagamento|diário/);
+  expect(PRODUTOS['crm-os'].hoje).toContain('Vendas');
+  expect(JSON.stringify(PRODUTOS.agroflow.fatos)).not.toMatch(/6 de dezembro/);
+  expect(JSON.stringify(NOS)).not.toMatch(/cobrança"/);
+  expect(JSON.stringify(ROTEIROS)).not.toMatch(/padrão da igreja|meta do dia/i);
 });

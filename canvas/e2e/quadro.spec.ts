@@ -8,8 +8,12 @@ test('o quadro mostra os seis grupos e carrega as pranchas', async ({ page }) =>
 });
 test('o índice leva a um grupo', async ({ page }) => {
   await page.goto('/');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  const titulo = page.getByRole('heading', { name: 'Estados do mapa', exact: true });
+  expect((await titulo.boundingBox())!.y).toBeGreaterThan(400); // no zoom inicial fica lá embaixo
   await page.getByRole('button', { name: 'Estados do mapa' }).click();
-  await expect(page.getByRole('heading', { name: 'Estados do mapa', exact: true })).toBeInViewport();
+  await expect.poll(async () => (await titulo.boundingBox())!.y).toBeLessThan(220); // o índice traz o grupo para o topo
 });
 test('abrir uma prancha leva ao protótipo em tela cheia', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); // o quadro salta para o grupo sem animar

@@ -27,9 +27,9 @@ export const ROTAS: { caminho: string; titulo: string }[] = [
 const TELAS: Record<string, ReactNode> = {
   '/': <Quadro />,
   '/p/home': <Home />,
-  '/p/agroflow': <Produto id="agroflow" demo={<DemoAgroflow />} />,
-  '/p/crm-os': <Produto id="crm-os" demo={<Roteiro passos={ROTEIROS['crm-os']} />} />,
-  '/p/church-manager': <Produto id="church-manager" demo={<Roteiro passos={ROTEIROS['church-manager']} />} />,
+  '/p/agroflow': <Produto key="agroflow" id="agroflow" demo={<DemoAgroflow />} />,
+  '/p/crm-os': <Produto key="crm-os" id="crm-os" demo={<Roteiro passos={ROTEIROS['crm-os']} />} />,
+  '/p/church-manager': <Produto key="church-manager" id="church-manager" demo={<Roteiro passos={ROTEIROS['church-manager']} />} />,
   '/p/metodo': <Metodo />,
   '/p/mapa': <Mapa />,
   '/p/privacidade': <Privacidade />,

@@ -20,7 +20,8 @@ test('a página tem os sete blocos e separa "hoje" de "a caminho"', async ({ pag
 test('o pedido de conversa abre o mapa já no segmento', async ({ page }) => {
   await page.goto('/p/agroflow');
   await page.locator('#conversa').getByRole('link', { name: 'Montar o mapa da minha operação' }).click();
-  await expect(page).toHaveURL(/\/p\/mapa\?tipo=agro/);
+  await expect(page).toHaveURL(/\/p\/mapa/);
+  await expect(page.getByRole('radio', { name: 'uma distribuidora' })).toBeChecked();
 });
 test('a prova do AgroFlow na home resolve a dúvida do pedido', async ({ page }) => {
   await page.goto('/p/home');

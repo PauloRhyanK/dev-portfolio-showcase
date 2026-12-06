@@ -1,3 +1,4 @@
+import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
 import { Link } from 'react-router-dom';
 import { Cabecalho } from '../componentes/Cabecalho';
 import { Prova } from '../componentes/Prova';
@@ -19,7 +20,7 @@ const DECISOES = [
   { etapa: 'Definir', decide: 'Uma pessoa escolhe o que o produto faz e o que não faz.', executa: 'O motor detalha telas e regras.' },
   { etapa: 'Construir', decide: 'Uma pessoa aprova cada entrega.', executa: 'O motor escreve, testa e revisa.' },
   { etapa: 'Validar', decide: 'Uma pessoa confere com você, na operação real.', executa: 'O motor repete os testes a cada mudança.' },
-  { etapa: 'Evoluir', decide: 'Uma pessoa decide a próxima melhoria.', executa: 'O motor atende chamados e prepara as correções.' },
+  { etapa: 'Evoluir', decide: 'Uma pessoa decide a próxima melhoria.', executa: 'O motor prepara as melhorias, e o suporte passa por ele.' },
 ];
 
 const RESPOSTAS = [
@@ -123,8 +124,8 @@ export function Home() {
             <p className="apoio">Em menos de um minuto, monte o retrato da sua operação e veja por onde começar.</p>
             <div className="acoes">
               <Link to="/p/mapa" className="botao">Montar o mapa da minha operação</Link>
-              <a href="#whatsapp" className="botao vazado">Falar pelo WhatsApp</a>
-              <a href="#agenda" className="botao vazado">Marcar uma conversa</a>
+              <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer" className="botao vazado">Falar pelo WhatsApp</a>
+              <a href={LINK_AGENDA} target="_blank" rel="noreferrer" className="botao vazado">Marcar uma conversa</a>
             </div>
             <p className="assinatura">Paulo Kuster, fundador</p>
           </div>

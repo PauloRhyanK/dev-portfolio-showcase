@@ -26,6 +26,6 @@ test('nenhuma página usa palavra proibida', async ({ page }) => {
   for (const rota of PAGINAS_P) {
     await page.goto(rota);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('body')).not.toContainText(/extraordin|soluções|inovador/i);
+    await expect(page.locator('body')).not.toContainText(/extraordin|soluções|inovador|\bCAIS\b|L&T|Paraíso/i);
   }
 });

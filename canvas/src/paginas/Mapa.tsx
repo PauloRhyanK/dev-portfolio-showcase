@@ -1,3 +1,4 @@
+import { LINK_AGENDA, LINK_WHATSAPP, linkWhatsAppCom } from '../lib/conteudo/contato';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Cabecalho } from '../componentes/Cabecalho';
@@ -42,6 +43,14 @@ export function Mapa() {
 
   useEffect(() => { if (!estado.fixo) gravar(respostas); }, [respostas, estado.fixo]);
 
+  // ?tipo só preenche o passo 1 na chegada: sai da URL para que recarregar ou voltar não apague as respostas.
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (!url.searchParams.has('tipo')) return;
+    url.searchParams.delete('tipo');
+    history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+  }, []);
+
   const mudar = (r: Partial<Respostas>, extra: Partial<Estado> = {}) => definir(e => ({ ...e, respostas: { ...e.respostas, ...r }, enviado: false, ...extra }));
   const escolherTipo = (tipo: Tipo) => definir(e => ({ ...e, respostas: tipo === e.respostas.tipo ? e.respostas : { tipo, nos: [] }, continuou: tipo === e.respostas.tipo && e.continuou, enviado: false }));
   const alternarNo = (id: string) => mudar({ nos: nos.includes(id) ? nos.filter(n => n !== id) : [...nos, id].slice(0, 3) });
@@ -69,7 +78,7 @@ export function Mapa() {
           <h1>Mapa da operação</h1>
           <p className="apoio">Complete a frase. No fim, você recebe o retrato da sua operação e por onde começar.</p>
           <p className="atalhos-contato">
-            Prefere ir direto? <a href="#whatsapp">Falar pelo WhatsApp</a> ou <a href="#agenda">Marcar uma conversa</a>.
+            Prefere ir direto? <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer">Falar pelo WhatsApp</a> ou <a href={LINK_AGENDA} target="_blank" rel="noreferrer">Marcar uma conversa</a>.
           </p>
         </div>
 
@@ -170,7 +179,7 @@ export function Mapa() {
                   <span className="rotulo">Mensagem pronta</span>
                   <p data-testid="mensagem" className="mensagem">{mensagem}</p>
                   <div className="acoes">
-                    <a className="botao" href={`https://wa.me/?text=${encodeURIComponent(mensagem)}`} target="_blank" rel="noreferrer">Abrir no WhatsApp</a>
+                    <a className="botao" href={linkWhatsAppCom(mensagem)} target="_blank" rel="noreferrer">Abrir no WhatsApp</a>
                     <button type="button" className="botao vazado" onClick={copiar}>{copiado ? 'Copiado' : 'Copiar'}</button>
                   </div>
                 </div>

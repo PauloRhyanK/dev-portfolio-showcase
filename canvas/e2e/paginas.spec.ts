@@ -35,3 +35,35 @@ test('Privacidade diz quais dados o mapa coleta', async ({ page }) => {
   await page.goto('/p/privacidade');
   for (const t of ['nome', 'WhatsApp ou e-mail', 'respostas do mapa']) await expect(page.locator('main')).toContainText(t);
 });
+
+test('trocar de produto pelo cabeçalho recomeça o roteiro', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'o cabeçalho do celular não lista os produtos');
+  await page.goto('/p/crm-os');
+  await page.getByRole('button', { name: 'Próximo' }).click();
+  await page.getByRole('button', { name: 'Próximo' }).click();
+  await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Church Manager' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Da inscrição ao culto');
+  await expect(page.getByText('Passo 1 de 4')).toBeVisible();
+});
+test('a transição nativa troca a página dentro do retorno de startViewTransition', async ({ page }) => {
+  await page.addInitScript(() => {
+    const d = document as unknown as { startViewTransition?: (f: () => void) => unknown };
+    const original = d.startViewTransition?.bind(document);
+    if (!original) return;
+    d.startViewTransition = (f: () => void) => original(() => { f(); (window as unknown as { __trocou: boolean }).__trocou = document.querySelector('h1')?.textContent === 'Como um problema vira produto.'; });
+  });
+  await page.goto('/p/home');
+  test.skip(!(await page.evaluate(() => 'startViewTransition' in document)), 'navegador sem a API');
+  await page.getByRole('link', { name: 'Ver o método completo' }).click();
+  await expect(page).toHaveURL(/\/p\/metodo/);
+  expect(await page.evaluate(() => (window as unknown as { __trocou: boolean }).__trocou)).toBe(true);
+});
+test('textos do método e da home não vão além da spec', async ({ page }) => {
+  await page.goto('/p/metodo');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('main')).not.toContainText('nasceram');
+  await page.goto('/p/home');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('main')).not.toContainText('atende chamados');
+  await expect(page.getByRole('link', { name: 'Falar pelo WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+/);
+});

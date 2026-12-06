@@ -1,3 +1,4 @@
+import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Cabecalho } from '../componentes/Cabecalho';
@@ -90,8 +91,8 @@ export function Produto({ id, demo }: { id: IdProduto; demo: ReactNode }) {
             <h2>Veja se o {p.nome} serve para a sua operação.</h2>
             <div className="acoes">
               <Link className="botao" to={`/p/mapa?tipo=${TIPO_DO_MAPA[id]}`}>Montar o mapa da minha operação</Link>
-              <a href="#whatsapp" className="botao vazado">Falar pelo WhatsApp</a>
-              <a href="#agenda" className="botao vazado">Marcar uma conversa</a>
+              <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer" className="botao vazado">Falar pelo WhatsApp</a>
+              <a href={LINK_AGENDA} target="_blank" rel="noreferrer" className="botao vazado">Marcar uma conversa</a>
             </div>
           </div>
         </section>

@@ -26,7 +26,7 @@ export function Metodo() {
           <div className="miolo">
             <span className="rotulo">Método</span>
             <h1>Como um problema vira produto.</h1>
-            <p className="apoio">Em cada etapa, uma pessoa decide. Um motor de IA, construído por nós, executa e confere. É assim que os nossos três produtos nasceram.</p>
+            <p className="apoio">Em cada etapa, uma pessoa decide. Um motor de IA, construído por nós, executa e confere.</p>
           </div>
         </section>
         <section id="etapas" className="trecho">
