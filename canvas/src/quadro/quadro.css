@@ -1,11 +1,13 @@
-.quadro { position: fixed; inset: 0; background: #DCE3DF; overflow: hidden; }
+.quadro { position: fixed; inset: 0; background: #DCE3DF; overflow: clip; }
 .quadro-indice { position: absolute; top: 0; left: 0; right: 0; z-index: 2; padding: 14px 20px; background: color-mix(in srgb, var(--fundo) 94%, transparent); border-bottom: 1px solid var(--linha); display: flex; flex-direction: column; gap: 6px; }
 .quadro-indice h1 { font-size: 1.3rem; }
 .quadro-indice p { font-size: 0.85rem; color: var(--tinta-suave); max-width: none; }
 .quadro-indice nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
 .quadro-indice button { flex: none; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--tinta); background: transparent; cursor: pointer; font-size: 0.88rem; }
 .quadro-indice button:hover { background: var(--tinta); color: var(--fundo); }
-.quadro-area { width: 100% !important; height: 100% !important; cursor: grab; }
+/* `clip` em vez de `hidden`: um contêiner com overflow hidden ainda rola quando o navegador traz um link para a vista,
+   e o quadro inteiro saltava para fora da tela. */
+.quadro-area { width: 100% !important; height: 100% !important; overflow: clip !important; cursor: grab; }
 .quadro-conteudo { position: relative; width: 5800px !important; height: 2800px !important; }
 .quadro-grupo { position: absolute; margin: 0; font-size: 44px; white-space: nowrap; }
 .prancha { position: absolute; margin: 0; display: flex; flex-direction: column; gap: 8px; }

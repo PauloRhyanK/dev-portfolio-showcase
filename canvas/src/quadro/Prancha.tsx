@@ -20,7 +20,11 @@ export function Prancha({ def, children }: { def: DefPrancha; children?: ReactNo
     <figure className="prancha" style={{ left: def.x, top: def.y, width: def.largura * ESCALA }}>
       <figcaption>
         <span>{def.titulo} <small>{def.src ? def.largura : ''}</small></span>
-        {def.src && <a href={def.src} target="_blank" rel="noreferrer" aria-label={`Abrir ${def.titulo} (${aparelho})`}>Abrir</a>}
+        {def.src && (
+          // O toque no link não pode chegar ao quadro: ele o trataria como começo de um arrasto e engoliria o clique.
+          <a href={def.src} target="_blank" rel="noreferrer" aria-label={`Abrir ${def.titulo} (${aparelho})`}
+            onPointerDown={ev => ev.stopPropagation()} onTouchStart={ev => ev.stopPropagation()} onMouseDown={ev => ev.stopPropagation()}>Abrir</a>
+        )}
       </figcaption>
       <div className="prancha-moldura" ref={moldura} data-carregada={perto} style={{ width: def.largura * ESCALA, height: def.altura * ESCALA }}>
         {def.src && !perto ? null : def.src ? (

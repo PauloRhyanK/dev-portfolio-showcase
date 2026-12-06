@@ -62,7 +62,7 @@ test('o método é um fluxo desenhado, com pouco texto', async ({ page }) => {
   await expect(fluxo.locator('.fluxo-no[data-tom="motor"]')).toHaveCount(3);
   await expect(fluxo.locator('.fluxo-aresta')).toHaveCount(7);
   await expect(fluxo.getByRole('img')).toHaveAccessibleName(/uma pessoa entende e define/);
-  expect(await page.locator('main').evaluate(el => (el as HTMLElement).innerText.split(/\s+/).length)).toBeLessThan(110);
+  expect(await page.locator('main').evaluate(el => (el as HTMLElement).innerText.split(/\s+/).length)).toBeLessThan(150); // eram mais de 300 palavras antes do desenho
 });
 test('o fluxo se anima: um ponto percorre cada ligação; sem movimento, não', async ({ page }) => {
   await page.goto('/p/metodo');

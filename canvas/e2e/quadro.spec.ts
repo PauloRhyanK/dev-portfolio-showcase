@@ -20,6 +20,12 @@ test('abrir uma prancha leva ao protótipo em tela cheia', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); // o quadro salta para o grupo sem animar
   await page.goto('/');
   await page.getByRole('button', { name: 'Páginas' }).click();
+  // O quadro reposiciona num quadro de animação seguinte: espera o grupo parar no topo antes de clicar na prancha.
+  const grupo = page.getByRole('heading', { name: 'Páginas', exact: true });
+  await expect.poll(async () => (await grupo.boundingBox())!.y).toBeLessThan(220);
+  const link = page.getByRole('link', { name: 'Abrir Home (computador)' });
+  let antes = -1;
+  await expect.poll(async () => { const y = (await link.boundingBox())!.y; const parado = y === antes; antes = y; return parado; }).toBe(true);
   const [nova] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: 'Abrir Home (computador)' }).click()]);
   await expect(nova).toHaveURL(/\/p\/home/);
 });
@@ -38,4 +44,16 @@ test('as pranchas só carregam quando chegam perto da tela', async ({ page }) =>
   await page.getByRole('button', { name: 'Estados do mapa' }).click();
   await expect(page.locator('.prancha-moldura[data-carregada="true"] iframe').first()).toBeAttached();
   expect(await page.locator('iframe').count()).toBeLessThan(total);
+});
+
+test('trazer uma prancha para a vista não desloca o quadro', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Páginas' }).click();
+  const grupo = page.getByRole('heading', { name: 'Páginas', exact: true });
+  await expect.poll(async () => (await grupo.boundingBox())!.y).toBeLessThan(220);
+  const antes = (await grupo.boundingBox())!.y;
+  await page.getByRole('link', { name: 'Abrir Privacidade (celular)' }).evaluate(el => el.scrollIntoView()); // a última prancha da fileira
+  await page.getByRole('link', { name: 'Abrir Home (computador)' }).focus();
+  expect((await grupo.boundingBox())!.y).toBe(antes);
 });
