@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { linkWhatsAppCom } from '../lib/conteudo/contato';
 import { PRODUTOS } from '../lib/conteudo/produtos';
 import { gravar, ler } from '../lib/mapa/guardar';
@@ -24,11 +24,12 @@ const VAZIO: Estado = { respostas: {}, continuou: false, enviado: false, falhou:
 
 function estadoDoNavegador(): Estado {
   const q = new URLSearchParams(location.search);
-  const exemplo = EXEMPLOS[q.get('estado') ?? ''];
+  const pedido = q.get('estado') ?? '';
+  const exemplo = Object.hasOwn(EXEMPLOS, pedido) ? EXEMPLOS[pedido] : undefined;
   if (exemplo) return { ...exemplo, fixo: true, pronto: true };
   let respostas = ler();
   const tipo = q.get('tipo');
-  if (tipo && tipo in NOS && tipo !== respostas.tipo) respostas = { tipo: tipo as Tipo, nos: [] };
+  if (tipo && Object.hasOwn(NOS, tipo) && tipo !== respostas.tipo) respostas = { tipo: tipo as Tipo, nos: [] };
   return { respostas, continuou: Boolean(respostas.tamanho), enviado: false, falhou: false, fixo: false, pronto: true };
 }
 
@@ -43,6 +44,8 @@ export function MapaDaOperacao() {
   const [nome, definirNome] = useState('');
   const [contato, definirContato] = useState('');
   const [copiado, definirCopiado] = useState(false);
+  const [enviando, definirEnviando] = useState(false);
+  const versao = useRef(0); // muda a cada resposta alterada: um envio que termina depois disso não vale mais
   const { respostas, continuou, enviado, falhou } = estado;
   const nos = respostas.nos ?? [];
 
@@ -58,8 +61,8 @@ export function MapaDaOperacao() {
     history.replaceState(history.state, '', url.pathname + url.search + url.hash);
   }, []);
 
-  const mudar = (r: Partial<Respostas>, extra: Partial<Estado> = {}) => definir(e => ({ ...e, respostas: { ...e.respostas, ...r }, enviado: false, ...extra }));
-  const escolherTipo = (tipo: Tipo) => definir(e => ({ ...e, respostas: tipo === e.respostas.tipo ? e.respostas : { tipo, nos: [] }, continuou: tipo === e.respostas.tipo && e.continuou, enviado: false }));
+  const mudar = (r: Partial<Respostas>, extra: Partial<Estado> = {}) => { versao.current += 1; definir(e => ({ ...e, respostas: { ...e.respostas, ...r }, enviado: false, ...extra })); };
+  const escolherTipo = (tipo: Tipo) => { versao.current += 1; definir(e => ({ ...e, respostas: tipo === e.respostas.tipo ? e.respostas : { tipo, nos: [] }, continuou: tipo === e.respostas.tipo && e.continuou, enviado: false })); };
   const alternarNo = (id: string) => mudar({ nos: nos.includes(id) ? nos.filter(n => n !== id) : [...nos, id].slice(0, 3) });
 
   let resultado: Resultado | null = null;
@@ -71,8 +74,12 @@ export function MapaDaOperacao() {
 
   const enviar = async (ev: FormEvent) => {
     ev.preventDefault();
-    if (!resultado) return;
+    if (!resultado || enviando) return;
+    const daVez = versao.current;
+    definirEnviando(true);
     const registrou = await registrar(resultado, { nome, contato }).catch(() => false);
+    definirEnviando(false);
+    if (daVez !== versao.current) return; // as respostas mudaram durante o envio
     definir(e => ({ ...e, enviado: true, falhou: !registrou }));
   };
   const copiar = async () => {
@@ -167,7 +174,7 @@ export function MapaDaOperacao() {
                 <label className="campo"><span>Seu nome</span><input type="text" autoComplete="name" value={nome} onChange={ev => definirNome(ev.target.value)} /></label>
                 <label className="campo"><span>WhatsApp ou e-mail</span><input type="text" required value={contato} onChange={ev => definirContato(ev.target.value)} /></label>
                 <p className="consentimento">Ao enviar, você concorda com o uso desses dados para responder ao seu contato. <a href="/privacidade">Privacidade</a></p>
-                <button type="submit" className="botao">Enviar meu mapa</button>
+                <button type="submit" className="botao" disabled={enviando}>Enviar meu mapa</button>
               </form>
 
               {enviado && (

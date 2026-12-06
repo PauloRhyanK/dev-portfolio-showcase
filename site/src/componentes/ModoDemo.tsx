@@ -62,7 +62,7 @@ export function ModoDemo({ produto, imagens = {} }: { produto: Produto; imagens?
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         Abrir demonstração
       </button>
-      <dialog ref={cheia} className="demo-cheia" aria-label={`Demonstração do ${produto.nome}`} onClose={() => definirAberta(false)} onKeyDown={aoTeclar}>
+      <dialog ref={cheia} className="demo-cheia" data-lenis-prevent aria-label={`Demonstração do ${produto.nome}`} onClose={() => definirAberta(false)} onKeyDown={aoTeclar}>
         {aberta && (
           <div className="demo-cheia-dentro" style={{ ['--cor-texto' as string]: produto.corTexto }}>
             <header><strong>{produto.nome}</strong><span className="sis">{i + 1} / {telas.length}</span><button type="button" className="botao claro" onClick={() => definirAberta(false)}>Fechar</button></header>

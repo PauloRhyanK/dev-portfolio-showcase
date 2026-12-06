@@ -4,13 +4,9 @@ import Rodape from '../componentes/Rodape.astro';
 import Topo from '../componentes/Topo.astro';
 import { PRODUTOS, type IdProduto } from '../lib/conteudo/produtos';
 import { dadosEstruturados, META, type IdPagina } from '../lib/conteudo/seo';
-import { imagemDeCompartilhamento } from '../lib/conteudo/telas';
 import '../estilo/tokens.css';
 import '../estilo/base.css';
 import '../componentes/site.css';
-
-/** A tela que representa cada produto quando o link é compartilhado. As outras páginas usam a do AgroFlow. */
-const TELA_DE_CAPA: Record<IdProduto, string> = { agroflow: 'pedidos', 'crm-os': 'funil', 'church-manager': 'ponte-ao-vivo' };
 
 type Props = {
   /** Topo em Midnight, para páginas que abrem em fundo escuro. */
@@ -27,11 +23,12 @@ const { pagina, escuro = false, abertura = false } = Astro.props;
 const { titulo, descricao } = pagina ? META[pagina] : (Astro.props as { titulo: string; descricao: string });
 const produto = pagina && pagina in PRODUTOS ? (pagina as IdProduto) : undefined;
 const dados = pagina ? dadosEstruturados(pagina) : undefined;
-const produtoDaImagem = PRODUTOS[produto ?? 'agroflow'];
-const imagem = await imagemDeCompartilhamento(produtoDaImagem.telas.find(t => t.id === TELA_DE_CAPA[produtoDaImagem.id])!);
+// O cartão de compartilhamento é montado em pages/compartilhar: o do produto, ou o da casa nas outras páginas.
+const imagem = `/compartilhar/${produto ?? 'kustertech'}.jpg`;
 const p = produto ? PRODUTOS[produto] : undefined;
 const cores = p ? `--cor: ${p.corClara}; --cor-texto: ${p.corTexto}; --cor-fio: ${p.cor}; --cor-degrau: ${p.corTexto};` : undefined;
-const canonico = new URL(pagina === 'home' ? '/' : `/${pagina ?? ''}`, Astro.site).href;
+// A 404 não tem endereço próprio: fica sem canônico.
+const canonico = pagina ? new URL(pagina === 'home' ? '/' : `/${pagina}`, Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -40,13 +37,13 @@ const canonico = new URL(pagina === 'home' ? '/' : `/${pagina ?? ''}`, Astro.sit
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
-    <link rel="canonical" href={canonico} />
+    {canonico && <link rel="canonical" href={canonico} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="KusterTech" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
-    <meta property="og:url" content={canonico} />
+    {canonico && <meta property="og:url" content={canonico} />}
     <meta property="og:image" content={new URL(imagem, Astro.site).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -56,7 +53,7 @@ const canonico = new URL(pagina === 'home' ? '/' : `/${pagina ?? ''}`, Astro.sit
     {dados && <script type="application/ld+json" set:html={JSON.stringify(dados)} />}
     <ClientRouter />
   </head>
-  <body class="dir" style={cores} data-abertura={abertura ? '' : undefined}>
+  <body class="dir" style={cores}>
     {abertura && (
       <script is:inline>
         (() => {
@@ -75,6 +72,8 @@ const canonico = new URL(pagina === 'home' ? '/' : `/${pagina ?? ''}`, Astro.sit
     <slot />
     <Rodape />
     <script>
+      // A abertura é da chegada ao site: quem já entrou por qualquer página não a vê depois, ao ir para a home.
+      try { sessionStorage.setItem('kt.abertura', '1'); } catch { /* sem armazenamento */ }
       // O movimento (GSAP, scroll suave) entra depois do carregamento: a primeira tela não espera por ele.
       let pedido = false;
       const carregar = () => { if (pedido) return; pedido = true; import('../scripts/pagina').then(m => m.iniciar()); };

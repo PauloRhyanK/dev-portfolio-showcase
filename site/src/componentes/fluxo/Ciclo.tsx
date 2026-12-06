@@ -69,7 +69,7 @@ export function Ciclo({ id, passos = PASSOS_DO_CICLO }: { id: string; passos?: P
       <Roda id={`${id}-e`} passos={passos} g={ESTREITO} classe="so-estreito" comPonto={comPonto} />
       <ul className="legenda-fluxo" aria-hidden="true">
         <li data-tom="pessoa">uma pessoa decide com você</li>
-        <li data-tom="motor">nossa IA faz o trabalho pesado</li>
+        <li data-tom="ia">nossa IA faz o trabalho pesado</li>
       </ul>
       <ol className="so-leitor">{passos.map(p => <li key={p.titulo}>{p.titulo}: {p.valor}</li>)}</ol>
     </div>

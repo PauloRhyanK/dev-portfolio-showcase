@@ -5,8 +5,12 @@
       "startServerReadyPattern": "dist/ em http",
       "url": [
         "http://localhost:4332/",
+        "http://localhost:4332/agroflow",
         "http://localhost:4332/crm-os",
-        "http://localhost:4332/mapa"
+        "http://localhost:4332/church-manager",
+        "http://localhost:4332/metodo",
+        "http://localhost:4332/mapa",
+        "http://localhost:4332/privacidade"
       ],
       "numberOfRuns": 3,
       "settings": {

@@ -8,7 +8,7 @@
 .fluxo-titulo { font-family: var(--fonte-titulo); font-size: 16px; letter-spacing: -0.01em; fill: var(--fluxo-texto, #0B1120); }
 .fluxo-sub { font-family: var(--sistema); font-size: 10px; letter-spacing: 0.04em; fill: var(--fluxo-suave, #47526B); }
 .fluxo-no[data-tom='pessoa'] { --no-fundo: #E8EFFF; --no-borda: #2D6BE4; }
-.fluxo-no[data-tom='motor'] { --no-fundo: #E3FAEF; --no-borda: #1F9D6B; }
+.fluxo-no[data-tom='ia'] { --no-fundo: #E3FAEF; --no-borda: #1F9D6B; }
 .fluxo-no[data-tom='problema'] { --no-fundo: #FDECEC; --no-borda: #C9483D; }
 .fluxo-no[data-tom='problema'] rect { stroke-dasharray: 5 4; }
 .fluxo-no[data-tom='produto'] { --no-fundo: color-mix(in srgb, var(--cor-texto) 10%, #FFFFFF); --no-borda: var(--cor-texto); }

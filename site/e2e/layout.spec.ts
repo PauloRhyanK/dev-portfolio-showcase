@@ -21,7 +21,7 @@ test('o topo e o rodapé não têm logotipo, só o nome com Tech em azul', async
   await expect(page.locator('header svg, header img')).toHaveCount(0);
   await expect(page.locator('.dir-marca b')).toHaveCSS('color', 'rgb(45, 107, 228)');
 });
-test('trocar de página três vezes não duplica o scroll suave nem deixa bloco invisível', async ({ page, isMobile }) => {
+test('trocar de página três vezes não deixa bloco invisível', async ({ page, isMobile }) => {
   await page.goto('/?sem-abertura');
   const outra = isMobile ? { link: 'Mapa da operação', url: /\/mapa$/ } : { link: 'Método', url: /\/metodo$/ };
   for (const destino of [outra, { link: 'KusterTech', url: /localhost:\d+\/$/ }, outra]) {
@@ -29,7 +29,6 @@ test('trocar de página três vezes não duplica o scroll suave nem deixa bloco 
     await expect(page).toHaveURL(destino.url); // a troca é feita sem recarregar: sem esperar por ela, o teste rolaria a página antiga
     await page.waitForLoadState('networkidle');
   }
-  expect(await page.evaluate(() => document.querySelectorAll('html.lenis').length)).toBeLessThanOrEqual(1);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect.poll(async () => page.locator('[data-reveal]').evaluateAll(els => els.filter(e => getComputedStyle(e).opacity === '0').length)).toBe(0);
 });

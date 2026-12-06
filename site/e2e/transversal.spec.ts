@@ -19,11 +19,16 @@ for (const rota of [...ROTAS, ...ESTADOS]) {
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(r.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(' | ')}`)).toEqual([]);
   });
-  test(`${rota} mostra o h1 logo e nunca escondido`, async ({ page }) => {
+  test(`${rota}: o h1 está no HTML e termina no lugar, sem nada por cima`, async ({ page }) => {
     await page.goto(rota, { waitUntil: 'domcontentloaded' });
     const h1 = page.getByRole('heading', { level: 1 });
     await expect(h1).toBeVisible({ timeout: 1000 });
-    await expect(h1).not.toHaveCSS('opacity', '0');
+    await expect(page.locator('.abertura-cortina')).toHaveCount(0, { timeout: 4000 }); // na home, a abertura sai sozinha
+    // as palavras do título sobem de dentro de uma máscara: no fim, nenhuma fica deslocada
+    await expect.poll(() => h1.locator('.pal-i').evaluateAll(ps => ps.filter(p => Math.abs(new DOMMatrix(getComputedStyle(p).transform).m42) > 0.5).length), { timeout: 4000 }).toBe(0);
+    const caixa = (await h1.boundingBox())!;
+    const noTopo = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('h1') !== null, [caixa.x + 8, caixa.y + caixa.height / 2]);
+    expect(noTopo).toBe(true);
   });
 }
 for (const largura of [360, 1920]) for (const rota of ROTAS) test(`${rota} a ${largura}px: nada cortado nem rolando de lado`, async ({ browser }, info) => {
@@ -51,7 +56,7 @@ test('toda imagem de tela tem o aviso de dados demonstrativos por perto', async 
     await page.goto(rota);
     const telas = page.locator('figure.print img, .demo-quadro img');
     expect(await telas.count()).toBeGreaterThan(0);
-    const semAviso = await telas.evaluateAll(imgs => imgs.filter(i => !i.closest('figure.print, .modo-demo')!.querySelector('.aviso-demo')).length);
+    const semAviso = await telas.evaluateAll(imgs => imgs.filter(i => { const aviso = i.closest('figure.print, .modo-demo')!.querySelector<HTMLElement>('.aviso-demo'); return !aviso || aviso.getClientRects().length === 0 || getComputedStyle(aviso).visibility === 'hidden'; }).length);
     expect(semAviso).toBe(0);
   }
 });

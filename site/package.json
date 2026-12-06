@@ -11,7 +11,7 @@
     "tipos": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "medir": "lhci autorun"
+    "medir": "astro build && lhci autorun"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -19,7 +19,6 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
-    "@fontsource/caveat": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "astro": "^7.4.14",
     "gsap": "^3.15.1",
@@ -36,6 +35,7 @@
     "@types/react": "18",
     "@types/react-dom": "18",
     "jsdom": "^31.0.1",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }

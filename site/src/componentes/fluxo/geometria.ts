@@ -1,4 +1,4 @@
-export type Tom = 'pessoa' | 'motor' | 'problema' | 'produto' | 'neutro';
+export type Tom = 'pessoa' | 'ia' | 'problema' | 'produto' | 'neutro';
 export interface No { id: string; titulo: string; sub?: string; col: number; lin: number; tom: Tom }
 export interface Aresta { de: string; para: string; rotulo?: string; tracejada?: boolean }
 export interface Faixa { lin: number; rotulo: string }

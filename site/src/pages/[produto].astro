@@ -37,7 +37,7 @@ for (const t of p.telas) if (t.src) { const { src, srcset } = await imagemDaTela
 
     <section id="no" class="dir-bloco prod-no">
       <h2 data-palavras>Antes e depois.</h2>
-      <div class="bloco-inteiro" data-reveal><Fluxo client:visible id={`antes-${id}`} {...fluxo} /></div>
+      <div class="bloco-inteiro" data-reveal><Fluxo client:idle id={`antes-${id}`} {...fluxo} /></div>
     </section>
 
     <section id="demonstracao" class="dir-bloco papel">

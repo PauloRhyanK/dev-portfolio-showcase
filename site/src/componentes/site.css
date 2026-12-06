@@ -230,7 +230,7 @@
 .legenda-fluxo li { display: inline-flex; align-items: center; gap: 8px; }
 .legenda-fluxo li::before { content: ''; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid; }
 .legenda-fluxo li[data-tom='pessoa']::before { background: #E8EFFF; border-color: #2D6BE4; }
-.legenda-fluxo li[data-tom='motor']::before { background: #E3FAEF; border-color: #1F9D6B; }
+.legenda-fluxo li[data-tom='ia']::before { background: #E3FAEF; border-color: #1F9D6B; }
 .ciclo .legenda-fluxo { justify-content: center; }
 .aviso-demo { font-family: var(--sistema); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; background: var(--mint); color: var(--midnight); border-radius: 999px; padding: 2px 9px; margin-left: 8px; white-space: nowrap; }
 .duas-listas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }

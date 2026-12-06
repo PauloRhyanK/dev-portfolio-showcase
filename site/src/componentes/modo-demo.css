@@ -39,3 +39,6 @@
 .demo-quadro[style*='aspect-ratio'] { max-height: 62vh; }
 .demo-cheia .demo-quadro[style*='aspect-ratio'] { max-height: none; aspect-ratio: auto !important; }
 @media (max-width: 760px) { .demo-quadro[style*='aspect-ratio'] { max-height: 48vh; } }
+/* Com a demonstração em tela cheia, a página de trás não rola. */
+.demo-cheia { overscroll-behavior: contain; }
+html:has(dialog.demo-cheia[open]) { overflow: hidden; }
