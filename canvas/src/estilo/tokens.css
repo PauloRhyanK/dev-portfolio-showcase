@@ -1,0 +1,18 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/archivo';
+@import '@fontsource-variable/schibsted-grotesk';
+
+:root {
+  --fundo: #E6ECE9;
+  --tinta: #0F2420;
+  --tinta-suave: #47605A;
+  --linha: #0F242026;
+  --papel: #F4F7F5;
+  --agro: #157A54;
+  --crm: #1D5FA6;
+  --church: #B8791A;
+  --fonte-titulo: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
+  --fonte-texto: 'Instrument Sans Variable', system-ui, sans-serif;
+  --largura: 1120px;
+}
