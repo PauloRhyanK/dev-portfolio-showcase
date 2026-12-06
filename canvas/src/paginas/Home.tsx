@@ -5,7 +5,10 @@ import { PRODUTOS, type IdProduto, type Produto } from '../lib/conteudo/produtos
 import { Fio } from '../lib/fio/Fio';
 import type { Marco } from '../lib/fio/trilha';
 import { usarProgressoDe } from '../lib/fio/usarProgressoDe';
+import { Acompanhamento } from '../site/Acompanhamento';
 import { FIO_COLAGEM } from '../site/fio-colagem';
+import { Fluxo } from '../site/fluxo/Fluxo';
+import { FLUXO_METODO } from '../site/fluxo/fluxos';
 import { FioEscalado } from '../site/FioEscalado';
 import { Pagina } from '../site/Pagina';
 import { Print } from '../site/Print';
@@ -22,24 +25,17 @@ const TELA_DA_HOME: Record<IdProduto, string> = { agroflow: 'pedidos', 'crm-os':
 const telaDe = (p: Produto) => p.telas.find(t => t.id === TELA_DA_HOME[p.id])!;
 
 const EM_COMUM = [
-  { titulo: 'Entram por onde o trabalho já acontece.', exemplos: ['O AgroFlow lê os pedidos que chegam pelo WhatsApp.', 'O CRM OS parte do contato e da próxima ação de cada cliente.', 'O Church Manager vai da inscrição do evento até a entrada.'] },
-  { titulo: 'O sistema faz o repetitivo. A pessoa confere e decide.', exemplos: ['O AgroFlow monta o pedido e a pessoa confere ao lado da conversa.', 'O CRM OS cria a próxima tarefa a cada contato registrado.', 'O Church Manager gera os slides da pregação a partir do texto.'] },
-  { titulo: 'Tudo em um lugar só.', exemplos: ['Pedidos, compra e carga.', 'Pessoas, funil, pós-venda e metas.', 'Eventos, cultos, músicas e finanças.'] },
-];
+  { titulo: 'Entram por onde o trabalho já acontece.', marca: 'entrada' },
+  { titulo: 'O sistema faz o repetitivo. Você confere e decide.', marca: 'conferencia' },
+  { titulo: 'Tudo em um lugar só.', marca: 'lugar' },
+] as const;
 
-const DECISOES = [
-  { etapa: 'Entender', decide: 'Uma pessoa conversa com quem vive a operação.', executa: 'o motor organiza o que foi ouvido' },
-  { etapa: 'Definir', decide: 'Uma pessoa escolhe o que o produto faz e o que não faz.', executa: 'o motor detalha telas e regras' },
-  { etapa: 'Construir', decide: 'Uma pessoa aprova cada entrega.', executa: 'o motor escreve, testa e revisa' },
-  { etapa: 'Validar', decide: 'Uma pessoa confere com você, na operação real.', executa: 'o motor repete os testes a cada mudança' },
-  { etapa: 'Evoluir', decide: 'Uma pessoa decide a próxima melhoria.', executa: 'o motor prepara as melhorias, e o suporte passa por ele' },
-];
-
-const RESPOSTAS = [
-  { pergunta: 'Quem me atende depois?', resposta: 'O suporte responde pelo mesmo motor que constrói o produto. Toda decisão tem uma pessoa responsável.' },
-  { pergunta: 'O produto para no tempo?', resposta: 'Não. O que a sua operação pedir entra na fila de melhorias do produto.' },
-  { pergunta: 'Como é começar?', resposta: 'Com implantação acompanhada: entramos na sua operação com você, um passo por vez.' },
-];
+/** Um desenho pequeno para cada ideia em comum: várias entradas num ponto, um visto, várias peças numa caixa. */
+const MARCAS: Record<(typeof EM_COMUM)[number]['marca'], string> = {
+  entrada: 'M4 8h14M4 20h14M4 32h14M18 8c8 0 8 12 16 12M18 32c8 0 8-12 16-12M18 20h16',
+  conferencia: 'M6 22l9 9 19-22',
+  lugar: 'M6 6h28v28H6zM6 18h28M18 18v16',
+};
 
 const TRILHA_PONTA: Marco[] = [{ em: 0, forma: 'emaranhado' }, { em: 1, forma: 'linha' }];
 const cores = (p: Produto) => ({ '--cor': p.corClara, '--cor-texto': p.corTexto } as CSSProperties);
@@ -51,7 +47,6 @@ function ProdutoNaHome({ p }: { p: Produto }) {
         <p className="prova-nome" data-reveal>{p.nome}</p>
         <h3 className="prova-promessa" data-palavras>{p.promessa}</h3>
         <p className="prova-para" data-reveal>{p.paraQuem}</p>
-        <p className="prova-apoio" data-reveal>{p.descricao}</p>
         <ul className="prova-destaques" data-reveal>{p.destaques.map(d => <li key={d}>{d}</li>)}</ul>
         <Link to={`/p/${p.id}#demonstracao`} className="dir-linha" data-reveal><span>Ver o {p.nome} em modo demonstração</span><span aria-hidden="true">→</span></Link>
       </div>
@@ -121,46 +116,26 @@ export function Home() {
         </section>
 
         <section className="dir-bloco papel" id="em-comum">
-          <div className="bloco-cabeca">
-            <p className="sis" data-reveal>em comum</p>
-            <h2 data-palavras>O que os três têm em comum.</h2>
-          </div>
-          <ol className="em-comum">
+          <h2 data-palavras>O que os três têm em comum.</h2>
+          <ol className="em-comum bloco-inteiro">
             {EM_COMUM.map(c => (
               <li key={c.titulo} data-reveal>
+                <svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true"><path d={MARCAS[c.marca]} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 <h3>{c.titulo}</h3>
-                <ul>{c.exemplos.map(e => <li key={e}>{e}</li>)}</ul>
               </li>
             ))}
           </ol>
         </section>
 
         <section className="dir-bloco" id="como-nasce">
-          <div className="bloco-cabeca">
-            <p className="sis" data-reveal>método</p>
-            <h2 data-palavras>Uma pessoa decide. Um motor executa e confere.</h2>
-            <Link to="/p/metodo" className="dir-linha" data-reveal><span>Ver o método completo</span><span aria-hidden="true">→</span></Link>
-          </div>
-          <ol className="decisoes">
-            {DECISOES.map((d, i) => (
-              <li key={d.etapa} data-reveal>
-                <span className="sis">0{i + 1}</span>
-                <h3>{d.etapa}</h3>
-                <p className="gente">{d.decide}</p>
-                <p className="sis">{d.executa}</p>
-              </li>
-            ))}
-          </ol>
+          <h2 data-palavras>Uma pessoa decide. Um motor executa.</h2>
+          <div className="bloco-inteiro" data-reveal><Fluxo id="metodo-home" {...FLUXO_METODO} /></div>
+          <Link to="/p/metodo" className="dir-linha" data-reveal><span>Ver o método</span><span aria-hidden="true">→</span></Link>
         </section>
 
         <section className="dir-bloco papel" id="depois-da-entrega">
-          <div className="bloco-cabeca">
-            <p className="sis" data-reveal>depois da entrega</p>
-            <h2 data-palavras>O fio continua.</h2>
-          </div>
-          <dl className="perguntas">
-            {RESPOSTAS.map(r => (<div key={r.pergunta} data-reveal><dt>{r.pergunta}</dt><dd>{r.resposta}</dd></div>))}
-          </dl>
+          <h2 data-palavras>Como é começar.</h2>
+          <div className="bloco-inteiro"><Acompanhamento /></div>
         </section>
 
         <section className="dir-fecho" id="seu-fio">

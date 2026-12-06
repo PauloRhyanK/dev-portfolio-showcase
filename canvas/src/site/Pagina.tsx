@@ -14,9 +14,9 @@ function deveAbrir(): boolean {
   try { return sessionStorage.getItem('kt.abertura') !== '1'; } catch { return true; }
 }
 
-export function Topo() {
+export function Topo({ escuro = false }: { escuro?: boolean }) {
   return (
-    <header className="dir-topo">
+    <header className={`dir-topo ${escuro ? 'escuro' : ''}`}>
       <Link to="/p/home" className="dir-marca" aria-label="KusterTech"><span>Kuster<b>Tech</b></span></Link>
       <nav aria-label="Principal">
         {Object.values(PRODUTOS).map(p => <Link key={p.id} to={`/p/${p.id}`}>{p.nome}</Link>)}
@@ -52,7 +52,7 @@ export function Rodape() {
 }
 
 /** Casca de todas as páginas: três vozes, topo, rodapé e o vocabulário de movimento. */
-export function Pagina({ children, produto, abertura = false, rodape = true }: { children: ReactNode; produto?: Produto; abertura?: boolean; rodape?: boolean }) {
+export function Pagina({ children, produto, abertura = false, rodape = true, escuro = false }: { children: ReactNode; produto?: Produto; abertura?: boolean; rodape?: boolean; escuro?: boolean }) {
   const raiz = useRef<HTMLDivElement>(null);
   const [abrindo, definirAbrindo] = useState(() => abertura && deveAbrir());
   const atraso = useRef(abrindo ? DURACAO_ABERTURA - 0.35 : 0);
@@ -70,7 +70,7 @@ export function Pagina({ children, produto, abertura = false, rodape = true }: {
   return (
     <div className="dir" ref={raiz} style={cores}>
       {abrindo && <div className="abertura-cortina" aria-hidden="true"><p className="abertura-nome"><span>Kuster<b>Tech</b></span></p></div>}
-      <Topo />
+      <Topo escuro={escuro} />
       {children}
       {rodape && <Rodape />}
     </div>

@@ -2,11 +2,15 @@
 
 As imagens em `public/telas/` foram tiradas dos produtos rodando neste computador, sempre com dados fictícios. Estes são os roteiros usados, guardados para refazer as capturas quando os produtos mudarem.
 
-Regra: nenhuma captura pode mostrar nome, telefone, marca ou dado real de cliente.
+Regras:
+
+- Nenhuma captura pode mostrar nome, telefone, marca ou dado real de cliente.
+- Não basta trocar nomes e números: a demonstração tem que ficar distante da realidade do cliente, a ponto de ele não reconhecer a própria operação.
+- Toda demonstração leva o aviso de dados demonstrativos, na imagem ou ao lado dela.
 
 | Produto | Como roda | O que garante dados fictícios |
 |---|---|---|
-| CRM OS | `npm run dev` em `~/projects/CAISv2/front` (porta 4177), depois `crm-os.mjs` | Usa os cenários de exemplo do próprio repositório; o roteiro troca a marca do cliente por "CRM OS" e substitui nomes, telefone e empresas que poderiam ser reais |
+| CRM OS | `npm run dev` em `~/projects/CAISv2/front` (porta 4177), depois `crm-os.mjs` | Parte dos cenários de exemplo do repositório e os transforma numa caixa de demonstração: outro ramo (planos e contratos), clientes viram empresas fictícias, vendedores viram "Demo", equipes viram cores, todos os valores mudam de escala, as datas mudam de mês, o azul-marinho vira grafite e o dourado vira verde-água. O aviso "demonstração · dados fictícios" fica dentro da imagem |
 | Church Manager | API e painel de `~/projects/churchmanager` apontados para um Postgres temporário, com `prisma migrate deploy` e `prisma/seed.ts`; depois `church-manager-popular.mjs` e `church-manager-fotos.mjs` | Banco novo e vazio, só com a igreja de demonstração; eventos, inscritos, músicas e culto são inventados pelo roteiro |
 | Ponte do Culto | `ponte-simulacao.py`, que sobe `apps/ponte/pc` no modo de simulação do repositório (porta 5388), depois `ponte-fotos.mjs` | OBS, Holyrics e luz simulados; os títulos de música do exemplo são trocados por títulos inventados |
 | AgroFlow | Capturas antigas, já publicadas no site atual | Dados de demonstração |

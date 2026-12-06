@@ -34,6 +34,9 @@ export interface Produto {
   /** Tom claro da mesma cor, para texto sobre o fundo escuro. */
   corClara: string;
   forma: 'rota' | 'etapas' | 'roda';
+  /** Funções prontas, em poucas palavras, para a página do produto. */
+  funcoes: string[];
+  /** As mesmas funções por extenso; é a referência das regras do mapa da operação. */
   hoje: string[];
   aCaminho: string[];
   telas: Tela[];
@@ -60,6 +63,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     corTexto: '#0E6243',
     corClara: '#6FD3A4',
     forma: 'rota',
+    funcoes: ['Pedidos pelo WhatsApp', 'Áudio, foto e PDF', 'Conferência', 'Envio ao ERP', 'Compra por produto', 'Mapa de carregamento', 'Separação por rota'],
     hoje: [
       'Pedidos recebidos pelo WhatsApp em texto, áudio, foto e PDF',
       'Montagem do pedido com IA, para a pessoa conferir',
@@ -69,7 +73,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
       'Mapa de carregamento',
       'Separação por rota',
     ],
-    aCaminho: ['Recolhimento na roça', 'Estoque: o que sobrou e o que faltou', 'Entrega com assinatura'],
+    aCaminho: ['Roça', 'Estoque', 'Entrega assinada'],
     telas: [
       { id: 'conferir', nome: 'Conferir um pedido', descricao: 'Experimente: a conversa de um lado, o pedido montado do outro. Responda a dúvida e confirme.' },
       tela('agroflow', 'pedidos', 'Pedidos', 'Os pedidos do dia em quadro, da chegada à montagem da carga.', 1892, 912),
@@ -93,6 +97,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     corTexto: '#0B6B74',
     corClara: '#6FD6DE',
     forma: 'etapas',
+    funcoes: ['Ficha da pessoa', 'Funil', 'Tarefas com cadência', 'Passagem para quem vende', 'Vendas', 'Pós-venda', 'Metas e TV'],
     hoje: [
       'Ficha completa de cada pessoa, sem duplicados',
       'Oportunidades em funil de 8 etapas',
@@ -104,12 +109,10 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     ],
     aCaminho: [],
     telas: [
-      foto('crm-os', 'hoje', 'Hoje', 'O dia de quem vende: a meta, o que pede atenção e a agenda.'),
       foto('crm-os', 'funil', 'Funil', 'As oportunidades por etapa, com valor, origem e a próxima ação de cada uma.'),
+      foto('crm-os', 'hoje', 'Hoje', 'O dia de quem vende: a meta, o que pede atenção e a agenda.'),
+      foto('crm-os', 'ficha', 'Ficha do cliente', 'Tudo sobre um contato: a próxima ação, as tarefas abertas e o histórico.'),
       foto('crm-os', 'lista', 'Funil em lista', 'As mesmas oportunidades em lista, para filtrar e ordenar.'),
-      foto('crm-os', 'ficha', 'Ficha da pessoa', 'Tudo sobre um contato: a próxima ação, as tarefas abertas e o histórico.'),
-      foto('crm-os', 'pos-venda', 'Pós-venda', 'A carteira depois da venda, com a rotina de acompanhamento.'),
-      foto('crm-os', 'resultados', 'Resultados', 'O que foi vendido no período, por equipe e por vendedor.'),
       foto('crm-os', 'conversao', 'Conversão', 'Quanto avança de uma etapa para a outra e onde as oportunidades param.'),
       foto('crm-os', 'tv', 'TV da sala de vendas', 'A campanha do mês na parede: meta, ritmo, equipes e últimas vendas.'),
     ],
@@ -127,6 +130,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     corTexto: '#805309',
     corClara: '#E8B45A',
     forma: 'roda',
+    funcoes: ['Eventos', 'Ingressos e cupons', 'Check-in', 'Roteiro do culto', 'Músicas', 'Slides da pregação', 'Ponte do Culto', 'Financeiro', 'Site da igreja'],
     hoje: [
       'Eventos com ingressos, cupons e campos personalizados',
       'Check-in dos inscritos na entrada',
@@ -137,7 +141,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
       'Conteúdo do site da igreja',
       'Equipe, convites e permissões',
     ],
-    aCaminho: ['Escalas', 'Células e grupos'],
+    aCaminho: ['Escalas', 'Células'],
     telas: [
       foto('church-manager', 'visao-geral', 'Visão geral', 'Eventos, receita e inscrições da igreja em uma tela.'),
       foto('church-manager', 'eventos', 'Eventos', 'Todos os eventos, com data, local e situação.'),

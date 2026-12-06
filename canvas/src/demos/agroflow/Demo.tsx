@@ -10,7 +10,7 @@ export function Demo({ compacta = false }: { compacta?: boolean }) {
   const temDuvida = estado.linhas.some(l => l.situacao === 'duvida');
   return (
     <div className="demo-agro">
-      <span className="exemplo">dados de exemplo</span>
+      <span className="exemplo aviso-demo">dados demonstrativos</span>
       <div className="demo-colunas">
         <div className="conversa" aria-label="Conversa no WhatsApp">
           <span className="rotulo">Conversa</span>

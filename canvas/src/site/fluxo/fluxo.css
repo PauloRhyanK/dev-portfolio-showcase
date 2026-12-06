@@ -1,0 +1,34 @@
+/* Diagrama de fluxo: cartões de borda fina, ligações em ângulo reto com seta, um ponto percorrendo cada caminho. */
+.fluxo { width: 100%; min-width: 0; background-color: var(--fluxo-fundo, #FFFFFF); background-image: linear-gradient(var(--fluxo-grade, #0B11200A) 1px, transparent 1px), linear-gradient(90deg, var(--fluxo-grade, #0B11200A) 1px, transparent 1px); background-size: 28px 28px; border: 1px solid var(--fluxo-borda, #0B112026); border-radius: 16px; padding: clamp(10px, 2vw, 22px); }
+.fluxo svg { display: block; width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+.fluxo-faixa { font-family: var(--sistema); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--fluxo-suave, #47526B); }
+
+.fluxo-no rect { fill: var(--no-fundo); stroke: var(--no-borda); stroke-width: 1.5; }
+.fluxo-no .fluxo-marca { fill: var(--no-borda); }
+.fluxo-titulo { font-family: var(--fonte-titulo); font-size: 16px; letter-spacing: -0.01em; fill: var(--fluxo-texto, #0B1120); }
+.fluxo-sub { font-family: var(--sistema); font-size: 10px; letter-spacing: 0.04em; fill: var(--fluxo-suave, #47526B); }
+.fluxo-no[data-tom='pessoa'] { --no-fundo: #E8EFFF; --no-borda: #2D6BE4; }
+.fluxo-no[data-tom='motor'] { --no-fundo: #E3FAEF; --no-borda: #1F9D6B; }
+.fluxo-no[data-tom='problema'] { --no-fundo: #FDECEC; --no-borda: #C9483D; }
+.fluxo-no[data-tom='problema'] rect { stroke-dasharray: 5 4; }
+.fluxo-no[data-tom='produto'] { --no-fundo: color-mix(in srgb, var(--cor-texto) 10%, #FFFFFF); --no-borda: var(--cor-texto); }
+.fluxo-no[data-tom='neutro'] { --no-fundo: #F5F7FA; --no-borda: #0B1120; }
+
+.fluxo-aresta path { fill: none; stroke: var(--fluxo-linha, #0B1120); stroke-width: 1.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fluxo-aresta[data-tracejada='true'] path { stroke: var(--fluxo-suave, #47526B); stroke-dasharray: 0.012 0.012; }
+.fluxo-ponto { fill: var(--signal, #2D6BE4); }
+.fluxo-rotulo rect { fill: var(--fluxo-fundo, #FFFFFF); stroke: var(--fluxo-borda, #0B112040); }
+.fluxo-rotulo text { font-family: var(--sistema); font-size: 10px; letter-spacing: 0.04em; fill: var(--fluxo-suave, #47526B); }
+
+/* entrada: os cartões surgem em sequência e as ligações se desenham depois */
+@media (prefers-reduced-motion: no-preference) {
+  .fluxo[data-visto='false'] .fluxo-no { opacity: 0; }
+  .fluxo[data-visto='false'] .fluxo-aresta { opacity: 0; }
+  .fluxo[data-visto='true'] .fluxo-no { animation: fluxo-no 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--ordem) * 90ms); }
+  .fluxo[data-visto='true'] .fluxo-aresta:not([data-tracejada='true']) path { animation: fluxo-traco 0.7s ease-out both; animation-delay: calc(350ms + var(--ordem) * 110ms); }
+  .fluxo[data-visto='true'] .fluxo-rotulo { animation: fluxo-no 0.5s ease-out both; animation-delay: calc(700ms + var(--ordem) * 110ms); }
+}
+@keyframes fluxo-no { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fluxo-traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

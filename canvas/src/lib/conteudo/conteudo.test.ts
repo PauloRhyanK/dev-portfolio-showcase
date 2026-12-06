@@ -13,9 +13,9 @@ test('a home tem os oito trechos, na ordem', () => {
   const home = PAGINAS.find(p => p.id === 'home')!;
   expect(home.secoes.map(s => s.id)).toEqual(['emaranhado', 'nos', 'primeiro-fio', 'tres-provas', 'em-comum', 'como-nasce', 'depois-da-entrega', 'seu-fio']);
 });
-test('cada página de produto tem os sete blocos', () => {
+test('cada página de produto tem os seis blocos', () => {
   for (const id of ['agroflow', 'crm-os', 'church-manager'])
-    expect(PAGINAS.find(p => p.id === id)!.secoes.map(s => s.id)).toEqual(['promessa', 'no', 'demonstracao', 'hoje-e-a-caminho', 'para-quem', 'implantacao', 'conversa']);
+    expect(PAGINAS.find(p => p.id === id)!.secoes.map(s => s.id)).toEqual(['promessa', 'no', 'demonstracao', 'hoje-e-a-caminho', 'implantacao', 'conversa']);
 });
 test('promessas dos produtos', () => {
   expect(PRODUTOS.agroflow.promessa).toBe('Da conversa à carga');
@@ -27,7 +27,8 @@ test('todo produto diz para quem é, o que faz e cita quatro funções', () => {
     expect(p.paraQuem).toMatch(/^Para /);
     expect(p.descricao.length).toBeGreaterThan(40);
     expect(p.destaques).toHaveLength(4);
-    expect(p.perfis.length).toBeGreaterThanOrEqual(3);
+    expect(p.funcoes.length).toBeGreaterThanOrEqual(6);
+    for (const f of p.funcoes) expect(f.split(' ').length, f).toBeLessThanOrEqual(4); // poucas palavras: a página é para bater o olho
   }
 });
 test('nenhum texto usa palavra proibida, cita cliente ou diz que o produto roda em empresas', () => {
