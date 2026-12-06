@@ -9,10 +9,10 @@ test('toda página tem título, descrição, canônico e imagem de compartilhame
     await expect(page).toHaveTitle(/^.{10,60}$/);
     titulos.add(await page.title());
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^.{70,160}$/);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://kustertech.com${rota}`);
-    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://kustertech.com${rota}`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.kustertech.com${rota}`);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://www.kustertech.com${rota}`);
     const imagem = await page.locator('meta[property="og:image"]').getAttribute('content');
-    expect(imagem).toMatch(/^https:\/\/kustertech\.com\/.+\.jpe?g$/);
+    expect(imagem).toMatch(/^https:\/\/www\.kustertech\.com\/.+\.jpe?g$/);
     const resposta = await request.get(new URL(imagem!).pathname);
     expect(resposta.status()).toBe(200);
     await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
@@ -22,9 +22,9 @@ test('toda página tem título, descrição, canônico e imagem de compartilhame
 });
 test('o mapa do site lista as sete páginas e o robots aponta para ele', async ({ request }) => {
   const mapa = await (await request.get('/sitemap-0.xml')).text();
-  for (const rota of ROTAS) expect(mapa).toContain(`<loc>https://kustertech.com${rota}</loc>`);
+  for (const rota of ROTAS) expect(mapa).toContain(`<loc>https://www.kustertech.com${rota}</loc>`);
   expect(mapa.match(/<loc>/g)).toHaveLength(ROTAS.length); // nada além das sete páginas
-  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://kustertech.com/sitemap-index.xml');
+  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://www.kustertech.com/sitemap-index.xml');
 });
 test('cada página tem um só h1 e os títulos não pulam nível', async ({ page }) => {
   for (const rota of ROTAS) {

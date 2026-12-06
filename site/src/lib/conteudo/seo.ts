@@ -3,7 +3,7 @@ import { PRODUTOS, type IdProduto } from './produtos';
 export type IdPagina = 'home' | IdProduto | 'metodo' | 'mapa' | 'privacidade';
 export interface Meta { titulo: string; descricao: string }
 
-const SITE = 'https://kustertech.com';
+const SITE = 'https://www.kustertech.com';
 const DESCRICAO_DA_CASA = 'Produtos digitais que organizam operações inteiras. Conheça o AgroFlow, o CRM OS e o Church Manager.';
 
 const doProduto = (id: IdProduto): Meta => {

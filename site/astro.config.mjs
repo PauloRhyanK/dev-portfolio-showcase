@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://kustertech.com',
+  site: 'https://www.kustertech.com',
   // Uma página por arquivo (agroflow.html): o endereço fica sem barra no fim, igual ao canônico e ao mapa do site.
   // O CSS vai dentro do HTML: uma ida ao servidor a menos antes da primeira pintura.
   build: { format: 'file', inlineStylesheets: 'always' },
