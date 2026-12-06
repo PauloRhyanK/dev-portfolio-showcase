@@ -1,0 +1,24 @@
+---
+import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
+import { PRODUTOS } from '../lib/conteudo/produtos';
+import { FioEscalado } from './FioEscalado';
+---
+<footer class="dir-rodape">
+  <div class="rodape-linhas">
+    <ul aria-label="Produtos">
+      {Object.values(PRODUTOS).map(p => <li><a href={`/${p.id}`}>{p.nome}</a></li>)}
+    </ul>
+    <ul aria-label="Empresa">
+      <li><a href="/metodo">Método</a></li>
+      <li><a href="/mapa">Mapa da operação</a></li>
+      <li><a href="/privacidade">Privacidade</a></li>
+    </ul>
+    <ul aria-label="Contato">
+      <li><a href={LINK_WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a></li>
+      <li><a href={LINK_AGENDA} target="_blank" rel="noreferrer">Pedir uma conversa</a></li>
+    </ul>
+  </div>
+  <p class="rodape-nome" aria-hidden="true">Kuster<span>Tech</span></p>
+  <FioEscalado client:visible className="rodape-fio" d="M0,10 C20,10 22,2 34,4 S44,18 56,14 70,2 82,8 92,12 100,10" base={[100, 20]} rolagem />
+  <p class="sis">KusterTech <i></i> casa de produtos digitais</p>
+</footer>

@@ -4,9 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "astro dev --port 4321",
+    "dev": "astro dev --port 4331",
     "build": "astro build",
-    "preview": "astro preview --port 4321",
+    "preview": "astro preview --port 4331",
+    "servir": "node scripts/servir.mjs 4331",
     "test": "vitest run",
     "e2e": "playwright test",
     "medir": "lhci autorun"

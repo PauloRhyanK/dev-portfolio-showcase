@@ -43,7 +43,7 @@
 - Test: os testes unitários movidos junto com os módulos
 
 **Interfaces:**
-- Produces: apelido `@site/*` → `site/src/*`, válido em `canvas/` e em `site/`. Scripts em `site/package.json`: `dev` (porta 4321), `build`, `preview` (porta 4321), `test`, `e2e`, `medir`. `astro.config.mjs` com `site: 'https://kustertech.com'`, integrações `react()` e `sitemap()`.
+- Produces: apelido `@site/*` → `site/src/*`, válido em `canvas/` e em `site/`. Scripts em `site/package.json`: `dev` (porta 4331), `build`, `preview` (porta 4331), `test`, `e2e`, `medir`. `astro.config.mjs` com `site: 'https://kustertech.com'`, integrações `react()` e `sitemap()`.
 
 - [ ] **Step 1: Criar o branch e o projeto**
 
@@ -116,7 +116,7 @@ test('movimento reduzido: sem abertura e sem scroll suave', async ({ page }) => 
 });
 ```
 
-`playwright.config.ts`: `webServer` com `pnpm build && pnpm preview`, `baseURL` `http://localhost:4321`, `workers: 4`, projetos `computador` (1440×900) e `celular` (390×844, `isMobile`, `hasTouch`).
+`playwright.config.ts`: `webServer` com `pnpm build && pnpm preview`, `baseURL` `http://localhost:4331`, `workers: 4`, projetos `computador` (1440×900) e `celular` (390×844, `isMobile`, `hasTouch`).
 
 - [ ] **Step 2: Rodar e ver falhar** — `pnpm --dir site e2e layout` → FAIL.
 
@@ -429,11 +429,11 @@ test('toda imagem de tela tem o aviso de dados demonstrativos por perto', async 
 - Test: `canvas/src/quadro/pranchas.test.ts`, `canvas/e2e/quadro.spec.ts`
 
 **Interfaces:**
-- Produces: `BASE_DO_SITE = import.meta.env.VITE_SITE_URL ?? 'http://localhost:4321'` em `pranchas.ts`; o `src` de cada prancha é `BASE_DO_SITE` mais a rota do site.
+- Produces: `BASE_DO_SITE = import.meta.env.VITE_SITE_URL ?? 'http://localhost:4331'` em `pranchas.ts`; o `src` de cada prancha é `BASE_DO_SITE` mais a rota do site.
 
 - [ ] **Step 1: Atualizar os testes para falhar**
 
-Em `pranchas.test.ts`: as pranchas de página apontam para `/`, `/agroflow`, `/crm-os`, `/church-manager`, `/metodo`, `/mapa`, `/privacidade` (não mais `/p/...`); o storyboard aponta para `/?progresso=k#primeiro-fio`; os estados do mapa para `/mapa?estado=...`. Em `quadro.spec.ts`: "abrir uma prancha" espera a nova aba em `http://localhost:4321/`.
+Em `pranchas.test.ts`: as pranchas de página apontam para `/`, `/agroflow`, `/crm-os`, `/church-manager`, `/metodo`, `/mapa`, `/privacidade` (não mais `/p/...`); o storyboard aponta para `/?progresso=k#primeiro-fio`; os estados do mapa para `/mapa?estado=...`. Em `quadro.spec.ts`: "abrir uma prancha" espera a nova aba em `http://localhost:4331/`.
 
 - [ ] **Step 2: Rodar e ver falhar** — `pnpm --dir canvas test pranchas` → FAIL.
 

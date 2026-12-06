@@ -1,0 +1,13 @@
+---
+import { PRODUTOS } from '../lib/conteudo/produtos';
+interface Props { escuro?: boolean }
+const { escuro = false } = Astro.props;
+---
+<header class:list={['dir-topo', { escuro }]}>
+  <a href="/" class="dir-marca" aria-label="KusterTech"><span>Kuster<b>Tech</b></span></a>
+  <nav aria-label="Principal">
+    {Object.values(PRODUTOS).map(p => <a href={`/${p.id}`}>{p.nome}</a>)}
+    <a href="/metodo">Método</a>
+  </nav>
+  <a href="/mapa" class="dir-botao">Mapa da operação <span aria-hidden="true">→</span></a>
+</header>
