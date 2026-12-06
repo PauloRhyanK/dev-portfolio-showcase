@@ -18,7 +18,7 @@ function deveAbrir(): boolean {
 export function Topo() {
   return (
     <header className="dir-topo">
-      <Link to="/p/home" className="dir-marca" aria-label="KusterTech"><Sinal tamanho={30} /><span>KusterTech</span></Link>
+      <Link to="/p/home" className="dir-marca" aria-label="KusterTech"><Sinal tamanho={32} selo /><span>Kuster<b>Tech</b></span></Link>
       <nav aria-label="Principal">
         {Object.values(PRODUTOS).map(p => <Link key={p.id} to={`/p/${p.id}`}>{p.nome}</Link>)}
         <Link to="/p/metodo">Método</Link>
@@ -70,7 +70,7 @@ export function Pagina({ children, produto, abertura = false, rodape = true }: {
   const cores = produto ? ({ '--cor': produto.corClara, '--cor-texto': produto.corTexto, '--cor-fio': produto.cor } as CSSProperties) : undefined;
   return (
     <div className="dir" ref={raiz} style={cores}>
-      {abrindo && <div className="abertura-cortina" aria-hidden="true"><Sinal tamanho={120} /></div>}
+      {abrindo && <div className="abertura-cortina" aria-hidden="true"><Sinal tamanho={130} /></div>}
       <Topo />
       {children}
       {rodape && <Rodape />}

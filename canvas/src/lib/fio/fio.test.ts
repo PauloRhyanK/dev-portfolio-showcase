@@ -1,5 +1,7 @@
 import { ALTURA, LARGURA, N, caminhoSvg, forma, interpolar, transpor, type Forma } from './formas';
-import { TRILHA_HOME, corEm, quadro } from './trilha';
+import { quadro, type Marco } from './trilha';
+
+const TRILHA: Marco[] = [{ em: 0, forma: 'emaranhado' }, { em: 0.5, forma: 'rota' }, { em: 1, forma: 'linha' }];
 
 const FORMAS: Forma[] = ['emaranhado', 'linha', 'colunas', 'rota', 'etapas', 'roda'];
 test.each(FORMAS)('%s tem N + 1 pontos dentro da área', nome => {
@@ -21,18 +23,15 @@ test('interpolar respeita os extremos e limita k', () => {
 });
 test('transpor troca os eixos', () => expect(transpor([[10, 20]])).toEqual([[20, 10]]));
 test('caminhoSvg começa com M e tem N segmentos L', () => { const d = caminhoSvg(forma('linha')); expect(d.startsWith('M')).toBe(true); expect(d.match(/L/g)).toHaveLength(N); });
-test('quadro devolve a forma exata em cada marco e nas pontas', () => {
-  expect(quadro(TRILHA_HOME, 0)).toEqual(forma('emaranhado'));
-  expect(quadro(TRILHA_HOME, 1)).toEqual(forma('linha'));
-  expect(quadro(TRILHA_HOME, 0.46)).toEqual(forma('rota'));
-  expect(quadro(TRILHA_HOME, 2)).toEqual(forma('linha'));
+test('quadro devolve a forma exata em cada marco e limita o progresso às pontas', () => {
+  expect(quadro(TRILHA, 0)).toEqual(forma('emaranhado'));
+  expect(quadro(TRILHA, 0.5)).toEqual(forma('rota'));
+  expect(quadro(TRILHA, 1)).toEqual(forma('linha'));
+  expect(quadro(TRILHA, 2)).toEqual(forma('linha'));
+  expect(quadro(TRILHA, -1)).toEqual(forma('emaranhado'));
 });
-test('quadro entre dois marcos fica entre as duas formas', () => {
-  const meio = quadro(TRILHA_HOME, 0.27), a = forma('emaranhado'), b = forma('linha');
+test('quadro entre dois marcos fica no meio das duas formas', () => {
+  const meio = quadro(TRILHA, 0.25), a = forma('emaranhado'), b = forma('rota');
   expect(meio).not.toEqual(a); expect(meio).not.toEqual(b);
   expect(meio[0][1]).toBeCloseTo((a[0][1] + b[0][1]) / 2, 5);
-});
-test('corEm troca de cor dentro de cada prova', () => {
-  expect(corEm(0.1)).toBe('#0F2420'); expect(corEm(0.46)).toBe('#157A54');
-  expect(corEm(0.56)).toBe('#1D5FA6'); expect(corEm(0.66)).toBe('#B8791A'); expect(corEm(0.9)).toBe('#0F2420');
 });

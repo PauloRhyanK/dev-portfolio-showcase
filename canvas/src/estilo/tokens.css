@@ -4,13 +4,21 @@
 @import '@fontsource-variable/schibsted-grotesk';
 
 :root {
-  --fundo: #E6ECE9;
-  --tinta: #0F2420;
-  --tinta-suave: #47605A;
-  --linha: #0F242026;
-  --papel: #F4F7F5;
+  /* Paleta da marca KusterTech */
+  --midnight: #0B1120;
+  --signal: #2D6BE4;
+  --sky: #5B8FF9;
+  --ice: #E8EFFF;
+  --off-white: #F5F7FA;
+  --mint: #C8F5E0;
+
+  --fundo: var(--off-white);
+  --tinta: var(--midnight);
+  --tinta-suave: #47526B;
+  --linha: #0B112026;
+  --papel: var(--ice);
   --agro: #157A54;
-  --crm: #1D5FA6;
+  --crm: #0E8A96;
   --church: #B8791A;
   --fonte-titulo: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   --fonte-texto: 'Instrument Sans Variable', system-ui, sans-serif;

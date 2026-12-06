@@ -53,9 +53,9 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     promessa: 'Clareza para cada decisão',
     apoio: 'Estratégia, execução e dados do time comercial no mesmo lugar.',
     no: 'Cada vendedor guarda os contatos do seu jeito. Ninguém sabe ao certo qual é o próximo passo de cada cliente, e a meta só aparece no fim do mês.',
-    cor: '#1D5FA6',
-    corTexto: '#1A5594',
-    corClara: '#8DBBF0',
+    cor: '#0E8A96',
+    corTexto: '#0B6B74',
+    corClara: '#6FD6DE',
     forma: 'etapas',
     cliente: 'um time comercial',
     hoje: [

@@ -12,8 +12,12 @@ const PARES = [
 ];
 
 const CORES = [
-  { nome: 'Fundo', valor: '#E6ECE9' },
-  { nome: 'Tinta', valor: '#0F2420' },
+  { nome: 'Midnight', valor: '#0B1120' },
+  { nome: 'Signal Blue', valor: '#2D6BE4' },
+  { nome: 'Sky Blue', valor: '#5B8FF9' },
+  { nome: 'Ice', valor: '#E8EFFF' },
+  { nome: 'Off-white', valor: '#F5F7FA' },
+  { nome: 'Mint', valor: '#C8F5E0' },
   ...Object.values(PRODUTOS).flatMap(p => [{ nome: `${p.nome}: fio`, valor: p.cor }, { nome: `${p.nome}: texto`, valor: p.corTexto }]),
 ];
 
@@ -51,7 +55,7 @@ export function SistemaVisual() {
           {Object.values(PRODUTOS).map(p => (
             <div key={p.id}>
               <Fio className="fio-amostra" trilha={[{ em: 0, forma: p.forma }, { em: 1, forma: p.forma }]} progresso={1} cor={p.cor} vertical={false} />
-              <h3 style={{ color: p.corTexto, display: 'flex', gap: 10, alignItems: 'center' }}><Sinal de={p.id} tamanho={34} />{p.nome}</h3>
+              <h3 style={{ color: p.corTexto, display: 'flex', gap: 10, alignItems: 'center' }}><Sinal de={p.id} tamanho={40} selo />{p.nome}</h3>
               <p>{p.promessa}</p>
             </div>
           ))}

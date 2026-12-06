@@ -36,7 +36,7 @@ test('o topo traz três peças que conversam: papel, conversa e tela', async ({ 
 });
 test('as três provas ficam em fundo escuro, cada uma com o seu par de peças ou a demonstração', async ({ page }) => {
   await page.goto('/p/home?sem-abertura');
-  await expect(page.locator('#tres-provas')).toHaveCSS('background-color', 'rgb(11, 29, 26)');
+  await expect(page.locator('#tres-provas')).toHaveCSS('background-color', 'rgb(11, 17, 32)');
   await expect(page.locator('#tres-provas article')).toHaveCount(3);
   await expect(page.locator('#tres-provas').getByText('planilha de contatos')).toBeAttached();
   await expect(page.locator('#tres-provas').getByText('roteiro do culto')).toBeAttached();

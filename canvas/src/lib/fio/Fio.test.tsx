@@ -1,7 +1,9 @@
 import { render } from '@testing-library/react';
 import { Fio } from './Fio';
 import { caminhoSvg, forma, transpor } from './formas';
-import { TRILHA_HOME } from './trilha';
+import type { Marco } from './trilha';
+
+const TRILHA_HOME: Marco[] = [{ em: 0, forma: 'emaranhado' }, { em: 1, forma: 'linha' }];
 
 test('desenha o caminho do quadro pedido', () => {
   const { container } = render(<Fio trilha={TRILHA_HOME} progresso={1} cor="#0F2420" vertical={false} />);

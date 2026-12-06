@@ -26,7 +26,7 @@ function Janela({ de, titulo, estado, linhas, pe, legenda }: { de: IdProduto; ti
   return (
     <figure className="objeto peca-tela" data-paralaxe="6">
       <div className="tela-janela" data-recorte>
-        <header><Sinal de={de} tamanho={22} /><span>{titulo}</span><b>{estado}</b></header>
+        <header><Sinal de={de} tamanho={20} /><span>{titulo}</span><b>{estado}</b></header>
         <ul>{linhas.map(([a, b, destaque]) => (<li key={a} data-destaque={destaque}><span>{a}</span><strong>{b}</strong></li>))}</ul>
         <footer><span>{pe[0]}</span><span>{pe[1]}</span></footer>
       </div>

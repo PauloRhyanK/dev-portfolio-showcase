@@ -25,7 +25,7 @@ export function Produto({ id, demo }: { id: IdProduto; demo: ReactNode }) {
           <FioEscalado className="prod-forma" d={caminhoSvg(forma(p.forma)).replace(/([ML])/g, ' $1').trim()} base={[600, 330]} fio={1} />
           <div className="prod-hero-texto">
             <p className="sis" data-reveal>produto <i /> {p.cliente}</p>
-            <p className="prova-nome" data-reveal><Sinal de={p.id} tamanho={44} />{p.nome}</p>
+            <p className="prova-nome" data-reveal><Sinal de={p.id} tamanho={48} selo />{p.nome}</p>
             <h1 data-palavras data-primeiro>{p.promessa}</h1>
             <p className="prova-apoio" data-reveal>{p.apoio}</p>
             <p className="selo" data-reveal><b />Em operação, abrindo para novos clientes</p>

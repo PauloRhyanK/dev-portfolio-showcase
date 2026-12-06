@@ -46,7 +46,7 @@ function Prova({ p, indice }: { p: Produto; indice: number }) {
     <article className="dir-prova" style={{ '--cor': p.corClara, '--cor-texto': p.corTexto } as CSSProperties}>
       <div className="prova-texto">
         <p className="sis" data-reveal>prova 0{indice + 1} / 03 <i /> {p.cliente}</p>
-        <p className="prova-nome" data-reveal><Sinal de={p.id} tamanho={44} />{p.nome}</p>
+        <p className="prova-nome" data-reveal><Sinal de={p.id} tamanho={48} selo />{p.nome}</p>
         <h3 className="prova-promessa" data-palavras>{p.promessa}</h3>
         <p className="gente" data-reveal>“{FALAS[p.id]}”</p>
         <p className="prova-apoio" data-reveal>{p.apoio}</p>
@@ -101,7 +101,7 @@ export function Home() {
               <li key={p.id} data-reveal style={{ '--cor-texto': p.corTexto } as CSSProperties}>
                 <Link to={`/p/${p.id}`} aria-label={`${p.nome}: ${p.promessa}`}>
                   <span className="sis">0{i + 1}</span>
-                  <Sinal de={p.id} tamanho={34} />
+                  <Sinal de={p.id} tamanho={44} selo />
                   <strong>{p.nome}</strong>
                   <em>{p.promessa}</em>
                   <span className="sis estado"><b />em operação</span>
@@ -151,7 +151,7 @@ export function Home() {
           <ul className="linhas-fatos">
             {produtos.map(p => (
               <li key={p.id} data-reveal style={{ '--cor-texto': p.corTexto } as CSSProperties}>
-                <Sinal de={p.id} tamanho={40} />
+                <Sinal de={p.id} tamanho={44} selo />
                 <h3>{p.nome}</h3>
                 <ul>{p.fatos.map(f => <li key={f}>{f}</li>)}</ul>
               </li>

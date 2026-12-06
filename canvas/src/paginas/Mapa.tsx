@@ -134,7 +134,7 @@ export function Mapa() {
           </form>
 
           <aside className="retrato" aria-label="Retrato da operação">
-            <Fio className="fio-mapa" trilha={trilha} progresso={progresso} cor={produto ? produto.cor : '#0F2420'} vertical={false} />
+            <Fio className="fio-mapa" trilha={trilha} progresso={progresso} cor={produto ? produto.cor : '#2D6BE4'} vertical={false} />
             {nos.length > 0 && respostas.tipo && (
               <ul className="legenda">{nos.map(id => <li key={id}>{NOS[respostas.tipo!].find(n => n.id === id)?.rotulo}</li>)}</ul>
             )}
