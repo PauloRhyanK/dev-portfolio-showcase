@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview --port 4331",
     "servir": "node scripts/servir.mjs 4331",
+    "tipos": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
     "medir": "lhci autorun"

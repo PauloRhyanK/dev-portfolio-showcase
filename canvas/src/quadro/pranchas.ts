@@ -1,12 +1,15 @@
 import { PAGINAS } from '@site/lib/conteudo/site';
 
+/** Onde o site (pasta `site/`) está rodando. As pranchas de página mostram o site de verdade, não uma cópia. */
+export const BASE_DO_SITE: string = import.meta.env.VITE_SITE_URL ?? 'http://localhost:4331';
+
 export type Grupo = 'Mapa do site' | 'Páginas' | 'Storyboard do fio' | 'Estados do mapa' | 'Fluxo de conversão' | 'Sistema visual';
 
 export interface DefPrancha {
   id: string;
   grupo: Grupo;
   titulo: string;
-  /** Rota do protótipo mostrada na prancha. Sem `src`, a prancha tem desenho próprio. */
+  /** Endereço mostrado na prancha: uma página do site ou a prancha de sistema visual do canvas. Sem `src`, a prancha tem desenho próprio. */
   src?: string;
   largura: 1440 | 390;
   altura: number;
@@ -52,10 +55,10 @@ export const PRANCHAS: DefPrancha[] = [
   { id: 'mapa-do-site', grupo: 'Mapa do site', titulo: 'Mapa do site', largura: 1440, altura: 900, ...LINHAS['Mapa do site'] },
   { id: 'fluxo-de-conversao', grupo: 'Fluxo de conversão', titulo: 'Fluxo de conversão', largura: 1440, altura: 900, ...LINHAS['Fluxo de conversão'] },
   ...par('Sistema visual', 'sistema-visual', 'Sistema visual', '/p/sistema-visual', 0),
-  ...PAGINAS.flatMap((p, i) => par('Páginas', `pagina-${p.id}`, p.titulo, `/p/${p.id}`, i)),
+  ...PAGINAS.flatMap((p, i) => par('Páginas', `pagina-${p.id}`, p.titulo, `${BASE_DO_SITE}${p.rota}`, i)),
   ...MARCOS_DO_FIO.map((k, i): DefPrancha => ({
-    id: `fio-${i}`, grupo: 'Storyboard do fio', titulo: `O primeiro fio em ${Math.round(k * 100)}%`, src: `/p/home?progresso=${k}#primeiro-fio`,
+    id: `fio-${i}`, grupo: 'Storyboard do fio', titulo: `O primeiro fio em ${Math.round(k * 100)}%`, src: `${BASE_DO_SITE}/?progresso=${k}#primeiro-fio`,
     largura: 1440, altura: 900, x: LINHAS['Storyboard do fio'].x + i * 600, y: LINHAS['Storyboard do fio'].y,
   })),
-  ...ESTADOS.flatMap(([estado, titulo], i) => par('Estados do mapa', `mapa-${estado}`, titulo, `/p/mapa?estado=${estado}`, i)),
+  ...ESTADOS.flatMap(([estado, titulo], i) => par('Estados do mapa', `mapa-${estado}`, titulo, `${BASE_DO_SITE}/mapa?estado=${estado}`, i)),
 ];

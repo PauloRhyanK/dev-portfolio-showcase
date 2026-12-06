@@ -15,7 +15,7 @@ test('o índice leva a um grupo', async ({ page }) => {
   await page.getByRole('button', { name: 'Estados do mapa' }).click();
   await expect.poll(async () => (await titulo.boundingBox())!.y).toBeLessThan(220); // o índice traz o grupo para o topo
 });
-test('abrir uma prancha leva ao protótipo em tela cheia', async ({ page }) => {
+test('abrir uma prancha leva à página do site em tela cheia', async ({ page }) => {
   test.slow(); // o quadro carrega dezenas de páginas; com a suíte toda em paralelo a nova aba demora
   await page.emulateMedia({ reducedMotion: 'reduce' }); // o quadro salta para o grupo sem animar
   await page.goto('/');
@@ -27,7 +27,8 @@ test('abrir uma prancha leva ao protótipo em tela cheia', async ({ page }) => {
   let antes = -1;
   await expect.poll(async () => { const y = (await link.boundingBox())!.y; const parado = y === antes; antes = y; return parado; }).toBe(true);
   const [nova] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: 'Abrir Home (computador)' }).click()]);
-  await expect(nova).toHaveURL(/\/p\/home/);
+  await expect(nova).toHaveURL('http://localhost:4331/');
+  await expect(nova.getByRole('heading', { level: 1 })).toHaveText('O complexo, naturalmente simples.');
 });
 test('a prancha de sistema visual troca o par de fontes', async ({ page }) => {
   await page.goto('/p/sistema-visual?tipo=b');

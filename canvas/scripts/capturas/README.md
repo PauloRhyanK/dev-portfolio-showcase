@@ -1,6 +1,6 @@
 # Capturas das telas dos produtos
 
-As imagens em `public/telas/` foram tiradas dos produtos rodando neste computador, sempre com dados fictícios. Estes são os roteiros usados, guardados para refazer as capturas quando os produtos mudarem.
+As imagens em `site/src/assets/telas/` foram tiradas dos produtos rodando neste computador, sempre com dados fictícios. Estes são os roteiros usados, guardados para refazer as capturas quando os produtos mudarem.
 
 Regras:
 

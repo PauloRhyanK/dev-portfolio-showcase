@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PRODUTOS } from '@site/lib/conteudo/produtos';
 import { Fio } from '@site/lib/fio/Fio';
@@ -23,6 +24,8 @@ const CORES = [
 export function SistemaVisual() {
   const [parametros, definir] = useSearchParams();
   const atual = parametros.get('tipo') ?? 'a';
+  // O par de fontes escolhido vale para o documento inteiro (as regras estão em sistema-visual.css).
+  useEffect(() => { document.documentElement.dataset.tipo = atual === 'b' || atual === 'c' ? atual : 'a'; }, [atual]);
   return (
     <main className="dir miolo sistema">
       <p className="sis">sistema visual · para escolher vendo</p>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PAGINAS } from '@site/lib/conteudo/site';
-import { ESCALA, type DefPrancha } from './pranchas';
+import { BASE_DO_SITE, ESCALA, type DefPrancha } from './pranchas';
 
 const APARELHO = { 1440: 'computador', 390: 'celular' } as const;
 
@@ -15,7 +15,7 @@ export function Prancha({ def, children }: { def: DefPrancha; children?: ReactNo
     observador.observe(moldura.current);
     return () => observador.disconnect();
   }, [perto]);
-  const pagina = def.grupo === 'Páginas' && def.largura === 1440 ? PAGINAS.find(p => `/p/${p.id}` === def.src) : undefined;
+  const pagina = def.grupo === 'Páginas' && def.largura === 1440 ? PAGINAS.find(p => `${BASE_DO_SITE}${p.rota}` === def.src) : undefined;
   return (
     <figure className="prancha" style={{ left: def.x, top: def.y, width: def.largura * ESCALA }}>
       <figcaption>
