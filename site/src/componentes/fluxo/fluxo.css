@@ -22,11 +22,11 @@
 
 /* entrada: os cartões surgem em sequência e as ligações se desenham depois */
 @media (prefers-reduced-motion: no-preference) {
-  .fluxo[data-visto='false'] .fluxo-no { opacity: 0; }
-  .fluxo[data-visto='false'] .fluxo-aresta { opacity: 0; }
-  .fluxo[data-visto='true'] .fluxo-no { animation: fluxo-no 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--ordem) * 90ms); }
-  .fluxo[data-visto='true'] .fluxo-aresta:not([data-tracejada='true']) path { animation: fluxo-traco 0.7s ease-out both; animation-delay: calc(350ms + var(--ordem) * 110ms); }
-  .fluxo[data-visto='true'] .fluxo-rotulo { animation: fluxo-no 0.5s ease-out both; animation-delay: calc(700ms + var(--ordem) * 110ms); }
+  .fluxo[data-fase='esperando'] .fluxo-no { opacity: 0; }
+  .fluxo[data-fase='esperando'] .fluxo-aresta { opacity: 0; }
+  .fluxo[data-fase='visto'] .fluxo-no { animation: fluxo-no 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--ordem) * 90ms); }
+  .fluxo[data-fase='visto'] .fluxo-aresta:not([data-tracejada='true']) path { animation: fluxo-traco 0.7s ease-out both; animation-delay: calc(350ms + var(--ordem) * 110ms); }
+  .fluxo[data-fase='visto'] .fluxo-rotulo { animation: fluxo-no 0.5s ease-out both; animation-delay: calc(700ms + var(--ordem) * 110ms); }
 }
 @keyframes fluxo-no { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
 @keyframes fluxo-traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -46,10 +46,15 @@
 .ciclo-no[data-quem='ia'] rect { fill: #E3FAEF; stroke: #1F9D6B; }
 .ciclo-numero { font-family: var(--sistema); font-size: 11px; fill: #47526B; }
 @media (prefers-reduced-motion: no-preference) {
-  .ciclo[data-visto='false'] .ciclo-no, .ciclo[data-visto='false'] .ciclo-seta, .ciclo[data-visto='false'] .ciclo-centro { opacity: 0; }
-  .ciclo[data-visto='true'] .ciclo-anel { animation: fluxo-traco 1.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
-  .ciclo[data-visto='true'] .ciclo-no { animation: fluxo-no 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(150ms + var(--ordem) * 230ms); }
-  .ciclo[data-visto='true'] .ciclo-seta { animation: ciclo-aparece 0.4s ease-out both; animation-delay: calc(400ms + var(--ordem) * 230ms); }
-  .ciclo[data-visto='true'] .ciclo-centro { animation: ciclo-aparece 0.8s ease-out 1.6s both; }
+  .ciclo[data-fase='esperando'] .ciclo-no, .ciclo[data-fase='esperando'] .ciclo-seta, .ciclo[data-fase='esperando'] .ciclo-centro { opacity: 0; }
+  .ciclo[data-fase='visto'] .ciclo-anel { animation: fluxo-traco 1.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .ciclo[data-fase='visto'] .ciclo-no { animation: fluxo-no 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(150ms + var(--ordem) * 230ms); }
+  .ciclo[data-fase='visto'] .ciclo-seta { animation: ciclo-aparece 0.4s ease-out both; animation-delay: calc(400ms + var(--ordem) * 230ms); }
+  .ciclo[data-fase='visto'] .ciclo-centro { animation: ciclo-aparece 0.8s ease-out 1.6s both; }
 }
 @keyframes ciclo-aparece { from { opacity: 0; } to { opacity: 1; } }
+
+/* Os dois desenhos de cada diagrama: o CSS mostra o que cabe na tela. */
+.fluxo .so-estreito, .ciclo .so-estreito { display: none; }
+@media (max-width: 860px) { .fluxo .so-largo { display: none; } .fluxo .so-estreito { display: block; } }
+@media (max-width: 700px) { .ciclo .so-largo { display: none; } .ciclo .so-estreito { display: block; } }

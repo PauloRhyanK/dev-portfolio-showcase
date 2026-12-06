@@ -13,7 +13,10 @@ test('o ciclo tem seis passos, metade decidida por uma pessoa e metade feita pel
 test('nenhum passo fala em "motor"', () => {
   const { container } = render(<Ciclo id="t" />);
   expect(container.textContent).not.toMatch(/motor/i);
-  expect(container.querySelectorAll('.ciclo-no')).toHaveLength(6);
-  expect(container.querySelectorAll('.ciclo-seta')).toHaveLength(6);
+  for (const desenho of ['.so-largo', '.so-estreito']) {
+    expect(container.querySelectorAll(`${desenho} .ciclo-no`)).toHaveLength(6);
+    expect(container.querySelectorAll(`${desenho} .ciclo-seta`)).toHaveLength(6);
+  }
+  expect(container.querySelector('.ciclo')).toHaveAttribute('data-fase', 'parado'); // sem observador (como no servidor), tudo já visível
   expect(container.querySelector('desc')!.textContent).toMatch(/o ciclo recomeça/);
 });

@@ -4,6 +4,7 @@ import gsap from 'gsap';
 const consulta = (q: string) => typeof matchMedia === 'function' && matchMedia(q).matches;
 
 function progressoFixo(): number | null {
+  if (typeof location === 'undefined') return null;
   const bruto = new URLSearchParams(location.search).get('progresso');
   if (bruto === null) return null;
   const n = Number(bruto);
@@ -16,12 +17,15 @@ function progressoFixo(): number | null {
  * Fica fixa com ?progresso e já resolvida (1) com movimento reduzido.
  */
 export function usarProgressoDe(trecho: RefObject<HTMLElement>, duracao = 2.4): number {
-  const fixo = progressoFixo();
-  const reduzido = consulta('(prefers-reduced-motion: reduce)');
-  const [progresso, definir] = useState(fixo ?? (reduzido ? 1 : 0));
+  // Começa em 0 no servidor e no navegador (o HTML tem que ser o mesmo); o efeito ajusta depois.
+  const [progresso, definir] = useState(0);
 
   useEffect(() => {
-    if (fixo !== null || reduzido || !trecho.current || typeof IntersectionObserver !== 'function') return;
+    const fixo = progressoFixo();
+    const reduzido = consulta('(prefers-reduced-motion: reduce)');
+    if (fixo !== null) { definir(fixo); return; }
+    if (reduzido) { definir(1); return; }
+    if (!trecho.current || typeof IntersectionObserver !== 'function') return;
     const estado = { v: 0 };
     let animacao: gsap.core.Tween | undefined;
     const observador = new IntersectionObserver(entradas => {
@@ -31,7 +35,7 @@ export function usarProgressoDe(trecho: RefObject<HTMLElement>, duracao = 2.4): 
     }, { threshold: 0.45 });
     observador.observe(trecho.current);
     return () => { observador.disconnect(); animacao?.kill(); };
-  }, [fixo, reduzido, trecho, duracao]);
+  }, [trecho, duracao]);
 
   return progresso;
 }

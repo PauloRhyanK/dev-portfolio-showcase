@@ -1,11 +1,131 @@
 ---
+import Acompanhamento from '../componentes/Acompanhamento.astro';
+import { FIO_COLAGEM } from '../componentes/fio-colagem';
+import { FioDaTese } from '../componentes/FioDaTese';
+import { FioEscalado } from '../componentes/FioEscalado';
+import { Ciclo } from '../componentes/fluxo/Ciclo';
+import Print from '../componentes/Print.astro';
 import Base from '../layouts/Base.astro';
+import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
+import { PRODUTOS, type IdProduto, type Produto } from '../lib/conteudo/produtos';
+
+const produtos = Object.values(PRODUTOS);
+/** A tela que representa cada produto na home. */
+const TELA_DA_HOME: Record<IdProduto, string> = { agroflow: 'pedidos', 'crm-os': 'funil', 'church-manager': 'roteiro' };
+const telaDe = (p: Produto) => p.telas.find(t => t.id === TELA_DA_HOME[p.id])!;
+const cores = (p: Produto) => `--cor: ${p.corClara}; --cor-texto: ${p.corTexto};`;
+
+const NOS = [
+  'O pedido chega por áudio e alguém precisa ouvir, anotar e digitar.',
+  'A planilha tem três versões, e cada pessoa usa uma.',
+  'O sistema novo não conversa com o antigo.',
+  'Só uma pessoa sabe como tudo funciona.',
+];
+// Um desenho pequeno para cada ideia em comum: várias entradas num ponto, um visto, várias peças numa caixa.
+const EM_COMUM = [
+  { titulo: 'Entram por onde o trabalho já acontece.', desenho: 'M4 8h14M4 20h14M4 32h14M18 8c8 0 8 12 16 12M18 32c8 0 8-12 16-12M18 20h16' },
+  { titulo: 'O sistema faz o repetitivo. Você confere e decide.', desenho: 'M6 22l9 9 19-22' },
+  { titulo: 'Tudo em um lugar só.', desenho: 'M6 6h28v28H6zM6 18h28M18 18v16' },
+];
 ---
-<Base abertura titulo="KusterTech" descricao="Produtos digitais que organizam operações inteiras.">
+<Base abertura titulo="KusterTech — O complexo, naturalmente simples" descricao="Produtos digitais que organizam operações inteiras. Conheça o AgroFlow, o CRM OS e o Church Manager.">
   <main>
-    <section class="dir-bloco">
-      <h1 data-palavras data-primeiro>O complexo, naturalmente simples.</h1>
-      <p class="dir-apoio" data-reveal>Construímos produtos que organizam operações inteiras.</p>
+    <section class="dir-hero" id="emaranhado">
+      <div class="dir-hero-texto">
+        <h1 data-palavras data-primeiro>O complexo, naturalmente simples.</h1>
+        <p class="dir-apoio" data-reveal>Construímos produtos que organizam operações inteiras. Conheça três deles.</p>
+        <div class="acoes" data-reveal>
+          <a href="#tres-provas" class="botao">Ver os produtos</a>
+          <a href="/mapa" class="botao vazado">Montar o mapa da minha operação</a>
+        </div>
+      </div>
+      <div class="colagem telas">
+        <FioEscalado client:visible className="colagem-fio" d={FIO_COLAGEM} fio={0.75} />
+        <Print tela={telaDe(PRODUTOS.agroflow)} produto="AgroFlow" classe="tela-a" paralaxe={12} prioridade />
+        <Print tela={telaDe(PRODUTOS['crm-os'])} produto="CRM OS" classe="tela-b" paralaxe={-6} />
+        <Print tela={telaDe(PRODUTOS['church-manager'])} produto="Church Manager" classe="tela-c" paralaxe={8} />
+      </div>
+      <ul class="lista-produtos" aria-label="Produtos">
+        {produtos.map(p => (
+          <li data-reveal style={cores(p)}>
+            <a href={`/${p.id}`} aria-label={`${p.nome}. ${p.paraQuem}`}>
+              <strong>{p.nome}</strong>
+              <span class="para-quem">{p.paraQuem}</span>
+              <span class="descricao">{p.descricao}</span>
+              <span class="destaques">{p.destaques.join(' · ')}</span>
+              <span class="seta" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="dir-nos" id="nos">
+      <div class="dir-nos-cabeca">
+        <h2 data-palavras>Toda operação começa com um nó.</h2>
+        <p class="dir-apoio" data-reveal>Antes de qualquer sistema, existe um trabalho que trava sempre no mesmo ponto.</p>
+      </div>
+      <ol>{NOS.map(n => <li data-reveal><p>{n}</p></li>)}</ol>
+    </section>
+
+    <section class="dir-ponta" id="primeiro-fio">
+      <FioDaTese client:idle />
+      <h2 data-palavras>Em todo emaranhado existe uma ponta. Nosso trabalho é encontrar essa ponta e puxar.</h2>
+    </section>
+
+    <section class="dir-provas" id="tres-provas">
+      <header class="provas-cabeca">
+        <p class="sis" data-reveal>três produtos</p>
+        <h2 data-palavras>O mesmo fio, em três produtos.</h2>
+      </header>
+      {produtos.map(p => (
+        <article class="dir-prova" style={cores(p)}>
+          <div class="prova-texto">
+            <p class="prova-nome" data-reveal>{p.nome}</p>
+            <h3 class="prova-promessa" data-palavras>{p.promessa}</h3>
+            <p class="prova-para" data-reveal>{p.paraQuem}</p>
+            <ul class="prova-destaques" data-reveal>{p.destaques.map(d => <li>{d}</li>)}</ul>
+            <a href={`/${p.id}#demonstracao`} class="dir-linha" data-reveal><span>Ver o {p.nome} em modo demonstração</span><span aria-hidden="true">→</span></a>
+          </div>
+          <a href={`/${p.id}#demonstracao`} class="prova-palco" aria-label={`Abrir o modo demonstração do ${p.nome}`}>
+            <Print tela={telaDe(p)} produto={p.nome} paralaxe={5} tamanhos="(max-width: 860px) 92vw, 56vw" />
+          </a>
+        </article>
+      ))}
+    </section>
+
+    <section class="dir-bloco papel" id="em-comum">
+      <h2 data-palavras>O que os três têm em comum.</h2>
+      <ol class="em-comum bloco-inteiro">
+        {EM_COMUM.map(c => (
+          <li data-reveal>
+            <svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true"><path d={c.desenho} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <h3>{c.titulo}</h3>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="dir-bloco" id="como-nasce">
+      <h2 data-palavras>Você decide. Nossa IA faz o trabalho pesado.</h2>
+      <div class="bloco-inteiro"><Ciclo client:visible id="metodo-home" /></div>
+      <a href="/metodo" class="dir-linha" data-reveal><span>Ver o método</span><span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="dir-bloco papel" id="depois-da-entrega">
+      <h2 data-palavras>Como é começar.</h2>
+      <div class="bloco-inteiro"><Acompanhamento /></div>
+    </section>
+
+    <section class="dir-fecho" id="seu-fio">
+      <h2 data-palavras>Realize mais, naturalmente.</h2>
+      <p class="dir-apoio" data-reveal>Em menos de um minuto, monte o retrato da sua operação e veja por onde começar.</p>
+      <div class="acoes" data-reveal>
+        <a href="/mapa" class="botao claro">Montar o mapa da minha operação</a>
+        <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer" class="botao vazado claro">Falar pelo WhatsApp</a>
+        <a href={LINK_AGENDA} target="_blank" rel="noreferrer" class="botao vazado claro">Marcar uma conversa</a>
+      </div>
+      <p class="gente assinatura" data-reveal>Paulo Kuster, fundador</p>
     </section>
   </main>
 </Base>

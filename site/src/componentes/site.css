@@ -117,7 +117,9 @@
 
 /* ---------- o primeiro fio ---------- */
 .dir-ponta { position: relative; min-height: 100vh; padding: clamp(80px, 14vw, 200px) var(--borda); display: flex; flex-direction: column; justify-content: flex-end; gap: 24px; overflow: hidden; }
-.ponta-fio { position: absolute; left: 0; right: 0; top: 4%; width: 100%; height: min(56vh, 52vw); color: var(--signal); pointer-events: none; }
+.ponta-fio-caixa { position: absolute; left: 0; right: 0; top: 4%; height: min(56vh, 52vw); color: var(--signal); pointer-events: none; }
+.ponta-fio { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--signal); pointer-events: none; }
+.dir-ponta > .ponta-fio { top: 4%; bottom: auto; height: min(56vh, 52vw); }
 .ponta-fio path { stroke-width: 3; }
 .dir-ponta > p, .dir-ponta > h2 { position: relative; }
 .dir-ponta h2 { font-size: clamp(2.2rem, 5.6vw, 5.6rem); max-width: 16ch; }

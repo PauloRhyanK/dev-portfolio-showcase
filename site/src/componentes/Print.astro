@@ -1,0 +1,15 @@
+---
+import { imagemDaTela } from '../lib/conteudo/telas';
+import type { Tela } from '../lib/conteudo/produtos';
+
+interface Props { tela: Tela; produto: string; classe?: string; paralaxe?: number; prioridade?: boolean; tamanhos?: string }
+const { tela, produto, classe = '', paralaxe, prioridade = false, tamanhos = '(max-width: 860px) 92vw, 46vw' } = Astro.props;
+const img = await imagemDaTela(tela);
+---
+<figure class:list={['print', classe]} data-paralaxe={paralaxe}>
+  <div class="print-moldura" data-recorte>
+    <img src={img.src} srcset={img.srcset} sizes={tamanhos} width={img.largura} height={img.altura}
+      alt={`Tela do ${produto}: ${tela.nome}. ${tela.descricao}`} loading={prioridade ? 'eager' : 'lazy'} decoding="async" fetchpriority={prioridade ? 'high' : undefined} />
+  </div>
+  <figcaption class="sis">{produto} · {tela.nome} <span class="aviso-demo">dados demonstrativos</span></figcaption>
+</figure>
