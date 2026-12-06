@@ -43,10 +43,51 @@ test('os links de contato levam ao WhatsApp', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Falar pelo WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+/);
   await expect(page.getByRole('link', { name: 'Marcar uma conversa' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
 });
-test('"outra" leva à porta seletiva, com o aviso de seleção', async ({ page }) => {
+test('"outra" não assusta: mostra a base que já está pronta', async ({ page }) => {
   await page.goto('/p/mapa?estado=resultado-porta');
-  await expect(page.getByText('Isso ainda não é um produto pronto.')).toBeVisible();
-  await expect(page.getByText('Nem todo projeto é aceito')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Dá para construir.' })).toBeVisible();
+  await expect(page.getByText('Você não começa do zero.')).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Peças prontas' }).getByRole('listitem')).toHaveCount(6);
+  await expect(page.locator('main')).not.toContainText(/algo novo|nem todo projeto|ainda não é um produto|ainda não existe/i);
+});
+test('o desenho ganha um nó a cada problema marcado e se desfaz no resultado', async ({ page }) => {
+  await page.goto('/p/mapa?tipo=agro');
+  const no = page.locator('.no-visual');
+  await expect(no).toHaveAttribute('data-nos', '0');
+  const reta = await no.locator('path').first().getAttribute('d');
+  await page.getByRole('checkbox', { name: /WhatsApp, áudio/ }).check();
+  await expect(no).toHaveAttribute('data-nos', '1');
+  const um = await no.locator('path').first().getAttribute('d');
+  await page.getByRole('checkbox', { name: /digita tudo/ }).check();
+  await expect(no).toHaveAttribute('data-nos', '2');
+  const dois = await no.locator('path').first().getAttribute('d');
+  expect(um!.length).toBeGreaterThan(reta!.length * 5);
+  expect(dois!.length).toBeGreaterThan(um!.length * 1.5);
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await page.getByRole('radio', { name: 'de 6 a 20' }).check();
+  await expect(no).toHaveAttribute('data-resolvido', 'true');
+  await expect(no.locator('.no-certo')).toHaveCount(2);
+});
+test('no resultado, cada problema fica na mesma linha do que já existe para ele', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'no celular os dois ficam empilhados de propósito');
+  await page.goto('/p/mapa?estado=resultado-produto');
+  await expect(page.locator('.linhas li').first()).toHaveCSS('display', 'grid'); // espera o estilo chegar antes de medir
+  await page.evaluate(() => document.fonts.ready);
+  // mede as duas pontas de cada linha no mesmo instante, para a página não se mexer entre uma medida e a outra
+  const desvios = await page.locator('.linhas li').evaluateAll(itens => itens.map(li => {
+    const a = li.querySelector('.linha-problema')!.getBoundingClientRect(), b = li.querySelector('strong')!.getBoundingClientRect();
+    return Math.abs((a.y + a.height / 2) - (b.y + b.height / 2));
+  }));
+  expect(desvios.length).toBeGreaterThan(1);
+  for (const d of desvios) expect(d).toBeLessThan(16);
+});
+test('quem é do segmento recebe o produto mesmo marcando só o que está a caminho', async ({ page }) => {
+  await page.goto('/p/mapa?tipo=agro');
+  await page.getByRole('checkbox', { name: /sobrou e o que faltou/ }).check();
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await page.getByRole('radio', { name: 'até 5' }).check();
+  await expect(page.getByRole('heading', { name: 'AgroFlow' })).toBeVisible();
+  await expect(page.locator('.linhas')).toContainText('A caminho');
 });
 test('falha no registro avisa e mantém a mensagem', async ({ page }) => {
   await page.goto('/p/mapa?estado=envio-falhou');

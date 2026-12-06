@@ -40,7 +40,7 @@ export const NOS: Record<Tipo, No[]> = {
     { id: 'passagem', rotulo: 'A passagem de quem prospecta para quem vende perde informação', situacao: 'existe', funcao: 'Reuniões com passagem e histórico', hoje: 'Reuniões com passagem de quem prospecta para quem vende' },
     { id: 'metas', rotulo: 'Só descubro no fim do mês se a meta foi batida', situacao: 'existe', funcao: 'Metas, painel de gestão e TV comercial', hoje: 'Metas, painel de gestão e TV comercial' },
     { id: 'pos-venda', rotulo: 'Depois da venda o cliente some', situacao: 'existe', funcao: 'Acompanhamento de pós-venda', hoje: 'Acompanhamento de pós-venda' },
-    { id: 'conversas', rotulo: 'As conversas de WhatsApp ficam fora do sistema', situacao: 'sem-produto' },
+    { id: 'conversas', rotulo: 'As conversas de WhatsApp ficam fora do sistema', situacao: 'a-caminho' },
   ],
   church: [
     { id: 'inscricoes', rotulo: 'Inscrições e pagamentos de eventos são em planilha', situacao: 'existe', funcao: 'Eventos com ingressos e cupons', hoje: 'Eventos com ingressos, cupons e campos personalizados' },

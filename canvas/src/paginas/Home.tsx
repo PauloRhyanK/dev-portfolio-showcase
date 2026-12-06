@@ -7,8 +7,7 @@ import type { Marco } from '../lib/fio/trilha';
 import { usarProgressoDe } from '../lib/fio/usarProgressoDe';
 import { Acompanhamento } from '../site/Acompanhamento';
 import { FIO_COLAGEM } from '../site/fio-colagem';
-import { Fluxo } from '../site/fluxo/Fluxo';
-import { FLUXO_METODO } from '../site/fluxo/fluxos';
+import { Ciclo } from '../site/fluxo/Ciclo';
 import { FioEscalado } from '../site/FioEscalado';
 import { Pagina } from '../site/Pagina';
 import { Print } from '../site/Print';
@@ -128,8 +127,8 @@ export function Home() {
         </section>
 
         <section className="dir-bloco" id="como-nasce">
-          <h2 data-palavras>Uma pessoa decide. Um motor executa.</h2>
-          <div className="bloco-inteiro" data-reveal><Fluxo id="metodo-home" {...FLUXO_METODO} /></div>
+          <h2 data-palavras>Você decide. Nossa IA faz o trabalho pesado.</h2>
+          <div className="bloco-inteiro" data-reveal><Ciclo id="metodo-home" /></div>
           <Link to="/p/metodo" className="dir-linha" data-reveal><span>Ver o método</span><span aria-hidden="true">→</span></Link>
         </section>
 

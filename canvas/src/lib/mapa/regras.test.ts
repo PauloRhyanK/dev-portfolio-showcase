@@ -20,8 +20,7 @@ test('toda combinação válida de um a três nós devolve resultado coerente', 
   for (const tipo of TIPOS) for (const nos of combinacoes(NOS[tipo].map(n => n.id), 1, 3)) {
     const r = avaliar({ tipo, nos, tamanho: '6a20' });
     expect(r.linhas.map(l => l.id)).toEqual(nos);
-    const algumExiste = r.linhas.some(l => l.situacao === 'existe');
-    expect(r.caminho).toBe(tipo !== 'outra' && algumExiste ? PRODUTO[tipo] : 'porta');
+    expect(r.caminho).toBe(tipo !== 'outra' ? PRODUTO[tipo] : 'porta');
     for (const l of r.linhas) expect(Boolean(l.funcao)).toBe(l.situacao === 'existe');
   }
 });
@@ -57,4 +56,10 @@ test('mensagem sem nome começa com "Olá."', () => {
 test('mensagem para a porta seletiva não cita produto', () => {
   const m = mensagemWhatsApp(avaliar({ tipo: 'outra', nos: ['papel'], tamanho: 'ate5' }), 'Ana');
   for (const nome of ['AgroFlow', 'CRM OS', 'Church Manager']) expect(m).not.toContain(nome);
+});
+
+test('quem é do segmento recebe o produto mesmo marcando só o que ainda está a caminho', () => {
+  const r = avaliar({ tipo: 'agro', nos: ['estoque', 'entrega'], tamanho: 'ate5' });
+  expect(r.caminho).toBe('agroflow');
+  expect(r.linhas.every(l => l.situacao === 'a-caminho')).toBe(true);
 });

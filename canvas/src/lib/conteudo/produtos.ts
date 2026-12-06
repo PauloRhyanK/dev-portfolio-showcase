@@ -97,7 +97,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
     corTexto: '#0B6B74',
     corClara: '#6FD6DE',
     forma: 'etapas',
-    funcoes: ['Ficha da pessoa', 'Funil', 'Tarefas com cadência', 'Passagem para quem vende', 'Vendas', 'Pós-venda', 'Metas e TV'],
+    funcoes: ['Ficha do cliente', 'Funil', 'Tarefas com cadência', 'Passagem para quem vende', 'Vendas', 'Pós-venda', 'Metas e TV'],
     hoje: [
       'Ficha completa de cada pessoa, sem duplicados',
       'Oportunidades em funil de 8 etapas',
@@ -107,7 +107,7 @@ export const PRODUTOS: Record<IdProduto, Produto> = {
       'Acompanhamento de pós-venda',
       'Metas, painel de gestão e TV comercial',
     ],
-    aCaminho: [],
+    aCaminho: ['Callbox integrado', 'Marketing e tráfego pago', 'WhatsApp direto'],
     telas: [
       foto('crm-os', 'funil', 'Funil', 'As oportunidades por etapa, com valor, origem e a próxima ação de cada uma.'),
       foto('crm-os', 'hoje', 'Hoje', 'O dia de quem vende: a meta, o que pede atenção e a agenda.'),

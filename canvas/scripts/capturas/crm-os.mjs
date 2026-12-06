@@ -1,5 +1,5 @@
 // Captura as telas do front do CRM (CAISv2/front, porta 4177) como uma caixa de demonstração:
-// outro ramo de negócio, outros nomes, outras equipes, outros valores, outra data e outras cores.
+// outro ramo de negócio, outros nomes, outras equipes, outros valores e outra data. As cores são as do produto.
 // Nada do que aparece deve lembrar a operação de um cliente. Uso: node crm-os.mjs <pasta de destino> [tela]
 import { chromium } from '@playwright/test';
 const destino = process.argv[2];
@@ -14,7 +14,18 @@ const telas = [
   ['tv', `/t/${T}78a2-af02-d3336a1877a8?v=${T}7aa5-8bb1-579679ac8b58&cenario=tv_na_sala`],
 ];
 
-/** Roda dentro da página: troca texto, valores e cores. */
+/** Os números da TV da sala de vendas, pela ordem dos textos na tela: uma campanha que vai bem. */
+const TV = {
+  15: 'dia 14 de 20 úteis · três equipes · só o contrato pago conta', 16: 'qui, 19/mar · 12:00',
+  17: 'R$ 874 mil', 19: '79%', 20: 'esperado até hoje · R$ 770 mil · 70%', 21: 'faltam R$ 226 mil · 6 dias úteis',
+  23: 'R$ 58 mil', 24: '4 contratos pagos', 26: '63', 29: 'R$ 1,2 mi', 30: 'acima da meta', 32: 'R$ 38 mil',
+  38: 'R$ 342 mil', 42: 'R$ 298 mil', 46: 'R$ 234 mil',
+  51: 'R$ 214 mil', 55: 'R$ 188 mil', 59: 'R$ 171 mil', 63: 'R$ 156 mil', 67: 'R$ 145 mil',
+  74: 'R$ 226 mil', 75: '214 mil + 12', 79: 'R$ 189 mil', 80: '171 mil + 18', 84: 'R$ 188 mil', 85: '188 mil + 0',
+  89: 'R$ 163 mil', 90: '156 mil + 7', 94: 'R$ 151 mil', 95: '145 mil + 6',
+};
+
+/** Roda dentro da página: troca texto e valores. */
 function disfarcar(ehTv) {
   // 1. Marca: o primeiro logotipo vira o nome do produto, os demais saem.
   let primeiro = true;
@@ -73,20 +84,25 @@ function disfarcar(ehTv) {
     if (palavras.length >= 2) n.textContent = (palavras[0][0] + palavras[1][0]).toUpperCase();
   }
 
-  // 4. Cores: o azul-marinho vira grafite e o dourado vira verde-água.
-  const ler = (c) => { const m = c.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
-  const trocarCor = (c) => {
-    const v = ler(c); if (!v || v[3] === 0) return null;
-    const [r, g, b, a] = v, max = Math.max(r, g, b), min = Math.min(r, g, b);
-    if (r > g && g > b && r - b > 45 && max > 120) { const k = (r + g + b) / 3 / 200; return `rgba(${Math.round(14 * k + 20)}, ${Math.round(138 * k + 30)}, ${Math.round(150 * k + 30)}, ${a})`; } // dourado → verde-água
-    if (b > r + 8 && max < 110 && max - min > 12) { const k = max / 110; return `rgba(${Math.round(24 + 30 * k)}, ${Math.round(28 + 34 * k)}, ${Math.round(30 + 34 * k)}, ${a})`; } // marinho → grafite
-    return null;
-  };
-  for (const el of document.querySelectorAll('body, body *')) {
-    const cs = getComputedStyle(el);
-    for (const prop of ['backgroundColor', 'color', 'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor', 'fill', 'stroke', 'outlineColor']) {
-      const nova = trocarCor(cs[prop] || ''); if (nova) el.style.setProperty(prop.replace(/[A-Z]/g, m => '-' + m.toLowerCase()), nova, 'important');
-    }
+  // 4. Na TV, a campanha vai bem: meta quase batida, todos os vendedores produzindo.
+  if (ehTv) {
+    const textos = [];
+    const andaTv = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (andaTv.nextNode()) if (andaTv.currentNode.textContent.trim()) textos.push(andaTv.currentNode);
+    if (window.__listar) return textos.map((n, i) => i + ':' + n.textContent.trim()).join(' | ');
+    for (const [i, novo] of Object.entries(window.__tv || {})) if (textos[i]) textos[i].textContent = novo;
+    // o aviso de "abaixo da meta" tinha um ícone de alerta; com a meta em dia ele sai
+    for (const n of textos) if (n.textContent.trim() === 'acima da meta') n.parentElement?.parentElement?.querySelectorAll('svg').forEach(svg => svg.remove());
+    // as últimas vendas (depois da participação) ganham valores próprios
+    const ultimas = [26, 21, 33]; let u = 0;
+    textos.slice(96).forEach(n => { if (/R\$ \d+ mil/.test(n.textContent) && u < ultimas.length) n.textContent = n.textContent.replace(/R\$ \d+ mil/, `R$ ${ultimas[u++]} mil`); });
+    const larguras = (seletor, valores, prop = '--largura') => document.querySelectorAll(seletor).forEach((el, i) => { if (valores[i] !== undefined) el.style.setProperty(prop, valores[i] + '%'); });
+    larguras('[data-parte="tv-barra-cheio"]', [79, 100, 88, 80, 73, 68]);
+    larguras('[data-parte="tv-barra-marca"]', [70], '--posicao');
+    larguras('[data-parte="tv-dupla-venda"]', [94, 76, 83, 69, 64]);
+    larguras('[data-parte="tv-dupla-covenda"]', [6, 8, 0, 4, 3]);
+    // quem estava sem venda aparecia apagado; agora todos produzem
+    for (const i of [46, 63, 67, 89, 94]) if (textos[i]?.parentElement) { textos[i].parentElement.style.color = '#FFFFFF'; textos[i].parentElement.style.opacity = '1'; }
   }
 
   // 5. O aviso viaja dentro da imagem.
@@ -107,6 +123,7 @@ for (const [nome, rota] of telas.filter(t => !so || t[0] === so)) {
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(500);
   if (nome === 'tv') { await p.getByText('Sala de vendas', { exact: true }).click(); await p.waitForTimeout(1500); }
+  if (nome === 'tv') await p.evaluate(v => { window.__tv = v; }, TV);
   const restou = await p.evaluate(disfarcar, nome === 'tv');
   await p.waitForTimeout(200);
   await p.screenshot({ path: `${destino}/${nome}.jpg`, type: 'jpeg', quality: 82 });

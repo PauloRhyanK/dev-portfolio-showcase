@@ -13,11 +13,11 @@ test('título e atalhos dos produtos na primeira tela', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Ver os produtos' })).toBeInViewport();
   await expect(page.locator('#emaranhado .colagem img').first()).toBeInViewport();
 });
-test('o scroll avança o fio', async ({ page }) => {
-  await page.goto('/p/home');
-  const antes = await page.locator('[data-progresso]').getAttribute('data-progresso');
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await expect.poll(() => page.locator('[data-progresso]').getAttribute('data-progresso')).not.toBe(antes);
+test('o fio se resolve inteiro quando o trecho aparece, mesmo sem continuar rolando', async ({ page }) => {
+  await page.goto('/p/home?sem-abertura');
+  await expect(page.locator('[data-progresso]')).toHaveAttribute('data-progresso', '0');
+  await page.locator('#primeiro-fio').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-progresso]')).toHaveAttribute('data-progresso', '1', { timeout: 6000 });
 });
 test('movimento reduzido: fio organizado e mesmo conteúdo', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

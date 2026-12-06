@@ -26,13 +26,14 @@ export function avaliar(r: Respostas): Resultado {
     if (!no) throw new RespostasInvalidas(`O nó "${id}" não pertence a este tipo de empresa.`);
     return no;
   });
-  const caminho = r.tipo !== 'outra' && linhas.some(l => l.situacao === 'existe') ? PRODUTO_DO_TIPO[r.tipo] : 'porta';
+  // Quem é de um dos três segmentos recebe sempre o produto do segmento; o que ainda falta aparece como "a caminho".
+  const caminho = r.tipo !== 'outra' ? PRODUTO_DO_TIPO[r.tipo] : 'porta';
   const frase = `Minha empresa é ${descricaoDaEmpresa(r)}, o que mais trava é ${linhas.map(l => minuscula(l.rotulo)).join('; ')}, e na operação somos ${ROTULO_TAMANHO[r.tamanho]} pessoas.`;
   return { caminho, frase, linhas };
 }
 
 export function mensagemWhatsApp(r: Resultado, nome: string): string {
   const quem = nome.replace(/\s+/g, ' ').trim();
-  const indicado = r.caminho === 'porta' ? 'uma conversa sobre algo novo' : PRODUTOS[r.caminho].nome;
+  const indicado = r.caminho === 'porta' ? 'um projeto com a base que vocês já têm pronta' : PRODUTOS[r.caminho].nome;
   return `${quem ? `Olá, sou ${quem}.` : 'Olá.'} ${r.frase} O mapa indicou: ${indicado}.`;
 }

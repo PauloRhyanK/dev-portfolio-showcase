@@ -2,9 +2,8 @@ import { LINK_AGENDA, LINK_WHATSAPP, linkWhatsAppCom } from '../lib/conteudo/con
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { PRODUTOS } from '../lib/conteudo/produtos';
-import { Fio } from '../lib/fio/Fio';
-import type { Marco } from '../lib/fio/trilha';
 import { gravar, ler } from '../lib/mapa/guardar';
+import { NoVisual } from '../lib/mapa/NoVisual';
 import { NOS, ROTULO_TAMANHO, ROTULO_TIPO, type Tamanho, type Tipo } from '../lib/mapa/nos';
 import { avaliar, mensagemWhatsApp, type Respostas, type Resultado } from '../lib/mapa/regras';
 import { Pagina } from '../site/Pagina';
@@ -31,7 +30,10 @@ function estadoInicial(): Estado {
   return { respostas, continuou: Boolean(respostas.tamanho), enviado: false, falhou: q.get('envio') === 'falha', fixo: false };
 }
 
-const SITUACAO = { existe: 'Já existe', 'a-caminho': 'A caminho', 'sem-produto': 'Ainda não existe' } as const;
+const SITUACAO = { existe: 'Já existe', 'a-caminho': 'A caminho', 'sem-produto': 'Construímos com você' } as const;
+
+/** Peças que já existem nos nossos produtos e entram prontas num projeto novo. */
+const BASE_PRONTA = ['WhatsApp', 'Leitura de áudio e foto', 'Funil de vendas', 'Check-in', 'Cobrança', 'Painéis e TV'];
 
 export function Mapa() {
   const [estado, definir] = useState(estadoInicial);
@@ -60,8 +62,6 @@ export function Mapa() {
     try { resultado = avaliar(respostas as Respostas); } catch { resultado = null; }
   }
   const produto = resultado && resultado.caminho !== 'porta' ? PRODUTOS[resultado.caminho] : null;
-  const trilha: Marco[] = [{ em: 0, forma: 'emaranhado' }, { em: 1, forma: produto ? produto.forma : 'colunas' }];
-  const progresso = resultado ? 1 : Math.min(nos.length * 0.15, 0.45);
   const mensagem = resultado ? mensagemWhatsApp(resultado, nome) : '';
 
   const enviar = (ev: FormEvent) => { ev.preventDefault(); definir(e => ({ ...e, enviado: true })); };
@@ -134,34 +134,32 @@ export function Mapa() {
           </form>
 
           <aside className="retrato" aria-label="Retrato da operação">
-            <Fio className="fio-mapa" trilha={trilha} progresso={progresso} cor={produto ? produto.cor : '#2D6BE4'} vertical={false} />
-            {nos.length > 0 && respostas.tipo && (
-              <ul className="legenda">{nos.map(id => <li key={id}>{NOS[respostas.tipo!].find(n => n.id === id)?.rotulo}</li>)}</ul>
-            )}
+            <NoVisual quantidade={nos.length} resolvido={Boolean(resultado)} cor={produto ? produto.cor : '#2D6BE4'} />
           </aside>
         </div>
 
         <div aria-live="polite">
           {resultado && (
             <section className="resultado" style={{ ['--cor' as string]: produto ? produto.cor : 'var(--tinta)', ['--cor-texto' as string]: produto ? produto.corTexto : 'var(--tinta)' }}>
-              <p className="sis">{produto ? 'por onde começar' : 'porta seletiva'}</p>
-              <h2>{produto ? produto.nome : 'Algo novo'}</h2>
+              <p className="sis">{produto ? 'por onde começar' : 'já temos uma base pronta'}</p>
+              <h2>{produto ? produto.nome : 'Dá para construir.'}</h2>
               <p className="frase-pronta gente">{resultado.frase}</p>
               <ul className="linhas">
                 {resultado.linhas.map(l => (
                   <li key={l.id} data-situacao={l.situacao}>
-                    <span>{l.rotulo}</span>
+                    <span className="linha-problema">{l.rotulo}</span>
+                    <span className="linha-seta" aria-hidden="true">→</span>
                     <strong>{SITUACAO[l.situacao]}{l.funcao ? `: ${l.funcao}` : ''}</strong>
                   </li>
                 ))}
               </ul>
               {produto ? (
-                <p>{produto.paraQuem} {produto.descricao} <Link to={`/p/${produto.id}#demonstracao`}>Ver o {produto.nome} em modo demonstração</Link></p>
+                <p>{produto.paraQuem} <Link to={`/p/${produto.id}#demonstracao`}>Ver o {produto.nome} por dentro</Link></p>
               ) : (
                 <div className="porta">
-                  <p><strong>Isso ainda não é um produto pronto.</strong></p>
-                  <p>O próximo passo é uma conversa de 30 minutos para entender o problema.</p>
-                  <p>Nem todo projeto é aceito: só entram problemas que podem virar produto.</p>
+                  <p><strong>Você não começa do zero.</strong> Estas peças já existem nos nossos produtos e entram prontas no seu:</p>
+                  <ul className="base-pronta" aria-label="Peças prontas">{BASE_PRONTA.map(b => <li key={b}>{b}</li>)}</ul>
+                  <p>O próximo passo é uma conversa de 30 minutos.</p>
                 </div>
               )}
 

@@ -19,7 +19,7 @@ export const PAGINAS: Pagina[] = [
       { id: 'primeiro-fio', titulo: 'O primeiro fio', intencao: 'Comunicar o posicionamento', resumo: 'A tese em uma frase. A linha começa a se endireitar.' },
       { id: 'tres-provas', titulo: 'Três produtos', intencao: 'Demonstrar capacidade', resumo: 'Cada produto com uma tela real, para quem é e o que faz.' },
       { id: 'em-comum', titulo: 'Em comum', intencao: 'Comunicar diferenciais', resumo: 'O que os três produtos têm em comum.' },
-      { id: 'como-nasce', titulo: 'Como nasce', intencao: 'Comunicar diferenciais', resumo: 'O método desenhado como fluxo: uma pessoa decide, o motor executa.' },
+      { id: 'como-nasce', titulo: 'Como nasce', intencao: 'Comunicar diferenciais', resumo: 'O método desenhado como ciclo: você decide, a nossa IA faz o trabalho pesado.' },
       { id: 'depois-da-entrega', titulo: 'Como é começar', intencao: 'Reduzir objeções', resumo: 'Três degraus que crescem, com a KusterTech acompanhando cada um.' },
       { id: 'seu-fio', titulo: 'O seu fio', intencao: 'Estimular o contato', resumo: 'Mapa da operação, WhatsApp, agenda e a assinatura do fundador.' },
     ],
@@ -30,8 +30,8 @@ export const PAGINAS: Pagina[] = [
   {
     id: 'metodo', rota: '/metodo', titulo: 'Método', funcao: 'Aprofundamento opcional: como um problema vira produto.',
     secoes: [
-      { id: 'tese', titulo: 'A ideia', intencao: 'Comunicar diferenciais', resumo: 'Uma pessoa decide, um motor executa.' },
-      { id: 'etapas', titulo: 'O fluxo', intencao: 'Construir confiança', resumo: 'O método como diagrama animado, em sete passos.' },
+      { id: 'tese', titulo: 'A ideia', intencao: 'Comunicar diferenciais', resumo: 'Um ciclo que não para.' },
+      { id: 'etapas', titulo: 'O ciclo', intencao: 'Construir confiança', resumo: 'Seis passos em roda, cada um com o que você ganha.' },
       { id: 'depois', titulo: 'Depois de entrar no ar', intencao: 'Reduzir objeções', resumo: 'A implantação cresce aos poucos, acompanhada.' },
     ],
   },
