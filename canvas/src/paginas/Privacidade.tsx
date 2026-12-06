@@ -4,7 +4,7 @@ export function Privacidade() {
   return (
     <Pagina>
       <main className="dir-bloco texto-corrido">
-        <p className="sis">privacidade <i /> rascunho do protótipo</p>
+        <p className="sis">privacidade · rascunho do protótipo</p>
         <h1>O que fazemos com os seus dados.</h1>
         <h2>O que coletamos</h2>
         <ul>

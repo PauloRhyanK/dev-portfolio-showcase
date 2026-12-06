@@ -55,7 +55,7 @@ export function Quadro() {
         <p>Arraste para mover, use a roda ou a pinça para aproximar. Cada prancha é o protótipo real.</p>
         <nav aria-label="Grupos">{GRUPOS.map(g => <button key={g} type="button" onClick={() => irPara(g)}>{g}</button>)}</nav>
       </header>
-      <TransformWrapper ref={controle} minScale={0.05} maxScale={1.5} initialScale={0.22} initialPositionX={24} initialPositionY={TOPO + 20} limitToBounds={false} wheel={{ step: 0.08 }} doubleClick={{ disabled: true }} panning={{ excluded: ['a', 'button'] }}>
+      <TransformWrapper ref={controle} minScale={0.05} maxScale={1.5} initialScale={0.22} initialPositionX={24} initialPositionY={TOPO + 20} limitToBounds={false} wheel={{ step: 0.08 }} doubleClick={{ disabled: true }} panning={{ excluded: ['a', 'button'] }} pinch={{ excluded: ['a', 'button'] }}>
         <TransformComponent wrapperClass="quadro-area" contentClass="quadro-conteudo">
           {GRUPOS.map(g => <h2 key={g} className="quadro-grupo" style={{ left: LINHAS[g].x, top: LINHAS[g].y - ROTULO }}>{g}</h2>)}
           {PRANCHAS.map(p => <Prancha key={p.id} def={p}>{DESENHOS[p.id]}</Prancha>)}

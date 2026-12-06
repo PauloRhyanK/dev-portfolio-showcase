@@ -19,10 +19,9 @@ export function Metodo() {
     <Pagina>
       <main className="metodo">
         <section id="tese" className="dir-bloco metodo-topo">
-          <p className="sis" data-reveal>método <i /> dez etapas</p>
+          <p className="sis" data-reveal>método</p>
           <h1 data-palavras data-primeiro>Como um problema vira produto.</h1>
           <p className="dir-apoio" data-reveal>Em cada etapa, uma pessoa decide. Um motor de IA, construído por nós, executa e confere.</p>
-          <p className="gente" data-reveal>“Quem responde pelo meu sistema?” Sempre uma pessoa.</p>
         </section>
         <section id="etapas" className="dir-bloco papel">
           <ol className="etapas">
@@ -42,7 +41,7 @@ export function Metodo() {
           </ol>
         </section>
         <section id="depois" className="dir-fecho">
-          <p className="sis" data-reveal>depois da entrega <i /> o mesmo caminho</p>
+          <p className="sis" data-reveal>depois da entrega</p>
           <h2 data-palavras>O mesmo motor desenvolve e atende.</h2>
           <p className="dir-apoio" data-reveal>As melhorias e o suporte passam pelo mesmo caminho da construção: o motor prepara, uma pessoa aprova.</p>
           <div className="acoes" data-reveal><Link to="/p/mapa" className="botao claro">Montar o mapa da minha operação</Link></div>

@@ -1,8 +1,5 @@
 import type { ReactNode } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import { Demo as DemoAgroflow } from './demos/agroflow/Demo';
-import { Roteiro } from './demos/Roteiro';
-import { ROTEIROS } from './demos/roteiros';
 import { Home } from './paginas/Home';
 import { Mapa } from './paginas/Mapa';
 import { Metodo } from './paginas/Metodo';
@@ -27,9 +24,9 @@ export const ROTAS: { caminho: string; titulo: string }[] = [
 const TELAS: Record<string, ReactNode> = {
   '/': <Quadro />,
   '/p/home': <Home />,
-  '/p/agroflow': <Produto key="agroflow" id="agroflow" demo={<DemoAgroflow />} />,
-  '/p/crm-os': <Produto key="crm-os" id="crm-os" demo={<Roteiro passos={ROTEIROS['crm-os']} />} />,
-  '/p/church-manager': <Produto key="church-manager" id="church-manager" demo={<Roteiro passos={ROTEIROS['church-manager']} />} />,
+  '/p/agroflow': <Produto key="agroflow" id="agroflow" />,
+  '/p/crm-os': <Produto key="crm-os" id="crm-os" />,
+  '/p/church-manager': <Produto key="church-manager" id="church-manager" />,
   '/p/metodo': <Metodo />,
   '/p/mapa': <Mapa />,
   '/p/privacidade': <Privacidade />,

@@ -30,3 +30,12 @@ test('a prancha de sistema visual troca o par de fontes', async ({ page }) => {
   await page.getByRole('button', { name: /Schibsted/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-tipo', 'c');
 });
+
+test('as pranchas só carregam quando chegam perto da tela', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const total = await page.locator('.prancha-moldura').count();
+  await page.getByRole('button', { name: 'Estados do mapa' }).click();
+  await expect(page.locator('.prancha-moldura[data-carregada="true"] iframe').first()).toBeAttached();
+  expect(await page.locator('iframe').count()).toBeLessThan(total);
+});

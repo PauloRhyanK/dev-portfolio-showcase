@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
+  workers: 4, // o quadro carrega dezenas de páginas com imagens; mais que isso faz testes concorrerem por CPU
   reporter: 'line',
   use: { baseURL: 'http://localhost:5180' },
   webServer: { command: 'pnpm dev', url: 'http://localhost:5180', reuseExistingServer: true },

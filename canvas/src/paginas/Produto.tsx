@@ -1,14 +1,14 @@
-import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
 import { PRODUTOS, type IdProduto } from '../lib/conteudo/produtos';
 import { caminhoSvg, forma } from '../lib/fio/formas';
 import { FioEscalado } from '../site/FioEscalado';
-import { Pecas } from '../site/Objetos';
+import { ModoDemo } from '../site/ModoDemo';
 import { Pagina } from '../site/Pagina';
-import { Sinal } from '../site/Sinal';
+import { Print } from '../site/Print';
 
 const TIPO_DO_MAPA: Record<IdProduto, string> = { agroflow: 'agro', 'crm-os': 'crm', 'church-manager': 'church' };
+const TELA_DE_CAPA: Record<IdProduto, string> = { agroflow: 'pedidos', 'crm-os': 'hoje', 'church-manager': 'ponte-ao-vivo' };
 
 const IMPLANTACAO = [
   { titulo: 'Entramos com você', texto: 'A implantação é acompanhada: começamos por uma parte da operação e ampliamos quando ela estiver rodando bem.' },
@@ -16,40 +16,41 @@ const IMPLANTACAO = [
   { titulo: 'O produto continua', texto: 'O que a sua operação pedir entra na fila de melhorias do produto.' },
 ];
 
-export function Produto({ id, demo }: { id: IdProduto; demo: ReactNode }) {
+export function Produto({ id }: { id: IdProduto }) {
   const p = PRODUTOS[id];
+  const capa = p.telas.find(t => t.id === TELA_DE_CAPA[id])!;
   return (
     <Pagina produto={p}>
       <main className="produto">
         <section id="promessa" className="prod-hero">
           <FioEscalado className="prod-forma" d={caminhoSvg(forma(p.forma)).replace(/([ML])/g, ' $1').trim()} base={[600, 330]} fio={1} />
           <div className="prod-hero-texto">
-            <p className="sis" data-reveal>produto <i /> {p.cliente}</p>
-            <p className="prova-nome" data-reveal><Sinal de={p.id} tamanho={48} selo />{p.nome}</p>
+            <p className="prova-nome" data-reveal>{p.nome}</p>
             <h1 data-palavras data-primeiro>{p.promessa}</h1>
-            <p className="prova-apoio" data-reveal>{p.apoio}</p>
-            <p className="selo" data-reveal><b />Em operação, abrindo para novos clientes</p>
-            <a className="botao claro" href="#demonstracao" data-reveal>Experimentar</a>
+            <p className="prova-para" data-reveal>{p.paraQuem}</p>
+            <p className="prova-apoio" data-reveal>{p.descricao}</p>
+            <a className="botao claro" href="#demonstracao" data-reveal>Abrir o modo demonstração</a>
           </div>
-          <div className={`colagem ${id === 'agroflow' ? '' : 'dupla'}`}><Pecas de={id} /></div>
+          <div className="prod-capa"><Print tela={capa} produto={p.nome} paralaxe={6} prioridade /></div>
         </section>
 
         <section id="no" className="dir-bloco prod-no">
-          <p className="sis" data-reveal>o nó <i /> como é hoje, sem o {p.nome}</p>
-          <p className="gente no-fala" data-reveal>“{p.no}”</p>
+          <p className="sis" data-reveal>o problema</p>
+          <p className="no-fala" data-reveal>{p.problema}</p>
         </section>
 
         <section id="demonstracao" className="dir-bloco papel">
-          <div className="bloco-cabeca">
-            <p className="sis" data-reveal>a demonstração <i /> com dados de exemplo</p>
-            <h2 data-palavras>Faça você.</h2>
+          <div className="bloco-largo">
+            <p className="sis" data-reveal>modo demonstração</p>
+            <h2 data-palavras>Veja o {p.nome} por dentro.</h2>
+            <p className="dir-apoio" data-reveal>São as telas do produto, com dados de exemplo. Escolha uma na lista ou avance uma a uma.</p>
           </div>
-          <div className="prod-demo" data-reveal>{demo}</div>
+          <div className="prod-demo" data-reveal><ModoDemo produto={p} /></div>
         </section>
 
         <section id="hoje-e-a-caminho" className="dir-bloco">
           <div className="bloco-cabeca">
-            <p className="sis" data-reveal>o que existe <i /> sem misturar com o que vem</p>
+            <p className="sis" data-reveal>funções</p>
             <h2 data-palavras>Pronto e por vir.</h2>
           </div>
           <div className="duas-listas">
@@ -64,9 +65,14 @@ export function Produto({ id, demo }: { id: IdProduto; demo: ReactNode }) {
           </div>
         </section>
 
+        <section id="para-quem" className="prod-fatos">
+          <p className="sis" data-reveal>para quem é</p>
+          <ul>{p.perfis.map(f => <li key={f} data-reveal>{f}</li>)}</ul>
+        </section>
+
         <section id="implantacao" className="dir-bloco papel">
           <div className="bloco-cabeca">
-            <p className="sis" data-reveal>implantação acompanhada <i /> três compromissos</p>
+            <p className="sis" data-reveal>implantação acompanhada</p>
             <h2 data-palavras>Como é começar.</h2>
           </div>
           <dl className="perguntas">
@@ -74,13 +80,7 @@ export function Produto({ id, demo }: { id: IdProduto; demo: ReactNode }) {
           </dl>
         </section>
 
-        <section id="fatos" className="prod-fatos">
-          <p className="sis" data-reveal>fatos <i /> {p.cliente}</p>
-          <ul>{p.fatos.map(f => <li key={f} data-reveal>{f}</li>)}</ul>
-        </section>
-
         <section id="conversa" className="dir-bloco prod-conversa">
-          <p className="sis" data-reveal>próximo passo <i /> menos de um minuto</p>
           <h2 data-palavras>Veja se o {p.nome} serve para a sua operação.</h2>
           <div className="acoes" data-reveal>
             <Link className="botao" to={`/p/mapa?tipo=${TIPO_DO_MAPA[id]}`}>Montar o mapa da minha operação</Link>

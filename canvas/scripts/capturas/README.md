@@ -1,0 +1,19 @@
+# Capturas das telas dos produtos
+
+As imagens em `public/telas/` foram tiradas dos produtos rodando neste computador, sempre com dados fictícios. Estes são os roteiros usados, guardados para refazer as capturas quando os produtos mudarem.
+
+Regra: nenhuma captura pode mostrar nome, telefone, marca ou dado real de cliente.
+
+| Produto | Como roda | O que garante dados fictícios |
+|---|---|---|
+| CRM OS | `npm run dev` em `~/projects/CAISv2/front` (porta 4177), depois `crm-os.mjs` | Usa os cenários de exemplo do próprio repositório; o roteiro troca a marca do cliente por "CRM OS" e substitui nomes, telefone e empresas que poderiam ser reais |
+| Church Manager | API e painel de `~/projects/churchmanager` apontados para um Postgres temporário, com `prisma migrate deploy` e `prisma/seed.ts`; depois `church-manager-popular.mjs` e `church-manager-fotos.mjs` | Banco novo e vazio, só com a igreja de demonstração; eventos, inscritos, músicas e culto são inventados pelo roteiro |
+| Ponte do Culto | `ponte-simulacao.py`, que sobe `apps/ponte/pc` no modo de simulação do repositório (porta 5388), depois `ponte-fotos.mjs` | OBS, Holyrics e luz simulados; os títulos de música do exemplo são trocados por títulos inventados |
+| AgroFlow | Capturas antigas, já publicadas no site atual | Dados de demonstração |
+
+Cuidados ao refazer:
+
+- Nunca apontar a API do Church Manager para o banco de desenvolvimento ou de produção: confira na saída do `prisma migrate deploy` que o banco é o temporário.
+- As variáveis de acesso (`DATABASE_URL`, `ENCRYPTION_KEY`, `JWT_SECRET`, `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD`) são geradas na hora e passadas pelo ambiente; não ficam em arquivo do repositório.
+- `church-manager-fotos.mjs` usa os identificadores do evento e do culto criados por `church-manager-popular.mjs`; atualize os dois no início do arquivo depois de popular.
+- Os roteiros rodam com o Playwright do `canvas` (`node scripts/capturas/<arquivo>.mjs <pasta de destino>`).

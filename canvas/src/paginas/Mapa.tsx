@@ -73,7 +73,7 @@ export function Mapa() {
     <Pagina>
       <main className="mapa dir-bloco">
         <div className="mapa-topo">
-          <p className="sis">menos de um minuto <i /> três lacunas</p>
+          <p className="sis">menos de um minuto</p>
           <h1>Mapa da operação</h1>
           <p className="dir-apoio">Complete a frase. No fim, você recebe o retrato da sua operação e por onde começar.</p>
           <p className="atalhos-contato">
@@ -146,7 +146,7 @@ export function Mapa() {
             <section className="resultado" style={{ ['--cor' as string]: produto ? produto.cor : 'var(--tinta)', ['--cor-texto' as string]: produto ? produto.corTexto : 'var(--tinta)' }}>
               <p className="sis">{produto ? 'por onde começar' : 'porta seletiva'}</p>
               <h2>{produto ? produto.nome : 'Algo novo'}</h2>
-              <p className="frase-pronta gente">“{resultado.frase}”</p>
+              <p className="frase-pronta gente">{resultado.frase}</p>
               <ul className="linhas">
                 {resultado.linhas.map(l => (
                   <li key={l.id} data-situacao={l.situacao}>
@@ -156,7 +156,7 @@ export function Mapa() {
                 ))}
               </ul>
               {produto ? (
-                <p>O {produto.nome} já roda a operação de {produto.cliente}. Ele está abrindo para novos clientes, com implantação acompanhada. <Link to={`/p/${produto.id}`}>Conhecer o {produto.nome}</Link></p>
+                <p>{produto.paraQuem} {produto.descricao} <Link to={`/p/${produto.id}#demonstracao`}>Ver o {produto.nome} em modo demonstração</Link></p>
               ) : (
                 <div className="porta">
                   <p><strong>Isso ainda não é um produto pronto.</strong></p>

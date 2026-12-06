@@ -44,8 +44,9 @@ Para acrescentar uma prancha, inclua uma entrada em `src/quadro/pranchas.ts`. O 
 
 ## O que funciona de verdade e o que é roteiro
 
-- Funciona: o fio ligado ao scroll, o mapa da operação (sem registro no servidor) e a demonstração do AgroFlow.
-- Roteiro clicável: demonstrações do CRM OS e do Church Manager, que são construídas na fase 3.
+- Funciona: o fio, o mapa da operação (sem registro no servidor) e o modo demonstração dos três produtos.
+- Modo demonstração: as telas reais de cada produto, navegáveis, com dados fictícios. No AgroFlow a primeira tela é interativa (conferir um pedido).
+- As capturas e como refazê-las estão em `scripts/capturas/`.
 - Os links "Falar pelo WhatsApp" e "Marcar uma conversa" ainda não levam a lugar nenhum: faltam o número e a ferramenta de agenda.
 
 ## Onde está cada coisa
@@ -71,7 +72,8 @@ Só entra em `src/lib/conteudo/produtos.ts` o que está na seção 4 da spec.
 
 ## Direção de arte
 
-- Três vozes com papel fixo: grotesca leve nos títulos, serifada em itálico só para fala de gente, monoespaçada só para fala do sistema.
-- O nó é o sinal da marca; cada produto tem o seu desenho (rota, degraus, roda).
-- As peças de papel são reconstituições com nomes fictícios, marcadas na legenda. A folha real do AgroFlow tem nomes de clientes e não pode ser publicada.
-- Provas e aberturas de produto ficam em fundo escuro; o resto alterna fundo mineral e papel.
+- Paleta da marca: Midnight, Signal Blue, Sky Blue, Ice, Off-white e Mint. "Tech" em Signal Blue.
+- Três vozes: grotesca leve nos títulos, serifada em itálico para a decisão de uma pessoa, monoespaçada para o que o sistema faz.
+- Sem logotipos nem símbolos: a marca é o nome; cada produto se distingue pela cor.
+- O que ocupa a tela são capturas reais dos produtos. Nada de peças inventadas, falas atribuídas a pessoas ou menção a empresas que usam os produtos.
+- Aberturas de produto e a seção dos três produtos ficam em fundo escuro; o resto alterna Off-white e Ice.
