@@ -6,6 +6,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const consulta = (q: string) => typeof matchMedia === 'function' && matchMedia(q).matches;
 
+/** A página já está na tela há mais de `ms`? Só faz sentido na primeira carga. */
+function jaPintouFaz(ms: number): boolean {
+  const pintura = performance.getEntriesByName('first-contentful-paint')[0];
+  return Boolean(pintura) && performance.now() - pintura.startTime > ms;
+}
+
 /** Separa o texto em palavras dentro de máscaras, para subirem uma a uma. */
 function separarPalavras(el: HTMLElement) {
   if (el.dataset.pronto) return;
@@ -32,9 +38,10 @@ function separarPalavras(el: HTMLElement) {
 
 /**
  * Liga o vocabulário de movimento a um trecho da página. Com movimento reduzido não faz nada:
- * o conteúdo já está visível no HTML. Devolve a função que desfaz tudo.
+ * o conteúdo já está visível no HTML. `atraso` é o tempo da abertura; `primeiraCarga` diz que a página
+ * acabou de ser carregada (e não trocada sem recarregar). Devolve a função que desfaz tudo.
  */
-export function ligarMovimento(raiz: HTMLElement, atraso = 0): () => void {
+export function ligarMovimento(raiz: HTMLElement, atraso = 0, primeiraCarga = false): () => void {
   if (consulta('(prefers-reduced-motion: reduce)')) return () => {};
   let lenis: Lenis | undefined;
   let marcar: ((t: number) => void) | undefined;
@@ -47,8 +54,14 @@ export function ligarMovimento(raiz: HTMLElement, atraso = 0): () => void {
       gsap.ticker.add(marcar);
     }
 
+    // O que já está na primeira tela não é escondido para entrar: o navegador já pintou, e esconder de novo
+    // faria a página piscar e atrasaria a maior pintura (LCP). Ali, só o título se move.
+    const abaixoDaPrimeiraTela = (el: Element) => el.getBoundingClientRect().top >= innerHeight;
+
     // Títulos: as palavras sobem de dentro de uma máscara.
     raiz.querySelectorAll<HTMLElement>('[data-palavras]').forEach(el => {
+      // Título que a pessoa já está lendo não some para entrar de novo: só anima se ainda não deu tempo de ler.
+      if (primeiraCarga && atraso === 0 && !abaixoDaPrimeiraTela(el) && jaPintouFaz(350)) return;
       separarPalavras(el);
       gsap.from(el.querySelectorAll('.pal-i'), {
         yPercent: 112, duration: 1.05, ease: 'power4.out', stagger: 0.05,
@@ -58,16 +71,17 @@ export function ligarMovimento(raiz: HTMLElement, atraso = 0): () => void {
     });
 
     // Blocos: aparecem em lote, com leve subida.
-    gsap.set(raiz.querySelectorAll('[data-reveal]'), { opacity: 0, y: 28 });
-    ScrollTrigger.batch(raiz.querySelectorAll('[data-reveal]'), {
+    const blocos = [...raiz.querySelectorAll('[data-reveal]')].filter(abaixoDaPrimeiraTela);
+    gsap.set(blocos, { opacity: 0, y: 28 });
+    ScrollTrigger.batch(blocos, {
       start: 'top 92%', once: true,
-      onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: atraso, overwrite: true }),
+      onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }),
     });
 
     // Objetos: abrem por recorte, de baixo para cima.
-    raiz.querySelectorAll<HTMLElement>('[data-recorte]').forEach((el, i) => {
+    [...raiz.querySelectorAll<HTMLElement>('[data-recorte]')].filter(abaixoDaPrimeiraTela).forEach((el, i) => {
       gsap.fromTo(el, { clipPath: 'inset(100% 0 0 0)' }, {
-        clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'power4.inOut', delay: atraso + i * 0.12,
+        clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'power4.inOut', delay: i * 0.12,
         scrollTrigger: { trigger: el.parentElement ?? el, start: 'top 88%', once: true },
       });
     });

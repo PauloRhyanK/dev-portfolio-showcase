@@ -5,7 +5,8 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://kustertech.com',
   // Uma página por arquivo (agroflow.html): o endereço fica sem barra no fim, igual ao canônico e ao mapa do site.
-  build: { format: 'file' },
+  // O CSS vai dentro do HTML: uma ida ao servidor a menos antes da primeira pintura.
+  build: { format: 'file', inlineStylesheets: 'always' },
   trailingSlash: 'never',
   integrations: [react(), sitemap()],
   server: { port: 4331 },

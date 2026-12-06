@@ -57,11 +57,28 @@ const canonico = new URL(pagina === 'home' ? '/' : `/${pagina ?? ''}`, Astro.sit
     <ClientRouter />
   </head>
   <body class="dir" style={cores} data-abertura={abertura ? '' : undefined}>
+    {abertura && (
+      <script is:inline>
+        (() => {
+          const q = new URLSearchParams(location.search);
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches || q.has('sem-abertura') || q.has('progresso')) return;
+          try { if (sessionStorage.getItem('kt.abertura') === '1') return; sessionStorage.setItem('kt.abertura', '1'); } catch (e) { /* sem armazenamento: a abertura só repete */ }
+          const cortina = document.createElement('div');
+          cortina.className = 'abertura-cortina';
+          cortina.setAttribute('aria-hidden', 'true');
+          cortina.innerHTML = '<p class="abertura-nome"><span>Kuster<b>Tech</b></span></p>';
+          document.body.append(cortina);
+        })();
+      </script>
+    )}
     <Topo escuro={escuro} />
     <slot />
     <Rodape />
     <script>
-      import '../scripts/pagina';
+      // O movimento (GSAP, scroll suave) entra depois do carregamento: a primeira tela não espera por ele.
+      let pedido = false;
+      const carregar = () => { if (pedido) return; pedido = true; import('../scripts/pagina').then(m => m.iniciar()); };
+      if (document.readyState === 'complete') carregar(); else addEventListener('load', carregar, { once: true });
     </script>
   </body>
 </html>
