@@ -6,7 +6,8 @@ import { PRODUTOS, type Produto } from '../lib/conteudo/produtos';
 import { Fio } from '../lib/fio/Fio';
 import type { Marco } from '../lib/fio/trilha';
 import { usarProgressoDe } from '../lib/fio/usarProgressoDe';
-import { FIO_COLAGEM } from '../site/fio-colagem';
+import { FIO_COLAGEM, FIO_COLAGEM_CELULAR } from '../site/fio-colagem';
+import { FioEscalado } from '../site/FioEscalado';
 import { Pecas } from '../site/Objetos';
 import { Pagina } from '../site/Pagina';
 import { Sinal } from '../site/Sinal';
@@ -91,7 +92,8 @@ export function Home() {
             <p className="gente" data-reveal>“O pedido chegou por áudio e ninguém anotou.”</p>
           </div>
           <div className="colagem">
-            <svg className="colagem-fio" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={FIO_COLAGEM} pathLength={1} data-fio="0.72" /></svg>
+            <FioEscalado className="colagem-fio largo" d={FIO_COLAGEM} fio={0.7} />
+            <FioEscalado className="colagem-fio estreito" d={FIO_COLAGEM_CELULAR} fio={0.6} />
             <Pecas de="agroflow" />
           </div>
           <ul className="em-operacao" aria-label="Produtos em operação">

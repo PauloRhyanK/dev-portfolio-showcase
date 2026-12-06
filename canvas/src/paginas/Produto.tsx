@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
 import { PRODUTOS, type IdProduto } from '../lib/conteudo/produtos';
 import { caminhoSvg, forma } from '../lib/fio/formas';
+import { FioEscalado } from '../site/FioEscalado';
 import { Pecas } from '../site/Objetos';
 import { Pagina } from '../site/Pagina';
 import { Sinal } from '../site/Sinal';
@@ -21,7 +22,7 @@ export function Produto({ id, demo }: { id: IdProduto; demo: ReactNode }) {
     <Pagina produto={p}>
       <main className="produto">
         <section id="promessa" className="prod-hero">
-          <svg className="prod-forma" viewBox="0 0 600 330" preserveAspectRatio="none" aria-hidden="true"><path d={caminhoSvg(forma(p.forma))} pathLength={1} data-fio="1" /></svg>
+          <FioEscalado className="prod-forma" d={caminhoSvg(forma(p.forma)).replace(/([ML])/g, ' $1').trim()} base={[600, 330]} fio={1} />
           <div className="prod-hero-texto">
             <p className="sis" data-reveal>produto <i /> {p.cliente}</p>
             <p className="prova-nome" data-reveal><Sinal de={p.id} tamanho={44} />{p.nome}</p>

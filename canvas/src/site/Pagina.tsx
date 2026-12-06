@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link } from 'react-router-dom';
 import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
 import { PRODUTOS, type Produto } from '../lib/conteudo/produtos';
+import { FioEscalado } from './FioEscalado';
 import { ligarMovimento } from './movimento';
 import { Sinal } from './Sinal';
 import './site.css';
@@ -45,7 +46,7 @@ export function Rodape() {
         </ul>
       </div>
       <p className="rodape-nome" aria-hidden="true">Kuster<span>Tech</span></p>
-      <svg className="rodape-fio" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0,10 C20,10 22,2 34,4 S44,18 56,14 70,2 82,8 92,12 100,10" pathLength={1} data-fio-rolagem /></svg>
+      <FioEscalado className="rodape-fio" d="M0,10 C20,10 22,2 34,4 S44,18 56,14 70,2 82,8 92,12 100,10" base={[100, 20]} rolagem />
       <p className="sis">protótipo do novo site <i /> dezembro de 2026</p>
     </footer>
   );

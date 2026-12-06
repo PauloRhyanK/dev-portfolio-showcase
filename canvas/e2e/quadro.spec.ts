@@ -16,6 +16,7 @@ test('o índice leva a um grupo', async ({ page }) => {
   await expect.poll(async () => (await titulo.boundingBox())!.y).toBeLessThan(220); // o índice traz o grupo para o topo
 });
 test('abrir uma prancha leva ao protótipo em tela cheia', async ({ page }) => {
+  test.slow(); // o quadro carrega dezenas de páginas; com a suíte toda em paralelo a nova aba demora
   await page.emulateMedia({ reducedMotion: 'reduce' }); // o quadro salta para o grupo sem animar
   await page.goto('/');
   await page.getByRole('button', { name: 'Páginas' }).click();

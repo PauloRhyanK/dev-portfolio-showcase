@@ -61,7 +61,7 @@
 .dir-botao:hover span { transform: translateX(4px); }
 
 /* ---------- fios desenhados ---------- */
-.colagem-fio path, .rodape-fio path, .prod-forma path { fill: none; stroke: currentColor; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.colagem-fio path, .rodape-fio path, .prod-forma path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 
 /* ---------- topo da home ---------- */
 .dir-hero { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: clamp(28px, 5vw, 64px) var(--borda) 0; }
@@ -75,6 +75,7 @@
 /* ---------- colagem de peças ---------- */
 .colagem { grid-column: 7 / -1; grid-row: 1; position: relative; min-height: clamp(460px, 74vh, 720px); color: var(--tinta); }
 .colagem-fio { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.colagem-fio.estreito { display: none; }
 .objeto { position: absolute; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .legenda-sis { font-family: var(--sistema); font-size: 0.66rem; letter-spacing: 0.05em; text-transform: uppercase; display: flex; gap: 4px 12px; flex-wrap: wrap; }
 .peca-papel { left: 0; top: 2%; width: 50%; z-index: 1; }
@@ -265,14 +266,16 @@
   .dir-hero-texto, .colagem, .dir-nos-cabeca, .dir-nos ol, .prova-texto, .prova-palco, .prod-hero-texto, .bloco-cabeca, .bloco-cabeca + * { grid-column: 1 / -1; grid-row: auto; }
   .dir-nos-cabeca { position: static; }
   .atalhos-hero { display: flex; }
-  .colagem { min-height: 640px; margin-top: 28px; }
+  .colagem { min-height: 660px; margin-top: 28px; }
   .colagem.dupla { min-height: 440px; }
   .peca-papel, .colagem.dupla .peca-papel { width: 64%; left: 0; top: 0; }
   .peca-papel .legenda-sis span:last-child { display: none; }
-  .peca-tela, .colagem.dupla .peca-tela { width: 66%; top: 30%; }
+  .peca-tela, .colagem.dupla .peca-tela { width: 66%; top: 52%; }
   .colagem.dupla .peca-tela { top: 42%; }
-  .peca-conversa { left: 0; top: 80%; width: 70%; }
-  .colagem-fio { display: none; }
+  .peca-conversa { left: 0; top: 33%; width: 70%; }
+  .colagem-fio.largo { display: none; }
+  .colagem-fio.estreito { display: block; }
+  .colagem.dupla .colagem-fio { display: none; }
   .em-operacao { grid-template-columns: minmax(0, 1fr); }
   .em-operacao li + li { border-left: 0; border-top: 1px solid var(--linha); }
   .prova-fatos, .prova-hoje { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }

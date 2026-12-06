@@ -85,7 +85,9 @@ export function ligarMovimento(raiz: HTMLElement, atraso = 0): () => void {
       gsap.to(caminho, { strokeDashoffset: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: caminho.closest('section') ?? caminho, start: 'top top', end: 'bottom 55%', scrub: 0.4 } });
     });
     raiz.querySelectorAll<SVGPathElement>('[data-fio-rolagem]').forEach(caminho => {
-      gsap.fromTo(caminho, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: caminho.closest('section') ?? caminho, start: 'top 70%', end: 'bottom 80%', scrub: 0.4 } });
+      const rodape = caminho.closest('footer');
+      // No rodapé a página acaba antes de o trecho subir: o traço precisa completar quando o fim da página chega.
+      gsap.fromTo(caminho, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: rodape ? { trigger: rodape, start: 'top 90%', end: 'bottom bottom', scrub: 0.4 } : { trigger: caminho.closest('section') ?? caminho, start: 'top 70%', end: 'bottom 80%', scrub: 0.4 } });
     });
 
     // Números: contam até o valor.
