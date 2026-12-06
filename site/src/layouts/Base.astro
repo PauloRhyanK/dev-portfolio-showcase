@@ -3,28 +3,35 @@ import { ClientRouter } from 'astro:transitions';
 import Rodape from '../componentes/Rodape.astro';
 import Topo from '../componentes/Topo.astro';
 import { PRODUTOS, type IdProduto } from '../lib/conteudo/produtos';
+import { dadosEstruturados, META, type IdPagina } from '../lib/conteudo/seo';
+import { imagemDeCompartilhamento } from '../lib/conteudo/telas';
 import '../estilo/tokens.css';
 import '../estilo/base.css';
 import '../componentes/site.css';
 
-interface Props {
-  titulo: string;
-  descricao: string;
-  /** Caminho da imagem de compartilhamento, a partir da raiz do site. */
-  imagem?: string;
+/** A tela que representa cada produto quando o link é compartilhado. As outras páginas usam a do AgroFlow. */
+const TELA_DE_CAPA: Record<IdProduto, string> = { agroflow: 'pedidos', 'crm-os': 'funil', 'church-manager': 'ponte-ao-vivo' };
+
+type Props = {
   /** Topo em Midnight, para páginas que abrem em fundo escuro. */
   escuro?: boolean;
-  /** Página de produto: define as cores do produto na página inteira. */
-  produto?: IdProduto;
   /** Liga a abertura com o nome da marca (só a home). */
   abertura?: boolean;
-  /** Dados estruturados (schema.org) da página. */
-  dados?: object;
-}
-const { titulo, descricao, imagem, escuro = false, produto, abertura = false, dados } = Astro.props;
+} & (
+  /** Uma das sete páginas: título, descrição e dados estruturados vêm de `lib/conteudo/seo`. */
+  | { pagina: IdPagina; titulo?: never; descricao?: never }
+  /** Página fora da busca (a 404): diz o próprio título e leva `noindex`. */
+  | { pagina?: never; titulo: string; descricao: string }
+);
+const { pagina, escuro = false, abertura = false } = Astro.props;
+const { titulo, descricao } = pagina ? META[pagina] : (Astro.props as { titulo: string; descricao: string });
+const produto = pagina && pagina in PRODUTOS ? (pagina as IdProduto) : undefined;
+const dados = pagina ? dadosEstruturados(pagina) : undefined;
+const produtoDaImagem = PRODUTOS[produto ?? 'agroflow'];
+const imagem = await imagemDeCompartilhamento(produtoDaImagem.telas.find(t => t.id === TELA_DE_CAPA[produtoDaImagem.id])!);
 const p = produto ? PRODUTOS[produto] : undefined;
 const cores = p ? `--cor: ${p.corClara}; --cor-texto: ${p.corTexto}; --cor-fio: ${p.cor}; --cor-degrau: ${p.corTexto};` : undefined;
-const canonico = new URL(Astro.url.pathname, Astro.site);
+const canonico = new URL(pagina === 'home' ? '/' : `/${pagina ?? ''}`, Astro.site).href;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -40,8 +47,11 @@ const canonico = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
     <meta property="og:url" content={canonico} />
-    {imagem && <meta property="og:image" content={new URL(imagem, Astro.site)} />}
-    <meta name="twitter:card" content={imagem ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={new URL(imagem, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!pagina && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content={escuro ? '#0B1120' : '#F5F7FA'} />
     {dados && <script type="application/ld+json" set:html={JSON.stringify(dados)} />}
     <ClientRouter />

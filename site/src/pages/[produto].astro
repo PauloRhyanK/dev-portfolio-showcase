@@ -23,7 +23,7 @@ const fluxo = ANTES_E_DEPOIS[id];
 const imagens: ImagensDaDemo = {};
 for (const t of p.telas) if (t.src) { const { src, srcset } = await imagemDaTela(t); imagens[t.id] = { src, srcset }; }
 ---
-<Base escuro produto={id} titulo={`${p.nome} — ${p.promessa}`} descricao={`${p.paraQuem} ${p.descricao}`}>
+<Base escuro pagina={id}>
   <main class="produto">
     <section id="promessa" class="prod-hero">
       <div class="prod-hero-texto">

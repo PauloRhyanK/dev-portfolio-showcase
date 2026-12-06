@@ -15,3 +15,10 @@ export async function imagemDaTela(tela: Tela, maior = 1600): Promise<ImagemDaTe
   const imagem = await getImage({ src: original, format: 'webp', quality: 80, widths: larguras.length ? larguras : [original.width] });
   return { src: imagem.src, srcset: imagem.srcSet.attribute, largura: original.width, altura: original.height };
 }
+
+/** A mesma captura, recortada em 1200 × 630 (JPEG) para aparecer quando o link é compartilhado. */
+export async function imagemDeCompartilhamento(tela: Tela): Promise<string> {
+  const arquivo = ARQUIVOS[`../../assets${tela.src}`];
+  if (!arquivo) throw new Error(`A tela "${tela.id}" aponta para ${tela.src}, que não existe em src/assets.`);
+  return (await getImage({ src: arquivo.default, format: 'jpg', quality: 82, width: 1200, height: 630, fit: 'cover', position: 'top' })).src;
+}
