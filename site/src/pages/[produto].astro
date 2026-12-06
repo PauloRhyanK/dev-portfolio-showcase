@@ -1,0 +1,77 @@
+---
+import Acompanhamento from '../componentes/Acompanhamento.astro';
+import { Fluxo } from '../componentes/fluxo/Fluxo';
+import { ANTES_E_DEPOIS } from '../componentes/fluxo/fluxos';
+import { ModoDemo, type ImagensDaDemo } from '../componentes/ModoDemo';
+import Print from '../componentes/Print.astro';
+import Base from '../layouts/Base.astro';
+import { LINK_AGENDA, LINK_WHATSAPP } from '../lib/conteudo/contato';
+import { imagemDaTela } from '../lib/conteudo/telas';
+import { PRODUTOS, type IdProduto } from '../lib/conteudo/produtos';
+
+export function getStaticPaths() {
+  return (Object.keys(PRODUTOS) as IdProduto[]).map(produto => ({ params: { produto } }));
+}
+
+const TIPO_DO_MAPA: Record<IdProduto, string> = { agroflow: 'agro', 'crm-os': 'crm', 'church-manager': 'church' };
+const TELA_DE_CAPA: Record<IdProduto, string> = { agroflow: 'pedidos', 'crm-os': 'funil', 'church-manager': 'ponte-ao-vivo' };
+
+const id = Astro.params.produto as IdProduto;
+const p = PRODUTOS[id];
+const capa = p.telas.find(t => t.id === TELA_DE_CAPA[id])!;
+const fluxo = ANTES_E_DEPOIS[id];
+const imagens: ImagensDaDemo = {};
+for (const t of p.telas) if (t.src) { const { src, srcset } = await imagemDaTela(t); imagens[t.id] = { src, srcset }; }
+---
+<Base escuro produto={id} titulo={`${p.nome} — ${p.promessa}`} descricao={`${p.paraQuem} ${p.descricao}`}>
+  <main class="produto">
+    <section id="promessa" class="prod-hero">
+      <div class="prod-hero-texto">
+        <p class="prova-nome" data-reveal>{p.nome}</p>
+        <h1 data-palavras data-primeiro>{p.promessa}</h1>
+        <p class="prova-para" data-reveal>{p.paraQuem}</p>
+        <a class="botao claro" href="#demonstracao" data-reveal>Ver por dentro</a>
+      </div>
+      <div class="prod-capa"><Print tela={capa} produto={p.nome} paralaxe={4} prioridade tamanhos="(max-width: 860px) 92vw, 54vw" /></div>
+    </section>
+
+    <section id="no" class="dir-bloco prod-no">
+      <h2 data-palavras>Antes e depois.</h2>
+      <div class="bloco-inteiro" data-reveal><Fluxo client:visible id={`antes-${id}`} {...fluxo} /></div>
+    </section>
+
+    <section id="demonstracao" class="dir-bloco papel">
+      <h2 data-palavras>Por dentro do {p.nome}.</h2>
+      <div class="bloco-inteiro" data-reveal><ModoDemo client:visible produto={p} imagens={imagens} /></div>
+    </section>
+
+    <section id="hoje-e-a-caminho" class="dir-bloco">
+      <h2 data-palavras>O que ele faz.</h2>
+      <ul class="funcoes bloco-inteiro" aria-label="Funções prontas">
+        {p.funcoes.map(f => (
+          <li data-reveal><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>{f}</li>
+        ))}
+      </ul>
+      {p.aCaminho.length > 0 && (
+        <ul class="funcoes a-caminho bloco-inteiro" aria-label="A caminho">
+          <li class="sis" aria-hidden="true">a caminho</li>
+          {p.aCaminho.map(f => <li data-reveal>{f}</li>)}
+        </ul>
+      )}
+    </section>
+
+    <section id="implantacao" class="dir-bloco papel">
+      <h2 data-palavras>Como é começar.</h2>
+      <div class="bloco-inteiro"><Acompanhamento /></div>
+    </section>
+
+    <section id="conversa" class="dir-fecho">
+      <h2 data-palavras>Serve para a sua operação?</h2>
+      <div class="acoes" data-reveal>
+        <a class="botao claro" href={`/mapa?tipo=${TIPO_DO_MAPA[id]}`}>Montar o mapa da minha operação</a>
+        <a href={LINK_WHATSAPP} target="_blank" rel="noreferrer" class="botao vazado claro">Falar pelo WhatsApp</a>
+        <a href={LINK_AGENDA} target="_blank" rel="noreferrer" class="botao vazado claro">Marcar uma conversa</a>
+      </div>
+    </section>
+  </main>
+</Base>

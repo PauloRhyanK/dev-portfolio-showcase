@@ -11,7 +11,10 @@ const Seta = ({ para }: { para: 'antes' | 'depois' }) => (
  * Modo demonstração. Na página: uma galeria compacta, que cabe na tela. O botão "Abrir demonstração"
  * leva as mesmas telas para a tela cheia. Toda tela mostra o aviso de dados demonstrativos.
  */
-export function ModoDemo({ produto }: { produto: Produto }) {
+export type ImagensDaDemo = Record<string, { src: string; srcset: string }>;
+
+/** `imagens` traz as capturas já otimizadas, pela `id` da tela; sem ela, vale o `src` da própria tela. */
+export function ModoDemo({ produto, imagens = {} }: { produto: Produto; imagens?: ImagensDaDemo }) {
   const [i, definir] = useState(0);
   const [aberta, definirAberta] = useState(false);
   const cheia = useRef<HTMLDialogElement>(null);
@@ -34,9 +37,9 @@ export function ModoDemo({ produto }: { produto: Produto }) {
     <>
       <div className="demo-palco" role={onde === 'pagina' ? 'tabpanel' : undefined} id={onde === 'pagina' ? `painel-${produto.id}` : undefined} aria-labelledby={onde === 'pagina' ? `aba-${produto.id}-${tela.id}` : undefined}>
         <button type="button" className="demo-seta" disabled={i === 0} onClick={() => ir(i - 1)} aria-label="Tela anterior"><Seta para="antes" /></button>
-        <div className="demo-quadro">
+        <div className="demo-quadro" style={tela.src && tela.largura && tela.altura ? { aspectRatio: `${tela.largura} / ${tela.altura}` } : undefined}>
           {tela.src
-            ? <img key={tela.src} className="demo-tela" src={tela.src} alt={`Tela do ${produto.nome}: ${tela.nome}. ${tela.descricao}`} width={tela.largura} height={tela.altura} />
+            ? <img key={tela.src} className="demo-tela" src={imagens[tela.id]?.src ?? tela.src} srcSet={imagens[tela.id]?.srcset} sizes={onde === 'cheia' ? '92vw' : '(max-width: 860px) 80vw, 62vw'} alt={`Tela do ${produto.nome}: ${tela.nome}. ${tela.descricao}`} width={tela.largura} height={tela.altura} />
             : <div className="demo-interativa"><Demo /></div>}
         </div>
         <button type="button" className="demo-seta" disabled={i === telas.length - 1} onClick={() => ir(i + 1)} aria-label="Próxima tela"><Seta para="depois" /></button>
@@ -51,7 +54,7 @@ export function ModoDemo({ produto }: { produto: Produto }) {
       <div className="demo-miniaturas" role="tablist" aria-label={`Telas do ${produto.nome}`} onKeyDown={aoTeclar}>
         {telas.map((t, n) => (
           <button key={t.id} type="button" role="tab" id={`aba-${produto.id}-${t.id}`} aria-selected={n === i} aria-controls={`painel-${produto.id}`} aria-label={t.emDesenvolvimento ? `${t.nome}, em desenvolvimento` : t.nome} tabIndex={n === i ? 0 : -1} onClick={() => definir(n)}>
-            {t.src ? <img src={t.src} alt="" loading="lazy" width={t.largura} height={t.altura} /> : <span className="mini-interativa" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>Experimente</span>}
+            {t.src ? <img src={imagens[t.id]?.src ?? t.src} srcSet={imagens[t.id]?.srcset} sizes="140px" alt="" loading="lazy" width={t.largura} height={t.altura} /> : <span className="mini-interativa" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>Experimente</span>}
           </button>
         ))}
       </div>

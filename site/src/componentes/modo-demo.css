@@ -35,3 +35,7 @@
 .demo-cheia .demo-seta { background: transparent; border-color: #F5F7FA66; color: var(--off-white); }
 .demo-cheia .demo-seta:hover:not(:disabled) { background: var(--off-white); color: var(--midnight); }
 @media (max-width: 760px) { .demo-seta { width: 34px; height: 34px; } .demo-tela, .demo-interativa { max-height: 48vh; } }
+/* O quadro guarda a proporção da tela: se a imagem não carregar, a galeria não desmonta. */
+.demo-quadro[style*='aspect-ratio'] { max-height: 62vh; }
+.demo-cheia .demo-quadro[style*='aspect-ratio'] { max-height: none; aspect-ratio: auto !important; }
+@media (max-width: 760px) { .demo-quadro[style*='aspect-ratio'] { max-height: 48vh; } }
