@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { Demo as DemoAgroflow } from '../demos/agroflow/Demo';
 import { PRODUTOS, type IdProduto } from '../lib/conteudo/produtos';
 
-const INTERACOES: Partial<Record<IdProduto, ReactNode>> = {};
+const INTERACOES: Partial<Record<IdProduto, ReactNode>> = {
+  agroflow: <DemoAgroflow compacta />,
+};
 
 export function Prova({ id }: { id: IdProduto }) {
   const p = PRODUTOS[id];
