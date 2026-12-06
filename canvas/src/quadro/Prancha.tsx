@@ -1,0 +1,30 @@
+import type { ReactNode } from 'react';
+import { PAGINAS } from '../lib/conteudo/site';
+import { ESCALA, type DefPrancha } from './pranchas';
+
+const APARELHO = { 1440: 'computador', 390: 'celular' } as const;
+
+export function Prancha({ def, children }: { def: DefPrancha; children?: ReactNode }) {
+  const aparelho = APARELHO[def.largura];
+  const pagina = def.grupo === 'Páginas' && def.largura === 1440 ? PAGINAS.find(p => `/p/${p.id}` === def.src) : undefined;
+  return (
+    <figure className="prancha" style={{ left: def.x, top: def.y, width: def.largura * ESCALA }}>
+      <figcaption>
+        <span>{def.titulo} <small>{def.src ? def.largura : ''}</small></span>
+        {def.src && <a href={def.src} target="_blank" rel="noreferrer" aria-label={`Abrir ${def.titulo} (${aparelho})`}>Abrir</a>}
+      </figcaption>
+      <div className="prancha-moldura" style={{ width: def.largura * ESCALA, height: def.altura * ESCALA }}>
+        {def.src ? (
+          <iframe src={def.src} title={`${def.titulo} (${aparelho})`} loading="lazy" tabIndex={-1} style={{ width: def.largura, height: def.altura, transform: `scale(${ESCALA})` }} />
+        ) : (
+          <div className="prancha-desenho" style={{ width: def.largura, height: def.altura, transform: `scale(${ESCALA})` }}>{children}</div>
+        )}
+      </div>
+      {pagina && (
+        <ol className="prancha-secoes">
+          {pagina.secoes.map(s => (<li key={s.id}><strong>{s.titulo}</strong><span>{s.intencao}</span></li>))}
+        </ol>
+      )}
+    </figure>
+  );
+}

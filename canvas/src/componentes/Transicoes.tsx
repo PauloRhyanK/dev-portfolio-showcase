@@ -7,9 +7,16 @@ type ComTransicao = Document & { startViewTransition?: (atualizar: () => void) =
 /** Volta ao topo a cada página e usa a transição nativa do navegador quando ela existe. */
 export function Transicoes() {
   const navegar = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+
+  // ?tipo=a|b|c troca o par de fontes da página inteira.
+  useEffect(() => {
+    const tipo = new URLSearchParams(search).get('tipo');
+    if (tipo === 'b' || tipo === 'c') document.documentElement.dataset.tipo = tipo;
+    else if (tipo === 'a') document.documentElement.dataset.tipo = 'a';
+  }, [search]);
 
   useEffect(() => {
     const doc = document as ComTransicao;

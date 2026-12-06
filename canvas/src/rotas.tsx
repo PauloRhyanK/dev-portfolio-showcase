@@ -8,6 +8,8 @@ import { Mapa } from './paginas/Mapa';
 import { Metodo } from './paginas/Metodo';
 import { Privacidade } from './paginas/Privacidade';
 import { Produto } from './paginas/Produto';
+import { SistemaVisual } from './paginas/SistemaVisual';
+import { Quadro } from './quadro/Quadro';
 import { Marcador } from './paginas/Marcador';
 
 export const ROTAS: { caminho: string; titulo: string }[] = [
@@ -23,6 +25,7 @@ export const ROTAS: { caminho: string; titulo: string }[] = [
 ];
 
 const TELAS: Record<string, ReactNode> = {
+  '/': <Quadro />,
   '/p/home': <Home />,
   '/p/agroflow': <Produto id="agroflow" demo={<DemoAgroflow />} />,
   '/p/crm-os': <Produto id="crm-os" demo={<Roteiro passos={ROTEIROS['crm-os']} />} />,
@@ -30,6 +33,7 @@ const TELAS: Record<string, ReactNode> = {
   '/p/metodo': <Metodo />,
   '/p/mapa': <Mapa />,
   '/p/privacidade': <Privacidade />,
+  '/p/sistema-visual': <SistemaVisual />,
 };
 
 export function Aplicacao() {

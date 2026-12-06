@@ -1,0 +1,27 @@
+import { expect, test } from '@playwright/test';
+
+test('o quadro mostra os seis grupos e carrega as pranchas', async ({ page }) => {
+  await page.goto('/');
+  for (const g of ['Mapa do site', 'Páginas', 'Storyboard do fio', 'Estados do mapa', 'Fluxo de conversão', 'Sistema visual'])
+    await expect(page.getByRole('heading', { name: g, exact: true })).toBeAttached();
+  await expect(page.locator('iframe').first()).toBeAttached();
+});
+test('o índice leva a um grupo', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Estados do mapa' }).click();
+  await expect(page.getByRole('heading', { name: 'Estados do mapa', exact: true })).toBeInViewport();
+});
+test('abrir uma prancha leva ao protótipo em tela cheia', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // o quadro salta para o grupo sem animar
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Páginas' }).click();
+  const [nova] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: 'Abrir Home (computador)' }).click()]);
+  await expect(nova).toHaveURL(/\/p\/home/);
+});
+test('a prancha de sistema visual troca o par de fontes', async ({ page }) => {
+  await page.goto('/p/sistema-visual?tipo=b');
+  await expect(page.locator('html')).toHaveAttribute('data-tipo', 'b');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('font-family', /Archivo/);
+  await page.getByRole('button', { name: /Schibsted/ }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-tipo', 'c');
+});

@@ -16,3 +16,7 @@
   --fonte-texto: 'Instrument Sans Variable', system-ui, sans-serif;
   --largura: 1120px;
 }
+
+/* Pares de fontes alternativos, trocados com ?tipo=b ou ?tipo=c em qualquer rota /p/*. */
+[data-tipo='b'] { --fonte-titulo: 'Archivo Variable', Arial, sans-serif; --fonte-texto: 'Archivo Variable', system-ui, sans-serif; }
+[data-tipo='c'] { --fonte-titulo: 'Schibsted Grotesk Variable', Arial, sans-serif; --fonte-texto: 'Instrument Sans Variable', system-ui, sans-serif; }
