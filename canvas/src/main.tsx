@@ -7,7 +7,7 @@ import { Aplicacao } from './rotas';
 
 createRoot(document.getElementById('raiz')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Aplicacao />
     </BrowserRouter>
   </StrictMode>,

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Route, Routes } from 'react-router-dom';
+import { Home } from './paginas/Home';
 import { Marcador } from './paginas/Marcador';
 
 export const ROTAS: { caminho: string; titulo: string }[] = [
@@ -14,7 +15,9 @@ export const ROTAS: { caminho: string; titulo: string }[] = [
   { caminho: '/p/sistema-visual', titulo: 'Sistema visual' },
 ];
 
-const TELAS: Record<string, ReactNode> = {};
+const TELAS: Record<string, ReactNode> = {
+  '/p/home': <Home />,
+};
 
 export function Aplicacao() {
   return (
